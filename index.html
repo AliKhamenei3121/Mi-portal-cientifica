@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>MiPortal - Universidad Científica del Sur</title>
     <!-- Icono de pestaña limpio -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
@@ -88,6 +88,7 @@
             flex-direction: column;
             justify-content: space-between;
             z-index: 1000;
+            overflow-y: auto;
         }
 
         .login-header {
@@ -99,6 +100,7 @@
             justify-content: flex-end;
             padding-right: 8%;
             align-items: center;
+            margin: 15px 0;
         }
 
         .login-card {
@@ -212,6 +214,7 @@
             display: flex;
             flex-direction: column;
             min-height: 100vh;
+            width: 100%;
         }
 
         /* Top Header Navbar */
@@ -226,6 +229,7 @@
             position: sticky;
             top: 0;
             z-index: 500;
+            width: 100%;
         }
 
         .navbar-brand {
@@ -241,17 +245,19 @@
             font-size: 20px;
             cursor: pointer;
             display: none;
+            padding: 5px;
         }
 
         .user-profile-btn {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             cursor: pointer;
             padding: 4px 10px;
             border-radius: 20px;
             transition: background 0.2s;
             position: relative;
+            max-width: 60%;
         }
 
         .user-profile-btn:hover {
@@ -264,16 +270,21 @@
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid #ffffff;
+            flex-shrink: 0;
         }
 
         .user-details-text {
             text-align: right;
+            overflow: hidden;
         }
 
         .user-name-display {
             font-size: 13px;
             font-weight: 700;
             line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .user-code-display {
@@ -283,10 +294,10 @@
 
         /* Dropdown Pop-up */
         .profile-dropdown {
-            position: absolute;
+            position: fixed;
             top: 65px;
-            right: 25px;
-            width: 280px;
+            right: 20px;
+            width: 270px;
             background: white;
             border-radius: 14px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.18);
@@ -339,6 +350,7 @@
             display: flex;
             flex: 1;
             position: relative;
+            width: 100%;
         }
 
         /* Sidebar Navigation */
@@ -427,7 +439,7 @@
             font-weight: 600;
         }
 
-        .submenu-item:hover { color: var(--accent-blue); }
+        .submenu-item:hover, .submenu-item.active { color: var(--accent-blue); font-weight: 700; }
 
         /* Content Area */
         .content-area {
@@ -436,6 +448,7 @@
             display: grid;
             grid-template-columns: 1fr 310px;
             gap: 30px;
+            width: 100%;
         }
 
         .section-title {
@@ -624,27 +637,30 @@
             flex: 1;
             background: var(--bg-light);
             width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
         }
 
         .notes-top-filters {
             display: flex;
-            gap: 20px;
-            margin-bottom: 25px;
+            gap: 15px;
+            margin-bottom: 22px;
             flex-wrap: wrap;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-end;
         }
 
         .filters-left {
             display: flex;
-            gap: 20px;
+            gap: 15px;
             flex-wrap: wrap;
+            flex: 1;
         }
 
         .filter-group {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 4px;
         }
 
         .filter-group label {
@@ -654,42 +670,45 @@
         }
 
         .filter-select {
-            padding: 8px 14px;
-            border: 1px solid transparent;
-            background: transparent;
+            padding: 7px 12px;
+            border: 1px solid #e2e6ed;
+            background: #ffffff;
+            border-radius: 8px;
             font-size: 13px;
-            color: #222;
+            font-weight: 600;
+            color: #1a2b4c;
             outline: none;
-            cursor: pointer;
-            width: 220px;
+            width: 210px;
+            transition: border-color 0.2s;
         }
-        .filter-select:hover, .filter-select:focus {
-            border-color: #ccd1d9;
-            background: white;
-            border-radius: 6px;
+        .filter-select:focus {
+            border-color: var(--accent-blue);
         }
 
         .btn-add-course {
             background-color: var(--accent-blue);
             color: white;
             border: none;
-            padding: 10px 18px;
+            padding: 9px 16px;
             border-radius: 8px;
             font-size: 12.5px;
             font-weight: 600;
             cursor: pointer;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 8px;
-            box-shadow: 0 3px 10px rgba(0,102,204,0.2);
+            justify-content: center;
+            gap: 7px;
+            box-shadow: 0 3px 10px rgba(0,102,204,0.18);
             transition: background 0.2s;
+            white-space: nowrap;
         }
         .btn-add-course:hover { background: #0052a3; }
 
         .notes-main-layout {
             display: grid;
-            grid-template-columns: 290px 1fr;
-            gap: 25px;
+            grid-template-columns: 280px 1fr;
+            gap: 22px;
+            align-items: start;
         }
 
         .courses-sidebar-list {
@@ -703,10 +722,11 @@
         }
 
         .course-nav-btn {
-            padding: 15px 20px;
+            padding: 14px 18px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 10px;
             font-size: 13px;
             font-weight: 600;
             color: #1b4985;
@@ -727,52 +747,126 @@
         .course-detail-card {
             background: white;
             border-radius: 14px;
-            padding: 25px 30px;
+            padding: 24px 26px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.03);
             border: 1px solid #eef1f6;
-            overflow-x: auto;
-            position: relative;
+            width: 100%;
+            overflow: hidden;
         }
 
-        .btn-delete-course {
-            position: absolute;
-            top: 25px;
-            right: 30px;
-            background: #fff0f0;
-            color: #d9534f;
-            border: 1px solid #f5c6cb;
-            padding: 6px 12px;
+        /* Cabecera limpia del curso con botón eliminar discreto */
+        .course-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f2f4f8;
+        }
+
+        .course-title-input {
+            font-size: 17px;
+            font-weight: 700;
+            color: #1b4985;
+            width: 100%;
+            flex: 1;
+            min-width: 0;
+            padding: 4px 6px;
+            border: 1px solid transparent;
             border-radius: 6px;
-            font-size: 11.5px;
-            font-weight: 600;
+            background: transparent;
+            outline: none;
+        }
+        .course-title-input:hover, .course-title-input:focus {
+            border-color: #d0d7de;
+            background: #f9fbfd;
+        }
+
+        /* Botón discreto tipo ícono sutil */
+        .btn-delete-course {
+            background: transparent;
+            color: #9aa5b4;
+            border: 1px solid transparent;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            font-size: 13px;
             cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+        .btn-delete-course:hover, .btn-delete-course:active {
+            background: #fff1f0;
+            color: #d9534f;
+            border-color: #ffccc7;
+        }
+
+        .course-meta-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .course-info-meta {
             display: flex;
             align-items: center;
             gap: 6px;
-            transition: background 0.2s;
+            font-size: 12px;
+            color: #444;
+            flex-wrap: wrap;
         }
-        .btn-delete-course:hover { background: #d9534f; color: white; }
+        .course-info-meta strong {
+            color: #1a2b4c;
+            min-width: 62px;
+        }
+        .course-info-meta input[type="text"] {
+            flex: 1;
+            min-width: 180px;
+            font-size: 12px;
+            padding: 3px 6px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            background: transparent;
+            color: #333;
+            outline: none;
+        }
+        .course-info-meta input[type="text"]:hover,
+        .course-info-meta input[type="text"]:focus {
+            border-color: #d0d7de;
+            background: #f9fbfd;
+        }
+
+        .table-responsive-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
 
         .grades-table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 15px;
-            margin-bottom: 15px;
-            min-width: 400px;
+            margin-top: 8px;
+            margin-bottom: 12px;
         }
 
         .grades-table th {
             text-align: left;
-            padding: 12px 15px;
+            padding: 11px 12px;
             font-size: 12px;
             font-weight: 700;
             color: #1b4985;
             background: #f8f9fc;
             border-bottom: 1px solid #eef1f6;
+            white-space: nowrap;
         }
 
         .grades-table td {
-            padding: 12px 15px;
+            padding: 10px 12px;
             font-size: 12px;
             color: #333;
             border-bottom: 1px solid #f0f3f8;
@@ -784,68 +878,66 @@
         }
 
         .grades-table input.editable-input, 
-        .course-detail-card input[type="text"],
         .table-input {
             border: 1px solid transparent;
             background: transparent;
             outline: none;
             font-family: 'Open Sans', sans-serif;
             color: inherit;
+            border-radius: 4px;
         }
         .grades-table input.editable-input {
-            width: 60px;
+            width: 58px;
             padding: 4px;
             text-align: center;
             font-size: 12px;
+            font-weight: 600;
         }
         .table-input {
             width: 100%;
-            padding: 4px;
+            padding: 4px 6px;
             font-size: 12px;
         }
         .grades-table input.editable-input:hover,
         .grades-table input.editable-input:focus,
-        .course-detail-card input[type="text"]:hover,
-        .course-detail-card input[type="text"]:focus,
         .table-input:hover,
         .table-input:focus {
-            border-color: #ccc;
+            border-color: #ccd1d9;
             background: #fff;
-            border-radius: 4px;
         }
 
         .formula-note {
             font-size: 11px;
             color: #666;
             text-align: center;
-            margin-top: 15px;
+            margin-top: 12px;
         }
 
         /* ==================== VISTA PAGOS (ESTILO EXACTO) ==================== */
         .payments-card-container {
             background: white;
             border-radius: 16px;
-            padding: 25px 30px;
+            padding: 24px 26px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.03);
             border: 1px solid #eef1f6;
-            margin-bottom: 25px;
+            margin-bottom: 22px;
             overflow-x: auto;
         }
         .payments-table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 600px;
+            min-width: 520px;
         }
         .payments-table th {
             text-align: left;
-            padding: 12px 15px;
+            padding: 12px 14px;
             font-size: 12px;
             font-weight: 700;
             color: #555;
             border-bottom: 1px solid #eee;
         }
         .payments-table td {
-            padding: 15px;
+            padding: 13px 14px;
             font-size: 12.5px;
             color: #333;
             border-bottom: 1px solid #f9f9f9;
@@ -863,7 +955,7 @@
         }
         .bank-logos-grid {
             display: flex;
-            gap: 15px;
+            gap: 12px;
             margin-top: 15px;
             margin-bottom: 20px;
             flex-wrap: wrap;
@@ -871,14 +963,14 @@
         .bank-badge-box {
             border: 1px solid #d0d5dd;
             border-radius: 8px;
-            padding: 8px 18px;
+            padding: 8px 16px;
             background: white;
             font-weight: 700;
-            font-size: 14px;
+            font-size: 13.5px;
             display: flex;
             align-items: center;
             justify-content: center;
-            min-width: 110px;
+            min-width: 105px;
         }
         .bank-interbank { color: #00a19a; }
         .bank-scotiabank { color: #ec1c24; }
@@ -889,7 +981,7 @@
             background: white;
             border: 1px solid #d0d5dd;
             color: #333;
-            padding: 8px 18px;
+            padding: 9px 18px;
             border-radius: 8px;
             font-size: 12.5px;
             font-weight: 600;
@@ -904,17 +996,17 @@
         /* Floating WhatsApp */
         .whatsapp-btn {
             position: fixed;
-            bottom: 25px;
-            right: 25px;
-            width: 52px;
-            height: 52px;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
             background-color: #25d366;
             color: white;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 28px;
+            font-size: 26px;
             box-shadow: 0 4px 14px rgba(0,0,0,0.22);
             cursor: pointer;
             z-index: 400;
@@ -939,11 +1031,13 @@
 
         .modal-content {
             background: white;
-            padding: 25px 30px;
+            padding: 24px 26px;
             border-radius: 16px;
             width: 100%;
             max-width: 400px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
         .modal-content h3 {
@@ -967,10 +1061,10 @@
 
         .form-group input {
             width: 100%;
-            padding: 8px 12px;
+            padding: 9px 12px;
             border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 12px;
+            border-radius: 8px;
+            font-size: 13px;
         }
 
         .modal-actions {
@@ -983,9 +1077,10 @@
         .btn-cancel {
             background: #eee;
             border: none;
-            padding: 8px 14px;
-            border-radius: 6px;
-            font-size: 12px;
+            padding: 9px 15px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
             cursor: pointer;
         }
 
@@ -993,9 +1088,10 @@
             background: #1865f2;
             color: white;
             border: none;
-            padding: 8px 14px;
-            border-radius: 6px;
-            font-size: 12px;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
             cursor: pointer;
         }
         .btn-save:hover { background: #1450c7; }
@@ -1018,7 +1114,7 @@
                 height: calc(100vh - 65px);
                 z-index: 550;
                 transform: translateX(-100%);
-                box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+                box-shadow: 4px 0 15px rgba(0,0,0,0.12);
             }
 
             .sidebar.mobile-open {
@@ -1029,12 +1125,94 @@
             .content-area {
                 display: flex;
                 flex-direction: column-reverse;
-                gap: 20px;
+                gap: 18px;
                 padding: 15px;
+            }
+
+            .dynamic-view {
+                padding: 15px;
+            }
+
+            .notes-top-filters {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+                margin-bottom: 16px;
+            }
+
+            .filters-left {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .filter-select {
+                width: 100%;
+                font-size: 12.5px;
+                padding: 8px 10px;
+            }
+
+            .btn-add-course {
+                width: 100%;
+                padding: 10px;
             }
 
             .notes-main-layout {
                 grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .courses-sidebar-list {
+                max-height: 220px;
+            }
+
+            .course-nav-btn {
+                padding: 11px 15px;
+                font-size: 12.5px;
+            }
+
+            .course-detail-card {
+                padding: 16px 14px;
+            }
+
+            .course-title-input {
+                font-size: 15.5px;
+            }
+
+            .course-info-meta {
+                font-size: 11.5px;
+            }
+
+            .course-info-meta strong {
+                min-width: 55px;
+            }
+
+            .course-info-meta input[type="text"] {
+                min-width: 140px;
+                font-size: 11.5px;
+            }
+
+            .grades-table th {
+                padding: 9px 8px;
+                font-size: 11px;
+            }
+
+            .grades-table td {
+                padding: 8px;
+                font-size: 11.5px;
+            }
+
+            .grades-table input.editable-input {
+                width: 48px;
+                font-size: 11.5px;
+            }
+
+            .payments-card-container {
+                padding: 16px 14px;
+            }
+
+            .login-header {
+                padding: 20px;
             }
 
             .login-container {
@@ -1043,32 +1221,49 @@
             }
 
             .login-card {
-                width: 90%;
+                width: 92%;
                 max-width: 380px;
+                padding: 28px 22px;
+            }
+
+            .login-footer-services {
+                padding: 16px 20px;
             }
 
             .news-item {
                 flex-direction: column;
+                padding: 16px;
+                gap: 14px;
             }
 
             .news-banner {
                 width: 100%;
-                height: 160px;
+                height: 150px;
             }
 
             .top-navbar {
-                padding: 0 15px;
+                padding: 0 12px;
+            }
+
+            .user-name-display {
+                max-width: 110px;
             }
 
             .welcome-card {
                 flex-direction: column;
                 text-align: center;
-                gap: 15px;
-                padding: 20px;
+                gap: 12px;
+                padding: 20px 16px;
+                margin-bottom: 20px;
+            }
+
+            .welcome-text h2 {
+                font-size: 19px;
             }
 
             .welcome-text p {
                 max-width: 100%;
+                font-size: 12px;
             }
         }
     </style>
@@ -1150,7 +1345,7 @@
                     <div class="user-name-display" id="display-name">Alex Torres</div>
                     <div class="user-code-display" id="display-code">100582910</div>
                 </div>
-                <i class="fa-solid fa-chevron-down" style="font-size: 11px; margin-left: 4px;"></i>
+                <i class="fa-solid fa-chevron-down" style="font-size: 11px; margin-left: 2px;"></i>
             </div>
         </header>
 
@@ -1238,7 +1433,7 @@
             </nav>
 
             <!-- CONTENEDOR DE VISTAS DINÁMICAS -->
-            <div id="vista-container" style="flex: 1; display: flex; width: 100%;">
+            <div id="vista-container" style="flex: 1; display: flex; width: 100%; min-width: 0;">
                 
                 <!-- VISTA 1: INICIO -->
                 <main class="content-area" id="view-inicio">
@@ -1299,7 +1494,7 @@
 
                     <div class="right-widgets">
                         <div class="widget-card">
-                            <div class="date-title-widget">Miércoles, 11 de Noviembre</div>
+                            <div class="date-title-widget" id="widget-fecha-actual">Miércoles, 11 de Noviembre</div>
                             <div class="schedule-box">
                                 <div class="schedule-icon-circle"><i class="fa-solid fa-sun"></i></div>
                                 <p>No tienes clases ahora</p>
@@ -1337,68 +1532,71 @@
                         <div class="filters-left">
                             <div class="filter-group">
                                 <label>Programa o carrera</label>
-                                <input type="text" id="input-carrera" class="filter-select" value="Estomatología">
+                                <input type="text" id="input-carrera" class="filter-select" value="Estomatología" oninput="guardarConfigGeneral()">
                             </div>
                             <div class="filter-group">
                                 <label>Ciclo</label>
-                                <input type="text" id="input-ciclo" class="filter-select" value="2026-2">
+                                <input type="text" id="input-ciclo" class="filter-select" value="2026-2" oninput="guardarConfigGeneral()">
                             </div>
                         </div>
                         <button class="btn-add-course" onclick="abrirModalNuevoCurso()">
-                            <i class="fa-solid fa-plus"></i> Agregar Nuevo Curso
+                            <i class="fa-solid fa-plus"></i> Agregar Curso
                         </button>
                     </div>
 
                     <div class="notes-main-layout">
                         <div class="courses-sidebar-list" id="sidebar-cursos-notas"></div>
                         <div class="course-detail-card">
-                            <button class="btn-delete-course" onclick="eliminarCursoActual()">
-                                <i class="fa-solid fa-trash-can"></i> Eliminar Curso
-                            </button>
-
-                            <div style="margin-bottom: 15px; padding-right: 120px;">
-                                <input type="text" id="det-nombre-curso" value="" style="font-size: 18px; font-weight: 700; color: #1b4985; width: 100%;" oninput="sincronizarNombreCurso()">
+                            <div class="course-card-header">
+                                <input type="text" id="det-nombre-curso" class="course-title-input" value="" oninput="sincronizarNombreCurso()">
+                                <button class="btn-delete-course" onclick="eliminarCursoActual()" title="Eliminar curso">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </button>
                             </div>
                             
-                            <div class="course-info-meta" style="font-size: 11px;"><strong>Docente:</strong> <input type="text" id="det-docente" value="" style="width: 100%; font-size: 11px; margin-top: 2px;" oninput="sincronizarDetalles()"></div>
-                            <div class="course-info-meta" style="margin-top: 6px; font-size: 11px;"><strong>Teoría:</strong> <input type="text" id="det-teoria" value="" style="width: 100%; max-width: 250px; font-size: 11px;" oninput="sincronizarDetalles()"></div>
-                            <div class="course-info-meta" style="margin-top: 4px; font-size: 11px;"><strong>Práctica:</strong> <input type="text" id="det-practica" value="" style="width: 100%; max-width: 250px; font-size: 11px;" oninput="sincronizarDetalles()"></div>
+                            <div class="course-meta-grid">
+                                <div class="course-info-meta"><strong>Docente:</strong> <input type="text" id="det-docente" value="" oninput="sincronizarDetalles()"></div>
+                                <div class="course-info-meta"><strong>Teoría:</strong> <input type="text" id="det-teoria" value="" oninput="sincronizarDetalles()"></div>
+                                <div class="course-info-meta"><strong>Práctica:</strong> <input type="text" id="det-practica" value="" oninput="sincronizarDetalles()"></div>
+                            </div>
 
-                            <table class="grades-table">
-                                <thead>
-                                    <tr>
-                                        <th>Detalle de evaluación</th>
-                                        <th>Nota</th>
-                                        <th>Peso</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td>Evaluación Diagnóstica</td><td><input type="text" class="editable-input" value="17.5"></td><td>0%</td></tr>
-                                    <tr><td>Evaluación Continua 1</td><td><input type="text" class="editable-input" value="17"></td><td>18%</td></tr>
-                                    <tr><td>Evaluación Parcial</td><td><input type="text" class="editable-input" value="7.5"></td><td>20%</td></tr>
-                                    <tr><td>Evaluación Continua 2</td><td><input type="text" class="editable-input" value="13.5"></td><td>18%</td></tr>
-                                    <tr><td>Evaluación Continua 3</td><td><input type="text" class="editable-input" value="0"></td><td>19%</td></tr>
-                                    <tr><td>Evaluación Final</td><td><input type="text" class="editable-input" value="0"></td><td>25%</td></tr>
-                                    <tr><td>Promedio Parcial</td><td><input type="text" class="editable-input" value="7"></td><td>100%</td></tr>
-                                    <tr class="total-row"><td>Nota Final</td><td><input type="text" class="editable-input" value="" placeholder="-"></td><td>100%</td></tr>
-                                </tbody>
-                            </table>
+                            <div class="table-responsive-wrapper">
+                                <table class="grades-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Detalle de evaluación</th>
+                                            <th style="text-align:center;">Nota</th>
+                                            <th style="text-align:center;">Peso</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabla-notas-body">
+                                        <tr><td>Evaluación Diagnóstica</td><td style="text-align:center;"><input type="text" class="editable-input" data-idx="0" value="17.5" oninput="guardarNotasCursoActual(false)"></td><td style="text-align:center;">0%</td></tr>
+                                        <tr><td>Evaluación Continua 1</td><td style="text-align:center;"><input type="text" class="editable-input" data-idx="1" value="17" oninput="guardarNotasCursoActual(true)"></td><td style="text-align:center;">18%</td></tr>
+                                        <tr><td>Evaluación Parcial</td><td style="text-align:center;"><input type="text" class="editable-input" data-idx="2" value="7.5" oninput="guardarNotasCursoActual(true)"></td><td style="text-align:center;">20%</td></tr>
+                                        <tr><td>Evaluación Continua 2</td><td style="text-align:center;"><input type="text" class="editable-input" data-idx="3" value="13.5" oninput="guardarNotasCursoActual(true)"></td><td style="text-align:center;">18%</td></tr>
+                                        <tr><td>Evaluación Continua 3</td><td style="text-align:center;"><input type="text" class="editable-input" data-idx="4" value="0" oninput="guardarNotasCursoActual(true)"></td><td style="text-align:center;">19%</td></tr>
+                                        <tr><td>Evaluación Final</td><td style="text-align:center;"><input type="text" class="editable-input" data-idx="5" value="0" oninput="guardarNotasCursoActual(true)"></td><td style="text-align:center;">25%</td></tr>
+                                        <tr><td>Promedio Parcial</td><td style="text-align:center;"><input type="text" class="editable-input" data-idx="6" value="7" oninput="guardarNotasCursoActual(false)"></td><td style="text-align:center;">100%</td></tr>
+                                        <tr class="total-row"><td>Nota Final</td><td style="text-align:center;"><input type="text" class="editable-input" data-idx="7" id="nota-final-input" value="" placeholder="-" oninput="guardarNotasCursoActual(false)"></td><td style="text-align:center;">100%</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
                             <div class="formula-note">Nota Final calculada automáticamente por ponderación de pesos.</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- VISTA 3: ASISTENCIAS (TOTALMENTE EDITABLE) -->
+                <!-- VISTA 3: ASISTENCIAS (TOTALMENTE EDITABLE Y GUARDABLE) -->
                 <div id="view-asistencias" class="hidden dynamic-view">
                     <div class="notes-top-filters">
                         <div class="filters-left">
                             <div class="filter-group">
                                 <label>Programa o carrera</label>
-                                <input type="text" class="filter-select" value="ESTOMATOLOGIA">
+                                <input type="text" id="asis-input-carrera" class="filter-select" value="ESTOMATOLOGIA" oninput="guardarConfigGeneral()">
                             </div>
                             <div class="filter-group">
                                 <label>Ciclo</label>
-                                <input type="text" class="filter-select" value="2026-2">
+                                <input type="text" id="asis-input-ciclo" class="filter-select" value="2026-2" oninput="guardarConfigGeneral()">
                             </div>
                         </div>
                     </div>
@@ -1406,106 +1604,52 @@
                     <div class="notes-main-layout">
                         <div class="courses-sidebar-list" id="sidebar-cursos-asistencias"></div>
                         <div class="course-detail-card">
-                            <div style="margin-bottom: 15px;">
-                                <h3 id="asis-titulo-curso" style="font-size: 18px; font-weight: 700; color: #1b4985; text-transform: uppercase;">BIOLOGIA</h3>
+                            <div class="course-card-header">
+                                <h3 id="asis-titulo-curso" style="font-size: 16.5px; font-weight: 700; color: #1b4985; text-transform: uppercase;">BIOLOGÍA</h3>
                             </div>
                             
-                            <div class="course-info-meta" style="font-size: 11px; margin-bottom: 5px;"><strong>Docente(s):</strong> <input type="text" id="asis-docente" value="Isamar Celexe Bazo Soto" style="width: 250px; font-size: 11px;"></div>
-                            <div class="course-info-meta" style="font-size: 11px; margin-bottom: 5px;"><strong>Teoría:</strong> <input type="text" id="asis-teoria" value="Lunes 7:00 AM - 8:40 AM" style="width: 250px; font-size: 11px;"></div>
-                            <div class="course-info-meta" style="font-size: 11px; margin-bottom: 15px;"><strong>Práctica:</strong> <input type="text" id="asis-practica" value="Miércoles 8:40 AM - 10:20 AM" style="width: 250px; font-size: 11px;"></div>
+                            <div class="course-meta-grid">
+                                <div class="course-info-meta"><strong>Docente(s):</strong> <input type="text" id="asis-docente" value="Isamar Celexe Bazo Soto" oninput="sincronizarDetallesAsistencia()"></div>
+                                <div class="course-info-meta"><strong>Teoría:</strong> <input type="text" id="asis-teoria" value="Lunes 7:00 AM - 8:40 AM" oninput="sincronizarDetallesAsistencia()"></div>
+                                <div class="course-info-meta"><strong>Práctica:</strong> <input type="text" id="asis-practica" value="Miércoles 8:40 AM - 10:20 AM" oninput="sincronizarDetallesAsistencia()"></div>
+                            </div>
 
-                            <table class="grades-table">
-                                <thead>
-                                    <tr>
-                                        <th>Tipo</th>
-                                        <th>Fecha</th>
-                                        <th>Hora Inicio</th>
-                                        <th>Hora Fin</th>
-                                        <th>Estado</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="tabla-asistencias-body">
-                                    <tr>
-                                        <td><input type="text" class="table-input" value="PRA"></td>
-                                        <td><input type="text" class="table-input" value="Miércoles 11/11/2026"></td>
-                                        <td><input type="text" class="table-input" value="8:40 AM"></td>
-                                        <td><input type="text" class="table-input" value="10:20 AM"></td>
-                                        <td><input type="text" class="table-input" value="✔️ Asistencia"></td>
-                                    </tr>
-                                    <tr>
-                                        <td><input type="text" class="table-input" value="TEO"></td>
-                                        <td><input type="text" class="table-input" value="Lunes 09/11/2026"></td>
-                                        <td><input type="text" class="table-input" value="7:00 AM"></td>
-                                        <td><input type="text" class="table-input" value="8:40 AM"></td>
-                                        <td><input type="text" class="table-input" value="❌ Falta"></td>
-                                    </tr>
-                                    <tr>
-                                        <td><input type="text" class="table-input" value="PRA"></td>
-                                        <td><input type="text" class="table-input" value="Miércoles 04/11/2026"></td>
-                                        <td><input type="text" class="table-input" value="8:40 AM"></td>
-                                        <td><input type="text" class="table-input" value="10:20 AM"></td>
-                                        <td><input type="text" class="table-input" value="✔️ Asistencia"></td>
-                                    </tr>
-                                    <tr>
-                                        <td><input type="text" class="table-input" value="TEO"></td>
-                                        <td><input type="text" class="table-input" value="Lunes 02/11/2026"></td>
-                                        <td><input type="text" class="table-input" value="7:00 AM"></td>
-                                        <td><input type="text" class="table-input" value="8:40 AM"></td>
-                                        <td><input type="text" class="table-input" value="✔️ Asistencia"></td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                            <div class="table-responsive-wrapper">
+                                <table class="grades-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Tipo</th>
+                                            <th>Fecha</th>
+                                            <th>Inicio</th>
+                                            <th>Fin</th>
+                                            <th>Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabla-asistencias-body"></tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- VISTA 4: PAGOS (ARMADAS 1 AL 5 COMO LA IMAGEN) -->
+                <!-- VISTA 4: PAGOS (ARMADAS 1 AL 5 EDITABLES Y GUARDABLES) -->
                 <div id="view-pagos" class="hidden dynamic-view">
-                    <div class="section-title" style="margin-bottom: 20px;">Cargos pendientes</div>
+                    <div class="section-title" style="margin-bottom: 16px;">Cargos pendientes</div>
                     
                     <div class="payments-card-container">
-                        <table class="payments-table">
-                            <thead>
-                                <tr>
-                                    <th>Concepto De Pago</th>
-                                    <th>Vencimiento</th>
-                                    <th>Importe</th>
-                                    <th>Estado</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><input type="text" class="table-input" value="Armada N°1"></td>
-                                    <td><input type="text" class="table-input" value="2026-08-01"></td>
-                                    <td><input type="text" class="table-input" value="S/1401.40"></td>
-                                    <td><span class="badge-pending">Pendiente</span></td>
-                                </tr>
-                                <tr>
-                                    <td><input type="text" class="table-input" value="Armada N°2"></td>
-                                    <td><input type="text" class="table-input" value="2026-09-01"></td>
-                                    <td><input type="text" class="table-input" value="S/1401.40"></td>
-                                    <td><span class="badge-pending">Pendiente</span></td>
-                                </tr>
-                                <tr>
-                                    <td><input type="text" class="table-input" value="Armada N°3"></td>
-                                    <td><input type="text" class="table-input" value="2026-10-01"></td>
-                                    <td><input type="text" class="table-input" value="S/1401.40"></td>
-                                    <td><span class="badge-pending">Pendiente</span></td>
-                                </tr>
-                                <tr>
-                                    <td><input type="text" class="table-input" value="Armada N°4"></td>
-                                    <td><input type="text" class="table-input" value="2026-11-01"></td>
-                                    <td><input type="text" class="table-input" value="S/1401.40"></td>
-                                    <td><span class="badge-pending">Pendiente</span></td>
-                                </tr>
-                                <tr>
-                                    <td><input type="text" class="table-input" value="Armada N°5"></td>
-                                    <td><input type="text" class="table-input" value="2026-12-01"></td>
-                                    <td><input type="text" class="table-input" value="S/1401.40"></td>
-                                    <td><span class="badge-pending">Pendiente</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <div class="table-responsive-wrapper">
+                            <table class="payments-table">
+                                <thead>
+                                    <tr>
+                                        <th>Concepto De Pago</th>
+                                        <th>Vencimiento</th>
+                                        <th>Importe</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-pagos-body"></tbody>
+                            </table>
+                        </div>
                     </div>
 
                     <div class="payments-card-container">
@@ -1558,7 +1702,7 @@
             </div>
             <div class="form-group">
                 <label>Subir Foto desde tu Galería</label>
-                <input type="file" id="edit-file-avatar" accept="image/*" style="font-size: 11px; padding: 4px;">
+                <input type="file" id="edit-file-avatar" accept="image/*" style="font-size: 11px; padding: 6px;">
             </div>
             <div class="form-group">
                 <label>O pega la URL de Imagen</label>
@@ -1599,91 +1743,131 @@
     </div>
 
     <script>
+        /* ==================== SISTEMA DE ALMACENAMIENTO UNIVERSAL (MÓVIL + PC) ==================== */
+        const STORAGE_PREFIX = 'ucsur_portal_v2_';
+
+        function guardarStorage(clave, valor) {
+            const json = JSON.stringify(valor);
+            try {
+                localStorage.setItem(STORAGE_PREFIX + clave, json);
+            } catch (e) {
+                console.warn('LocalStorage lleno, usando respaldo de sesión:', e);
+            }
+            try {
+                sessionStorage.setItem(STORAGE_PREFIX + clave, json);
+            } catch (e) {}
+        }
+
+        function leerStorage(clave, defecto) {
+            try {
+                const rawLocal = localStorage.getItem(STORAGE_PREFIX + clave);
+                if (rawLocal !== null) return JSON.parse(rawLocal);
+                const rawSession = sessionStorage.getItem(STORAGE_PREFIX + clave);
+                if (rawSession !== null) return JSON.parse(rawSession);
+            } catch (e) {}
+            return defecto;
+        }
+
+        /* ==================== DATOS INICIALES ==================== */
         let cursoSeleccionadoIndex = 0;
         let cursoAsistenciaIndex = 0;
 
-        let datosCursos = JSON.parse(localStorage.getItem('portal_cursos')) || [
-            { nombre: "Biología", docente: "Kingleono", teoria: "Lunes 7:00 AM - 8:40 AM", practica: "Miércoles 8:40 AM - 10:20 AM" },
-            { nombre: "Educacion Ambiental", docente: "Carlos Iz", teoria: "Martes 9:00 AM - 10:40 AM", practica: "Jueves 11:00 AM - 12:40 PM" },
-            { nombre: "Expresion Artistica", docente: "Ana Torres", teoria: "Miércoles 2:00 PM - 3:40 PM", practica: "Viernes 2:00 PM - 3:40 PM" },
-            { nombre: "Ingles", docente: "John Smith", teoria: "Lunes 10:00 AM - 11:40 AM", practica: "Miércoles 10:00 AM - 11:40 AM" },
-            { nombre: "Matematica General", docente: "Rosa Laura Gomez", teoria: "Martes 2:00 PM - 3:40 PM", practica: "Jueves 2:00 PM - 3:40 PM" },
-            { nombre: "Quimica", docente: "Luis Alberto Cardenas", teoria: "Viernes 8:00 AM - 9:40 AM", practica: "Sábados 8:00 AM - 9:40 AM" },
-            { nombre: "Anatomía Humana", docente: "Dr. Walter White", teoria: "Lunes 2:00 PM - 4:00 PM", practica: "Martes 2:00 PM - 4:00 PM" },
-            { nombre: "Fisiología General", docente: "Dra. Carmen Rosa", teoria: "Miércoles 4:00 PM - 6:00 PM", practica: "Viernes 4:00 PM - 6:00 PM" },
-            { nombre: "Genética", docente: "Dr. Julio César", teoria: "Jueves 8:00 AM - 10:00 AM", practica: "Sábados 10:00 AM - 12:00 PM" }
+        const notasPorDefecto = ["17.5", "17", "7.5", "13.5", "0", "0", "7", ""];
+        const asistenciasPorDefecto = [
+            { tipo: "PRA", fecha: "Miércoles 11/11/2026", inicio: "8:40 AM", fin: "10:20 AM", estado: "✔️ Asistencia" },
+            { tipo: "TEO", fecha: "Lunes 09/11/2026", inicio: "7:00 AM", fin: "8:40 AM", estado: "❌ Falta" },
+            { tipo: "PRA", fecha: "Miércoles 04/11/2026", inicio: "8:40 AM", fin: "10:20 AM", estado: "✔️ Asistencia" },
+            { tipo: "TEO", fecha: "Lunes 02/11/2026", inicio: "7:00 AM", fin: "8:40 AM", estado: "✔️ Asistencia" }
         ];
 
+        const cursosIniciales = [
+            { nombre: "Biología", docente: "Kingleono", teoria: "Lunes 7:00 AM - 8:40 AM", practica: "Miércoles 8:40 AM - 10:20 AM", notas: [...notasPorDefecto], asistencias: JSON.parse(JSON.stringify(asistenciasPorDefecto)) },
+            { nombre: "Educacion Ambiental", docente: "Carlos Iz", teoria: "Martes 9:00 AM - 10:40 AM", practica: "Jueves 11:00 AM - 12:40 PM", notas: [...notasPorDefecto], asistencias: JSON.parse(JSON.stringify(asistenciasPorDefecto)) },
+            { nombre: "Expresion Artistica", docente: "Ana Torres", teoria: "Miércoles 2:00 PM - 3:40 PM", practica: "Viernes 2:00 PM - 3:40 PM", notas: [...notasPorDefecto], asistencias: JSON.parse(JSON.stringify(asistenciasPorDefecto)) },
+            { nombre: "Ingles", docente: "John Smith", teoria: "Lunes 10:00 AM - 11:40 AM", practica: "Miércoles 10:00 AM - 11:40 AM", notas: [...notasPorDefecto], asistencias: JSON.parse(JSON.stringify(asistenciasPorDefecto)) },
+            { nombre: "Matematica General", docente: "Rosa Laura Gomez", teoria: "Martes 2:00 PM - 3:40 PM", practica: "Jueves 2:00 PM - 3:40 PM", notas: [...notasPorDefecto], asistencias: JSON.parse(JSON.stringify(asistenciasPorDefecto)) },
+            { nombre: "Quimica", docente: "Luis Alberto Cardenas", teoria: "Viernes 8:00 AM - 9:40 AM", practica: "Sábados 8:00 AM - 9:40 AM", notas: [...notasPorDefecto], asistencias: JSON.parse(JSON.stringify(asistenciasPorDefecto)) },
+            { nombre: "Anatomía Humana", docente: "Dr. Walter White", teoria: "Lunes 2:00 PM - 4:00 PM", practica: "Martes 2:00 PM - 4:00 PM", notas: [...notasPorDefecto], asistencias: JSON.parse(JSON.stringify(asistenciasPorDefecto)) },
+            { nombre: "Fisiología General", docente: "Dra. Carmen Rosa", teoria: "Miércoles 4:00 PM - 6:00 PM", practica: "Viernes 4:00 PM - 6:00 PM", notas: [...notasPorDefecto], asistencias: JSON.parse(JSON.stringify(asistenciasPorDefecto)) },
+            { nombre: "Genética", docente: "Dr. Julio César", teoria: "Jueves 8:00 AM - 10:00 AM", practica: "Sábados 10:00 AM - 12:00 PM", notas: [...notasPorDefecto], asistencias: JSON.parse(JSON.stringify(asistenciasPorDefecto)) }
+        ];
+
+        const pagosIniciales = [
+            { concepto: "Armada N°1", vencimiento: "2026-08-01", importe: "S/1401.40", estado: "Pendiente" },
+            { concepto: "Armada N°2", vencimiento: "2026-09-01", importe: "S/1401.40", estado: "Pendiente" },
+            { concepto: "Armada N°3", vencimiento: "2026-10-01", importe: "S/1401.40", estado: "Pendiente" },
+            { concepto: "Armada N°4", vencimiento: "2026-11-01", importe: "S/1401.40", estado: "Pendiente" },
+            { concepto: "Armada N°5", vencimiento: "2026-12-01", importe: "S/1401.40", estado: "Pendiente" }
+        ];
+
+        let datosCursos = leerStorage('cursos', cursosIniciales);
+        let datosPagos = leerStorage('pagos', pagosIniciales);
+        let configGeneral = leerStorage('config', {
+            carreraNotas: "Estomatología",
+            cicloNotas: "2026-2",
+            carreraAsis: "ESTOMATOLOGIA",
+            cicloAsis: "2026-2"
+        });
+
+        /* ==================== INICIALIZACIÓN ==================== */
         document.addEventListener("DOMContentLoaded", () => {
-            const savedData = JSON.parse(localStorage.getItem('portal_user'));
-            if (savedData) {
-                actualizarUI(savedData.name, savedData.code, savedData.email, savedData.avatar);
+            // Cargar Perfil Guardado
+            const savedUser = leerStorage('user', null);
+            if (savedUser) {
+                actualizarUI(savedUser.name, savedUser.code, savedUser.email, savedUser.avatar);
             }
+
+            // Cargar Filtros Guardados
+            document.getElementById('input-carrera').value = configGeneral.carreraNotas || "Estomatología";
+            document.getElementById('input-ciclo').value = configGeneral.cicloNotas || "2026-2";
+            document.getElementById('asis-input-carrera').value = configGeneral.carreraAsis || "ESTOMATOLOGIA";
+            document.getElementById('asis-input-ciclo').value = configGeneral.cicloAsis || "2026-2";
+
+            // Asegurar estructura en cursos antiguos
+            datosCursos.forEach(c => {
+                if (!c.notas) c.notas = [...notasPorDefecto];
+                if (!c.asistencias) c.asistencias = JSON.parse(JSON.stringify(asistenciasPorDefecto));
+            });
+
             renderizarSidebarCursos();
             renderizarSidebarAsistencias();
+            renderizarPagos();
+
             if (datosCursos.length > 0) {
                 seleccionarCurso(0);
                 seleccionarCursoAsistencia(0);
             }
+
+            // Si ya había iniciado sesión antes en este dispositivo, mantener sesión o mostrar login
+            const sesionActiva = leerStorage('sesion_activa', false);
+            if (sesionActiva) {
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('portal-app').classList.remove('hidden');
+            }
         });
 
+        function guardarConfigGeneral() {
+            configGeneral = {
+                carreraNotas: document.getElementById('input-carrera').value,
+                cicloNotas: document.getElementById('input-ciclo').value,
+                carreraAsis: document.getElementById('asis-input-carrera').value,
+                cicloAsis: document.getElementById('asis-input-ciclo').value
+            };
+            guardarStorage('config', configGeneral);
+        }
+
+        /* ==================== RENDERIZADO CURSOS Y NOTAS ==================== */
         function renderizarSidebarCursos() {
             const sidebar = document.getElementById('sidebar-cursos-notas');
             sidebar.innerHTML = '';
             datosCursos.forEach((curso, idx) => {
                 const btn = document.createElement('div');
                 btn.className = `course-nav-btn ${idx === cursoSeleccionadoIndex ? 'active' : ''}`;
-                btn.innerHTML = `${curso.nombre} <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>`;
+                btn.innerHTML = `<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${curso.nombre}</span> <i class="fa-solid fa-chevron-right" style="font-size:10px; flex-shrink:0;"></i>`;
                 btn.onclick = () => seleccionarCurso(idx);
                 sidebar.appendChild(btn);
             });
-            localStorage.setItem('portal_cursos', JSON.stringify(datosCursos));
-        }
-
-        function renderizarSidebarAsistencias() {
-            const sidebar = document.getElementById('sidebar-cursos-asistencias');
-            sidebar.innerHTML = '';
-            datosCursos.forEach((curso, idx) => {
-                const btn = document.createElement('div');
-                btn.className = `course-nav-btn ${idx === cursoAsistenciaIndex ? 'active' : ''}`;
-                btn.innerHTML = `${curso.nombre} <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>`;
-                btn.onclick = () => seleccionarCursoAsistencia(idx);
-                sidebar.appendChild(btn);
-            });
-        }
-
-        function toggleMobileSidebar() {
-            document.getElementById('app-sidebar').classList.toggle('mobile-open');
-        }
-
-        function cambiarVista(vista) {
-            document.getElementById('view-inicio').classList.add('hidden');
-            document.getElementById('view-notas').classList.add('hidden');
-            document.getElementById('view-asistencias').classList.add('hidden');
-            document.getElementById('view-pagos').classList.add('hidden');
-            
-            document.getElementById('nav-inicio').classList.remove('active');
-            document.getElementById('nav-notas').classList.remove('active');
-            document.getElementById('nav-pagos').classList.remove('active');
-
-            if (vista === 'inicio') {
-                document.getElementById('view-inicio').classList.remove('hidden');
-                document.getElementById('nav-inicio').classList.add('active');
-            } else if (vista === 'notas') {
-                document.getElementById('view-notas').classList.remove('hidden');
-                document.getElementById('nav-notas').classList.add('active');
-                renderizarSidebarCursos();
-            } else if (vista === 'asistencias') {
-                document.getElementById('view-asistencias').classList.remove('hidden');
-                renderizarSidebarAsistencias();
-            } else if (vista === 'pagos') {
-                document.getElementById('view-pagos').classList.remove('hidden');
-                document.getElementById('nav-pagos').classList.add('active');
-            }
-
-            if (window.innerWidth <= 900) {
-                document.getElementById('app-sidebar').classList.remove('mobile-open');
-            }
+            guardarStorage('cursos', datosCursos);
         }
 
         function seleccionarCurso(index) {
@@ -1699,10 +1883,76 @@
             document.getElementById('det-teoria').value = curso.teoria;
             document.getElementById('det-practica').value = curso.practica;
 
+            // Cargar notas guardadas de este curso
+            const inputsNotas = document.querySelectorAll('#tabla-notas-body .editable-input');
+            const notasGuardadas = curso.notas || [...notasPorDefecto];
+            inputsNotas.forEach((inp, i) => {
+                inp.value = notasGuardadas[i] !== undefined ? notasGuardadas[i] : "";
+            });
+
             const botones = document.querySelectorAll('#sidebar-cursos-notas .course-nav-btn');
             botones.forEach((btn, idx) => {
                 if (idx === index) btn.classList.add('active');
                 else btn.classList.remove('active');
+            });
+        }
+
+        function guardarNotasCursoActual(recalcularFinal) {
+            const curso = datosCursos[cursoSeleccionadoIndex];
+            if (!curso) return;
+
+            const inputsNotas = document.querySelectorAll('#tabla-notas-body .editable-input');
+            const valores = Array.from(inputsNotas).map(inp => inp.value);
+
+            if (recalcularFinal) {
+                const pesos = [0, 0.18, 0.20, 0.18, 0.19, 0.25];
+                let suma = 0;
+                let hayDato = false;
+                for (let i = 1; i <= 5; i++) {
+                    const num = parseFloat(valores[i]);
+                    if (!isNaN(num)) {
+                        suma += num * pesos[i];
+                        hayDato = true;
+                    }
+                }
+                if (hayDato) {
+                    const finalCalc = (Math.round(suma * 100) / 100).toString();
+                    valores[7] = finalCalc;
+                    document.getElementById('nota-final-input').value = finalCalc;
+                }
+            }
+
+            curso.notas = valores;
+            guardarStorage('cursos', datosCursos);
+        }
+
+        function sincronizarNombreCurso() {
+            const nuevoNombre = document.getElementById('det-nombre-curso').value;
+            datosCursos[cursoSeleccionadoIndex].nombre = nuevoNombre;
+            renderizarSidebarCursos();
+            renderizarSidebarAsistencias();
+            if (cursoAsistenciaIndex === cursoSeleccionadoIndex) {
+                document.getElementById('asis-titulo-curso').innerText = nuevoNombre;
+            }
+        }
+
+        function sincronizarDetalles() {
+            datosCursos[cursoSeleccionadoIndex].docente = document.getElementById('det-docente').value;
+            datosCursos[cursoSeleccionadoIndex].teoria = document.getElementById('det-teoria').value;
+            datosCursos[cursoSeleccionadoIndex].practica = document.getElementById('det-practica').value;
+            guardarStorage('cursos', datosCursos);
+        }
+
+        /* ==================== RENDERIZADO ASISTENCIAS ==================== */
+        function renderizarSidebarAsistencias() {
+            const sidebar = document.getElementById('sidebar-cursos-asistencias');
+            sidebar.innerHTML = '';
+            datosCursos.forEach((curso, idx) => {
+                const btn = document.createElement('div');
+                btn.className = `course-nav-btn ${idx === cursoAsistenciaIndex ? 'active' : ''}`;
+                btn.innerHTML = `<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${curso.nombre}</span> <i class="fa-solid fa-chevron-right" style="font-size:10px; flex-shrink:0;"></i>`;
+                btn.onclick = () => seleccionarCursoAsistencia(idx);
+                sidebar.appendChild(btn);
             });
         }
 
@@ -1719,6 +1969,22 @@
             document.getElementById('asis-teoria').value = curso.teoria;
             document.getElementById('asis-practica').value = curso.practica;
 
+            const tbody = document.getElementById('tabla-asistencias-body');
+            tbody.innerHTML = '';
+            const listaAsis = curso.asistencias || JSON.parse(JSON.stringify(asistenciasPorDefecto));
+
+            listaAsis.forEach((fila, rowIdx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><input type="text" class="table-input" value="${fila.tipo}" oninput="actualizarFilaAsistencia(${rowIdx}, 'tipo', this.value)"></td>
+                    <td><input type="text" class="table-input" value="${fila.fecha}" oninput="actualizarFilaAsistencia(${rowIdx}, 'fecha', this.value)"></td>
+                    <td><input type="text" class="table-input" value="${fila.inicio}" oninput="actualizarFilaAsistencia(${rowIdx}, 'inicio', this.value)"></td>
+                    <td><input type="text" class="table-input" value="${fila.fin}" oninput="actualizarFilaAsistencia(${rowIdx}, 'fin', this.value)"></td>
+                    <td><input type="text" class="table-input" value="${fila.estado}" oninput="actualizarFilaAsistencia(${rowIdx}, 'estado', this.value)"></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
             const botones = document.querySelectorAll('#sidebar-cursos-asistencias .course-nav-btn');
             botones.forEach((btn, idx) => {
                 if (idx === index) btn.classList.add('active');
@@ -1726,19 +1992,45 @@
             });
         }
 
-        function sincronizarNombreCurso() {
-            const nuevoNombre = document.getElementById('det-nombre-curso').value;
-            datosCursos[cursoSeleccionadoIndex].nombre = nuevoNombre;
-            renderizarSidebarCursos();
+        function actualizarFilaAsistencia(rowIdx, campo, valor) {
+            const curso = datosCursos[cursoAsistenciaIndex];
+            if (!curso || !curso.asistencias[rowIdx]) return;
+            curso.asistencias[rowIdx][campo] = valor;
+            guardarStorage('cursos', datosCursos);
         }
 
-        function sincronizarDetalles() {
-            datosCursos[cursoSeleccionadoIndex].docente = document.getElementById('det-docente').value;
-            datosCursos[cursoSeleccionadoIndex].teoria = document.getElementById('det-teoria').value;
-            datosCursos[cursoSeleccionadoIndex].practica = document.getElementById('det-practica').value;
-            localStorage.setItem('portal_cursos', JSON.stringify(datosCursos));
+        function sincronizarDetallesAsistencia() {
+            const curso = datosCursos[cursoAsistenciaIndex];
+            if (!curso) return;
+            curso.docente = document.getElementById('asis-docente').value;
+            curso.teoria = document.getElementById('asis-teoria').value;
+            curso.practica = document.getElementById('asis-practica').value;
+            guardarStorage('cursos', datosCursos);
         }
 
+        /* ==================== RENDERIZADO PAGOS ==================== */
+        function renderizarPagos() {
+            const tbody = document.getElementById('tabla-pagos-body');
+            tbody.innerHTML = '';
+            datosPagos.forEach((pago, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><input type="text" class="table-input" value="${pago.concepto}" oninput="actualizarPago(${idx}, 'concepto', this.value)"></td>
+                    <td><input type="text" class="table-input" value="${pago.vencimiento}" oninput="actualizarPago(${idx}, 'vencimiento', this.value)"></td>
+                    <td><input type="text" class="table-input" value="${pago.importe}" oninput="actualizarPago(${idx}, 'importe', this.value)"></td>
+                    <td><span class="badge-pending" contenteditable="true" onblur="actualizarPago(${idx}, 'estado', this.innerText)">${pago.estado}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function actualizarPago(idx, campo, valor) {
+            if (!datosPagos[idx]) return;
+            datosPagos[idx][campo] = valor;
+            guardarStorage('pagos', datosPagos);
+        }
+
+        /* ==================== GESTIÓN DE CURSOS ==================== */
         function abrirModalNuevoCurso() {
             document.getElementById('modal-nuevo-curso').classList.remove('hidden');
         }
@@ -1762,7 +2054,9 @@
                 nombre: nombre,
                 docente: docente || "Por asignar",
                 teoria: teoria || "Por definir",
-                practica: practica || "Por definir"
+                practica: practica || "Por definir",
+                notas: [...notasPorDefecto],
+                asistencias: JSON.parse(JSON.stringify(asistenciasPorDefecto))
             });
 
             cerrarModalNuevoCurso();
@@ -1781,12 +2075,50 @@
                 alert("Debes tener al menos un curso registrado.");
                 return;
             }
-            if (confirm(`¿Estás seguro de eliminar el curso "${datosCursos[cursoSeleccionadoIndex].nombre}"?`)) {
+            if (confirm(`¿Eliminar el curso "${datosCursos[cursoSeleccionadoIndex].nombre}"?`)) {
                 datosCursos.splice(cursoSeleccionadoIndex, 1);
                 renderizarSidebarCursos();
                 renderizarSidebarAsistencias();
                 seleccionarCurso(0);
                 seleccionarCursoAsistencia(0);
+            }
+        }
+
+        /* ==================== NAVEGACIÓN Y LOGIN ==================== */
+        function toggleMobileSidebar() {
+            document.getElementById('app-sidebar').classList.toggle('mobile-open');
+        }
+
+        function cambiarVista(vista) {
+            document.getElementById('view-inicio').classList.add('hidden');
+            document.getElementById('view-notas').classList.add('hidden');
+            document.getElementById('view-asistencias').classList.add('hidden');
+            document.getElementById('view-pagos').classList.add('hidden');
+            
+            document.getElementById('nav-inicio').classList.remove('active');
+            document.getElementById('nav-notas').classList.remove('active');
+            document.getElementById('nav-asistencias').classList.remove('active');
+            document.getElementById('nav-pagos').classList.remove('active');
+
+            if (vista === 'inicio') {
+                document.getElementById('view-inicio').classList.remove('hidden');
+                document.getElementById('nav-inicio').classList.add('active');
+            } else if (vista === 'notas') {
+                document.getElementById('view-notas').classList.remove('hidden');
+                document.getElementById('nav-notas').classList.add('active');
+                renderizarSidebarCursos();
+            } else if (vista === 'asistencias') {
+                document.getElementById('view-asistencias').classList.remove('hidden');
+                document.getElementById('nav-asistencias').classList.add('active');
+                renderizarSidebarAsistencias();
+                seleccionarCursoAsistencia(cursoAsistenciaIndex);
+            } else if (vista === 'pagos') {
+                document.getElementById('view-pagos').classList.remove('hidden');
+                document.getElementById('nav-pagos').classList.add('active');
+            }
+
+            if (window.innerWidth <= 900) {
+                document.getElementById('app-sidebar').classList.remove('mobile-open');
             }
         }
 
@@ -1797,13 +2129,15 @@
                 document.getElementById('login-screen').classList.add('hidden');
                 document.getElementById('portal-app').classList.remove('hidden');
                 btnText.innerHTML = 'Iniciar sesión con Microsoft';
-            }, 1000);
+                guardarStorage('sesion_activa', true);
+            }, 800);
         }
 
         function cerrarSesion() {
             document.getElementById('profile-popup').classList.add('hidden');
             document.getElementById('portal-app').classList.add('hidden');
             document.getElementById('login-screen').classList.remove('hidden');
+            guardarStorage('sesion_activa', false);
         }
 
         function toggleSubmenu(id) {
@@ -1815,11 +2149,14 @@
             document.getElementById('profile-popup').classList.toggle('hidden');
         }
 
-        window.addEventListener('click', () => {
+        window.addEventListener('click', (e) => {
             const popup = document.getElementById('profile-popup');
-            if (!popup.classList.contains('hidden')) popup.classList.add('hidden');
+            if (!popup.classList.contains('hidden') && !popup.contains(e.target)) {
+                popup.classList.add('hidden');
+            }
         });
 
+        /* ==================== EDICIÓN DE PERFIL CON COMPRESIÓN DE FOTO ==================== */
         function abrirModalEditar() {
             document.getElementById('profile-popup').classList.add('hidden');
             document.getElementById('modal-edit').classList.remove('hidden');
@@ -1835,7 +2172,8 @@
             document.getElementById('pop-name').innerText = name;
             document.getElementById('pop-email').innerText = email;
             document.getElementById('header-avatar').src = avatar;
-            document.getElementById('welcome-title').innerText = `¡Hola ${name.split(' ')[0]}! Bienvenido.`;
+            const primerNombre = name.trim().split(' ')[0] || 'Estudiante';
+            document.getElementById('welcome-title').innerText = `¡Hola ${primerNombre}! Bienvenido.`;
 
             document.getElementById('edit-name').value = name;
             document.getElementById('edit-code').value = code;
@@ -1843,20 +2181,50 @@
             document.getElementById('edit-avatar').value = avatar;
         }
 
+        function comprimirImagen(file, callback) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_SIZE = 220;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > MAX_SIZE) {
+                            height *= MAX_SIZE / width;
+                            width = MAX_SIZE;
+                        }
+                    } else {
+                        if (height > MAX_SIZE) {
+                            width *= MAX_SIZE / height;
+                            height = MAX_SIZE;
+                        }
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    callback(canvas.toDataURL('image/jpeg', 0.8));
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
         function guardarDatosUsuario() {
-            const name = document.getElementById('edit-name').value;
-            const code = document.getElementById('edit-code').value;
-            const email = document.getElementById('edit-email').value;
-            let avatar = document.getElementById('edit-avatar').value;
+            const name = document.getElementById('edit-name').value.trim() || "Alex Torres";
+            const code = document.getElementById('edit-code').value.trim() || "100582910";
+            const email = document.getElementById('edit-email').value.trim() || `${code}@cientifica.edu.pe`;
+            let avatar = document.getElementById('edit-avatar').value.trim();
 
             const fileInput = document.getElementById('edit-file-avatar');
             if (fileInput.files && fileInput.files[0]) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    avatar = e.target.result;
-                    salvarYActualizar(name, code, email, avatar);
-                };
-                reader.readAsDataURL(fileInput.files[0]);
+                comprimirImagen(fileInput.files[0], (compressedBase64) => {
+                    salvarYActualizar(name, code, email, compressedBase64);
+                    fileInput.value = '';
+                });
             } else {
                 salvarYActualizar(name, code, email, avatar);
             }
@@ -1864,7 +2232,7 @@
 
         function salvarYActualizar(name, code, email, avatar) {
             const userData = { name, code, email, avatar };
-            localStorage.setItem('portal_user', JSON.stringify(userData));
+            guardarStorage('user', userData);
             actualizarUI(name, code, email, avatar);
             cerrarModalEditar();
         }
