@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>MiPortal - Universidad Científica del Sur</title>
-    <!-- Icono de pestaña limpio -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
     
     <!-- FontAwesome & Google Fonts -->
@@ -19,9 +18,10 @@
             --bg-light: #f4f6f9;
             --text-dark: #333333;
             --text-muted: #666666;
-            --border-color: #e0e0e0;
+            --border-color: #e6e9ef;
             --sidebar-width: 260px;
-            --accent-blue: #0066cc;
+            --accent-blue: #0066e6;
+            --nav-text: #476082;
         }
 
         * {
@@ -40,11 +40,86 @@
 
         .hidden { display: none !important; }
 
+        /* ==================== CONTROL DE MODO EDICIÓN OCULTO (3 TOQUES) ==================== */
+        body:not(.edit-mode) .edit-only {
+            display: none !important;
+        }
+
+        body:not(.edit-mode) input.clean-readonly,
+        body:not(.edit-mode) .course-title-input,
+        body:not(.edit-mode) .course-info-meta input[type="text"],
+        body:not(.edit-mode) .grades-table input.editable-input,
+        body:not(.edit-mode) .table-input,
+        body:not(.edit-mode) .schedule-prog-title input,
+        body:not(.edit-mode) .schedule-datetime-line input,
+        body:not(.edit-mode) .schedule-date-range-input,
+        body:not(.edit-mode) .resumen-big-val,
+        body:not(.edit-mode) .credit-pill-input,
+        body:not(.edit-mode) .resumen-underline-input-wrap input {
+            pointer-events: none;
+            border-color: transparent !important;
+            background: transparent !important;
+        }
+
+        body:not(.edit-mode) [contenteditable="true"] {
+            pointer-events: none;
+        }
+
+        body:not(.edit-mode) .sched-hour-cell {
+            cursor: default;
+        }
+        body:not(.edit-mode) .sched-hour-cell:hover {
+            background-color: transparent;
+        }
+
+        body.edit-mode .edit-indicator-badge {
+            display: inline-flex;
+        }
+
+        .edit-indicator-badge {
+            display: none;
+            align-items: center;
+            gap: 5px;
+            background: rgba(242, 139, 36, 0.22);
+            border: 1px solid rgba(242, 139, 36, 0.65);
+            color: #ffd8a8;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 12px;
+            letter-spacing: 0.3px;
+        }
+
+        /* Toast flotante discreto al activar/desactivar edición */
+        .secret-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(26, 43, 76, 0.94);
+            color: #ffffff;
+            padding: 9px 18px;
+            border-radius: 24px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+        }
+        .secret-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
         /* Estilo del Logo Oficial UCSUR */
         .ucsour-logo {
             display: inline-flex;
             flex-direction: column;
             line-height: 1;
+            user-select: none;
+            cursor: pointer;
         }
         .ucsour-logo .top-uni {
             font-size: 11px;
@@ -353,101 +428,139 @@
             width: 100%;
         }
 
-        /* Sidebar Navigation */
+        /* ==================== SIDEBAR NAVIGATION (RÉPLICA EXACTA IMAGEN 1) ==================== */
         .sidebar {
             width: var(--sidebar-width);
             background: #ffffff;
-            border-right: 1px solid var(--border-color);
-            padding: 15px 0;
+            border-right: 1px solid #eef0f4;
+            padding: 18px 0;
             flex-shrink: 0;
             transition: transform 0.3s ease;
         }
 
         .nav-item {
-            padding: 13px 25px;
+            padding: 14px 24px 14px 28px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            color: #3b5270;
+            color: var(--nav-text);
             text-decoration: none;
-            font-size: 13.5px;
+            font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: color 0.18s ease, background 0.18s ease;
             position: relative;
+            user-select: none;
         }
 
         .nav-item-left {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 15px;
         }
 
-        .nav-item i {
-            width: 18px;
-            text-align: center;
-            font-size: 15px;
-            color: #3b5270;
+        .nav-svg-icon {
+            width: 21px;
+            height: 21px;
+            flex-shrink: 0;
+            color: #5a708c;
+            transition: color 0.18s ease;
+        }
+
+        .nav-chevron-icon {
+            width: 14px;
+            height: 14px;
+            color: #5a708c;
+            transition: transform 0.2s ease, color 0.18s ease;
         }
 
         .nav-item:hover {
-            background: #f8f9fa;
+            background: #f9fbff;
             color: var(--accent-blue);
         }
-        .nav-item:hover i { color: var(--accent-blue); }
+        .nav-item:hover .nav-svg-icon,
+        .nav-item:hover .nav-chevron-icon {
+            color: var(--accent-blue);
+        }
 
         .nav-item.active {
             color: var(--accent-blue);
             font-weight: 700;
         }
-        .nav-item.active i { color: var(--accent-blue); }
+        .nav-item.active .nav-svg-icon {
+            color: var(--accent-blue);
+        }
         .nav-item.active::before {
             content: '';
             position: absolute;
             left: 0;
-            top: 0;
-            bottom: 0;
+            top: 5px;
+            bottom: 5px;
             width: 4px;
+            border-radius: 0 4px 4px 0;
             background-color: var(--accent-blue);
         }
 
-        .sol-symbol {
-            font-weight: 700;
-            font-size: 14px;
-            width: 18px;
-            text-align: center;
-            display: inline-block;
-            color: #3b5270;
-        }
-        .nav-item:hover .sol-symbol, .nav-item.active .sol-symbol { color: var(--accent-blue); }
-
         .submenu {
-            background: #fafbfc;
-            padding-left: 55px;
+            background: #ffffff;
+            padding: 2px 0 6px 0;
             display: none;
         }
 
         .submenu.open { display: block; }
 
         .submenu-item {
-            padding: 10px 0;
-            font-size: 12.5px;
-            color: #3b5270;
+            padding: 10px 24px 10px 44px;
+            font-size: 13.5px;
+            color: var(--nav-text);
             cursor: pointer;
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 14px;
             text-decoration: none;
             font-weight: 600;
             position: relative;
+            transition: color 0.18s ease;
         }
 
-        .submenu-item:hover, .submenu-item.active { color: var(--accent-blue); font-weight: 700; }
+        .submenu-item::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: #5a708c;
+            flex-shrink: 0;
+            transition: background-color 0.18s ease;
+        }
+
+        .submenu-item:hover,
+        .submenu-item.active {
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        .submenu-item:hover::before,
+        .submenu-item.active::before {
+            background-color: var(--accent-blue);
+        }
+
+        .submenu-item.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 4px;
+            bottom: 4px;
+            width: 4px;
+            border-radius: 0 4px 4px 0;
+            background-color: var(--accent-blue);
+        }
 
         /* Content Area */
         .content-area {
             flex: 1;
             padding: 30px;
             display: grid;
-            grid-template-columns: 1fr 310px;
+            grid-template-columns: 1fr 320px;
             gap: 30px;
             width: 100%;
         }
@@ -571,28 +684,104 @@
         }
         .news-link:hover { text-decoration: underline; }
 
-        /* Right Panel Widgets */
+        /* ==================== RIGHT PANEL WIDGETS (RÉPLICA EXACTA IMAGEN 2) ==================== */
         .widget-card {
             background: #ffffff;
             border-radius: 18px;
-            padding: 22px;
+            padding: 24px 22px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.04);
             margin-bottom: 22px;
             border: 1px solid #eef1f6;
         }
 
+        .schedule-widget-card {
+            min-height: 295px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
         .date-title-widget {
-            font-size: 13.5px;
+            font-size: 15px;
             font-weight: 700;
-            color: #1a2b4c;
-            margin-bottom: 15px;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 10px;
+            color: #164183;
+            margin-bottom: 20px;
+        }
+
+        .active-class-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: auto;
+        }
+
+        .active-class-item {
+            position: relative;
+            padding-left: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .active-class-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            bottom: 2px;
+            width: 3.5px;
+            border-radius: 3px;
+            background-color: #007bff;
+        }
+
+        .active-class-item.upcoming::before {
+            background-color: #93c5fd;
+        }
+
+        .active-class-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #111827;
+            line-height: 1.25;
+        }
+
+        .active-class-room {
+            font-size: 12.5px;
+            color: #6b7280;
+            font-weight: 400;
+        }
+
+        .active-class-time-row {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12.5px;
+            color: #4b5563;
+            margin-top: 2px;
+        }
+
+        .status-dot-sep {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: #cbd5e1;
+            display: inline-block;
+        }
+
+        .status-en-curso {
+            color: #164183;
+            font-weight: 700;
+        }
+
+        .status-proximo {
+            color: #0066cc;
+            font-weight: 600;
         }
 
         .schedule-box {
             text-align: center;
-            padding: 12px 0;
+            padding: 18px 0;
+            margin: auto 0;
         }
 
         .schedule-icon-circle {
@@ -609,9 +798,18 @@
             box-shadow: 0 4px 12px rgba(242,139,36,0.15);
         }
 
-        .schedule-box p { font-size: 12.5px; font-weight: 700; color: #333; margin-bottom: 4px; }
-        .schedule-box span { font-size: 11px; color: #777; display: block; margin-bottom: 12px; }
-        .ver-horario-link { font-size: 12px; color: var(--accent-blue); font-weight: 700; text-decoration: none; cursor: pointer; }
+        .schedule-box p { font-size: 13px; font-weight: 700; color: #333; margin-bottom: 4px; }
+        .schedule-box span { font-size: 11.5px; color: #777; display: block; }
+
+        .ver-horario-link {
+            font-size: 14px;
+            color: #0066e6;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 22px;
+        }
         .ver-horario-link:hover { text-decoration: underline; }
 
         .quick-links-list { display: flex; flex-direction: column; gap: 16px; }
@@ -784,7 +982,6 @@
             background: #f9fbfd;
         }
 
-        /* Botón discreto tipo ícono sutil */
         .btn-delete-course {
             background: transparent;
             color: #9aa5b4;
@@ -914,7 +1111,7 @@
             margin-top: 12px;
         }
 
-        /* ==================== VISTA PAGOS (ESTILO EXACTO) ==================== */
+        /* ==================== VISTA PAGOS ==================== */
         .payments-card-container {
             background: white;
             border-radius: 16px;
@@ -994,7 +1191,7 @@
         }
         .btn-pay-now:hover { background: #f8f9fc; }
 
-        /* ==================== VISTA HORARIO (ESTILO EXACTO IMAGEN 1) ==================== */
+        /* ==================== VISTA HORARIO ==================== */
         .schedule-view-header {
             margin-bottom: 16px;
         }
@@ -1104,6 +1301,7 @@
             display: flex;
             align-items: center;
             gap: 6px;
+            margin-left: auto;
         }
         .sched-nav-btn {
             background: #ffffff;
@@ -1135,7 +1333,7 @@
         .schedule-grid-canvas {
             position: relative;
             min-width: 780px;
-            height: 448px; /* 7 horas * 64px por hora (7 a.m. - 2 p.m.) */
+            height: 448px;
             display: grid;
             grid-template-columns: 74px repeat(7, 1fr);
             background: #ffffff;
@@ -1192,13 +1390,15 @@
             font-size: 10.5px;
             color: #2d4c73;
             line-height: 1.28;
-            cursor: pointer;
             overflow: hidden;
             z-index: 10;
             box-shadow: 0 1px 2px rgba(0,0,0,0.05);
             transition: transform 0.1s, box-shadow 0.15s;
         }
-        .sched-event-block:hover {
+        body.edit-mode .sched-event-block {
+            cursor: pointer;
+        }
+        body.edit-mode .sched-event-block:hover {
             box-shadow: 0 3px 8px rgba(51, 122, 183, 0.25);
             border-color: #2b7de9;
             z-index: 15;
@@ -1260,7 +1460,7 @@
             border-bottom: 1px solid #e5e7eb;
         }
 
-        /* ==================== VISTA RESUMEN ACADÉMICO (ESTILO EXACTO IMÁGENES 2 Y 3) ==================== */
+        /* ==================== VISTA RESUMEN ACADÉMICO ==================== */
         .resumen-title {
             font-size: 23px;
             font-weight: 700;
@@ -1475,7 +1675,6 @@
             background: #ffffff;
         }
 
-        /* Plan Curricular y Tablas de Resumen */
         .curricular-card {
             background: #ffffff;
             border-radius: 14px;
@@ -1918,10 +2117,13 @@
 </head>
 <body>
 
+    <!-- Toast discreto al tocar 3 veces -->
+    <div id="secret-toast" class="secret-toast"></div>
+
     <!-- 1. LOGIN SCREEN -->
     <div id="login-screen">
         <div class="login-header">
-            <div class="ucsour-logo">
+            <div class="ucsour-logo" onclick="registrarToqueSecreto()">
                 <span class="top-uni">UNIVERSIDAD</span>
                 <span class="main-cientifica">CIENTÍFICA</span>
                 <span class="sub-sur">DEL SUR</span>
@@ -1930,7 +2132,7 @@
 
         <div class="login-container">
             <div class="login-card">
-                <h2>¡Bienvenidos a Mi Portal!</h2>
+                <h2 onclick="registrarToqueSecreto()" style="user-select: none;">¡Bienvenidos a Mi Portal!</h2>
                 <p>Inicia sesión con tu correo Científica</p>
                 <p class="ejemplo">Ejm: 100333338@cientifica.edu.pe</p>
                 
@@ -1981,11 +2183,12 @@
         <header class="top-navbar">
             <div class="navbar-brand">
                 <button class="mobile-menu-btn" onclick="toggleMobileSidebar()"><i class="fa-solid fa-bars"></i></button>
-                <div class="ucsour-logo">
+                <div class="ucsour-logo" onclick="registrarToqueSecreto()" title="Mi Portal">
                     <span class="top-uni">UNIVERSIDAD</span>
                     <span class="main-cientifica">CIENTÍFICA</span>
                     <span class="sub-sur">DEL SUR</span>
                 </div>
+                <span class="edit-indicator-badge"><i class="fa-solid fa-pen"></i> Edición</span>
             </div>
             <div class="user-profile-btn" id="user-profile-toggle" onclick="toggleDropdown(event)">
                 <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" id="header-avatar" class="user-avatar-img" alt="Foto Usuario">
@@ -2003,7 +2206,7 @@
                 <div class="dropdown-name" id="pop-name">Alex Torres</div>
                 <div class="dropdown-email" id="pop-email">100582910@cientifica.edu.pe</div>
             </div>
-            <div class="dropdown-menu-item" onclick="abrirModalEditar()">
+            <div class="dropdown-menu-item edit-only" onclick="abrirModalEditar()">
                 <i class="fa-regular fa-user"></i>
                 <span>Editar Mi Perfil</span>
             </div>
@@ -2014,18 +2217,32 @@
         </div>
 
         <div class="main-wrapper">
-            <!-- Sidebar Left -->
+            <!-- Sidebar Left (Íconos SVG idénticos a la página oficial) -->
             <nav class="sidebar" id="app-sidebar">
                 <div class="nav-item active" id="nav-inicio" onclick="cambiarVista('inicio')">
                     <div class="nav-item-left">
-                        <i class="fa-solid fa-house"></i>
+                        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 10.5L12 3l9 7.5"></path>
+                            <path d="M5.5 9.5V20a1 1 0 0 0 1 1h3.5v-5.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V21h3.5a1 1 0 0 0 1-1V9.5"></path>
+                        </svg>
                         <span>Inicio</span>
                     </div>
                 </div>
                 
                 <div class="nav-item">
                     <div class="nav-item-left">
-                        <i class="fa-solid fa-dharmachakra"></i>
+                        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="8.5"></circle>
+                            <circle cx="12" cy="12" r="3.2"></circle>
+                            <line x1="12" y1="3.5" x2="12" y2="7"></line>
+                            <line x1="12" y1="17" x2="12" y2="20.5"></line>
+                            <line x1="3.5" y1="12" x2="7" y2="12"></line>
+                            <line x1="17" y1="12" x2="20.5" y2="12"></line>
+                            <line x1="6" y1="6" x2="8.5" y2="8.5"></line>
+                            <line x1="15.5" y1="15.5" x2="18" y2="18"></line>
+                            <line x1="18" y1="6" x2="15.5" y2="8.5"></line>
+                            <line x1="8.5" y1="15.5" x2="6" y2="18"></line>
+                        </svg>
                         <span>Aula Virtual</span>
                     </div>
                 </div>
@@ -2033,10 +2250,19 @@
                 <!-- Submenu Cursos -->
                 <div class="nav-item" onclick="toggleSubmenu('sub-cursos')">
                     <div class="nav-item-left">
-                        <i class="fa-solid fa-book-open"></i>
+                        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v16H4.5A2.5 2.5 0 0 0 2 21V5.5z"></path>
+                            <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v16h7.5a2.5 2.5 0 0 1 2.5 2V5.5z"></path>
+                            <line x1="5.5" y1="7.5" x2="9" y2="7.5"></line>
+                            <line x1="5.5" y1="11" x2="9" y2="11"></line>
+                            <line x1="15" y1="7.5" x2="18.5" y2="7.5"></line>
+                            <line x1="15" y1="11" x2="18.5" y2="11"></line>
+                        </svg>
                         <span>Mis Cursos</span>
                     </div>
-                    <i class="fa-solid fa-chevron-up" style="font-size: 11px;"></i>
+                    <svg class="nav-chevron-icon" id="chev-sub-cursos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
                 </div>
                 <div class="submenu open" id="sub-cursos">
                     <a class="submenu-item" id="nav-notas" onclick="cambiarVista('notas')">Notas</a>
@@ -2046,7 +2272,10 @@
 
                 <div class="nav-item" id="nav-pagos" onclick="cambiarVista('pagos')">
                     <div class="nav-item-left">
-                        <span class="sol-symbol">S/</span>
+                        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9.2"></circle>
+                            <text x="12" y="15.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" stroke="none" font-family="Open Sans, sans-serif">S/</text>
+                        </svg>
                         <span>Mis Pagos</span>
                     </div>
                 </div>
@@ -2054,10 +2283,16 @@
                 <!-- Submenu Condiciones -->
                 <div class="nav-item" onclick="toggleSubmenu('sub-condiciones')">
                     <div class="nav-item-left">
-                        <i class="fa-solid fa-graduation-cap"></i>
+                        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 4 2 9.5 12 15 22 9.5 12 4"></polygon>
+                            <path d="M6 11.8v4.7c0 1.8 2.7 3.2 6 3.2s6-1.4 6-3.2v-4.7"></path>
+                            <line x1="21" y1="10" x2="21" y2="16"></line>
+                        </svg>
                         <span>Condiciones académicas</span>
                     </div>
-                    <i class="fa-solid fa-chevron-down" style="font-size: 11px;"></i>
+                    <svg class="nav-chevron-icon" id="chev-sub-condiciones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
                 </div>
                 <div class="submenu" id="sub-condiciones">
                     <a class="submenu-item" id="nav-resumen" onclick="cambiarVista('resumen')">Resumen Académico</a>
@@ -2067,14 +2302,23 @@
 
                 <div class="nav-item">
                     <div class="nav-item-left">
-                        <i class="fa-regular fa-folder-open"></i>
+                        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="6" width="11" height="14" rx="2"></rect>
+                            <path d="M8 6V4.5A1.5 1.5 0 0 1 9.5 3h7A1.5 1.5 0 0 1 18 4.5v12A1.5 1.5 0 0 1 16.5 18H15"></path>
+                            <line x1="7.5" y1="10.5" x2="11.5" y2="10.5"></line>
+                            <line x1="7.5" y1="14" x2="11.5" y2="14"></line>
+                        </svg>
                         <span>Trámites</span>
                     </div>
                 </div>
                 
                 <div class="nav-item">
                     <div class="nav-item-left">
-                        <i class="fa-regular fa-comment-dots"></i>
+                        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3.5c-5 0-9 3.6-9 8 0 2.1.9 4 2.4 5.4L4.5 20.5l4-1.4c1.1.3 2.3.4 3.5.4 5 0 9-3.6 9-8s-4-8-9-8z"></path>
+                            <line x1="12" y1="10.8" x2="12" y2="14.5"></line>
+                            <circle cx="12" cy="8.2" r="0.8" fill="currentColor" stroke="none"></circle>
+                        </svg>
                         <span>Conexión Científica</span>
                     </div>
                 </div>
@@ -2141,12 +2385,15 @@
                     </div>
 
                     <div class="right-widgets">
-                        <div class="widget-card">
-                            <div class="date-title-widget" id="widget-fecha-actual">Miércoles, 11 de Noviembre</div>
-                            <div class="schedule-box">
-                                <div class="schedule-icon-circle"><i class="fa-solid fa-sun"></i></div>
-                                <p>No tienes clases ahora</p>
-                                <span>¡Tómate un descanso!</span>
+                        <!-- WIDGET DE CLASE EN CURSO / HORARIO DEL DÍA (RÉPLICA EXACTA IMAGEN 2) -->
+                        <div class="widget-card schedule-widget-card">
+                            <div>
+                                <div class="date-title-widget" id="widget-fecha-actual">Domingo, 22 de Noviembre</div>
+                                <div id="widget-clases-dia-container">
+                                    <!-- Se llena dinámicamente con la clase en curso o descanso -->
+                                </div>
+                            </div>
+                            <div>
                                 <a class="ver-horario-link" onclick="cambiarVista('horario')">Ver Horario</a>
                             </div>
                         </div>
@@ -2180,14 +2427,14 @@
                         <div class="filters-left">
                             <div class="filter-group">
                                 <label>Programa o carrera</label>
-                                <input type="text" id="input-carrera" class="filter-select" value="Estomatología" oninput="guardarConfigGeneral()">
+                                <input type="text" id="input-carrera" class="filter-select clean-readonly" value="Estomatología" oninput="guardarConfigGeneral()">
                             </div>
                             <div class="filter-group">
                                 <label>Ciclo</label>
-                                <input type="text" id="input-ciclo" class="filter-select" value="2026-2" oninput="guardarConfigGeneral()">
+                                <input type="text" id="input-ciclo" class="filter-select clean-readonly" value="2026-2" oninput="guardarConfigGeneral()">
                             </div>
                         </div>
-                        <button class="btn-add-course" onclick="abrirModalNuevoCurso()">
+                        <button class="btn-add-course edit-only" onclick="abrirModalNuevoCurso()">
                             <i class="fa-solid fa-plus"></i> Agregar Curso
                         </button>
                     </div>
@@ -2197,7 +2444,7 @@
                         <div class="course-detail-card">
                             <div class="course-card-header">
                                 <input type="text" id="det-nombre-curso" class="course-title-input" value="" oninput="sincronizarNombreCurso()">
-                                <button class="btn-delete-course" onclick="eliminarCursoActual()" title="Eliminar curso">
+                                <button class="btn-delete-course edit-only" onclick="eliminarCursoActual()" title="Eliminar curso">
                                     <i class="fa-regular fa-trash-can"></i>
                                 </button>
                             </div>
@@ -2234,17 +2481,17 @@
                     </div>
                 </div>
 
-                <!-- VISTA 3: ASISTENCIAS (TOTALMENTE EDITABLE Y GUARDABLE) -->
+                <!-- VISTA 3: ASISTENCIAS -->
                 <div id="view-asistencias" class="hidden dynamic-view">
                     <div class="notes-top-filters">
                         <div class="filters-left">
                             <div class="filter-group">
                                 <label>Programa o carrera</label>
-                                <input type="text" id="asis-input-carrera" class="filter-select" value="ESTOMATOLOGIA" oninput="guardarConfigGeneral()">
+                                <input type="text" id="asis-input-carrera" class="filter-select clean-readonly" value="ESTOMATOLOGIA" oninput="guardarConfigGeneral()">
                             </div>
                             <div class="filter-group">
                                 <label>Ciclo</label>
-                                <input type="text" id="asis-input-ciclo" class="filter-select" value="2026-2" oninput="guardarConfigGeneral()">
+                                <input type="text" id="asis-input-ciclo" class="filter-select clean-readonly" value="2026-2" oninput="guardarConfigGeneral()">
                             </div>
                         </div>
                     </div>
@@ -2280,7 +2527,7 @@
                     </div>
                 </div>
 
-                <!-- VISTA 4: HORARIO (IDÉNTICA A IMAGEN 1 Y 100% EDITABLE) -->
+                <!-- VISTA 4: HORARIO -->
                 <div id="view-horario" class="hidden dynamic-view">
                     <div class="schedule-view-header">
                         <div class="schedule-prog-title">
@@ -2288,19 +2535,19 @@
                             <input type="text" id="sched-prog-title-input" value="Estomatología" oninput="sincronizarProgramaHorario(this.value)">
                         </div>
                         <div class="schedule-datetime-line">
-                            <input type="text" id="sched-datetime-input" value="Sábado, 21 noviembre 2026 19:48, Lima" oninput="guardarHorarioData()">
+                            <input type="text" id="sched-datetime-input" value="Domingo, 22 noviembre 2026 12:33, Lima" oninput="guardarHorarioData()">
                         </div>
                     </div>
 
                     <div class="schedule-blue-bar">
                         <span>Programa</span>
-                        <input type="text" id="sched-prog-bar-input" value="Estomatología" style="width: 145px;" oninput="sincronizarProgramaHorario(this.value)">
+                        <input type="text" id="sched-prog-bar-input" class="clean-readonly" value="Estomatología" style="width: 145px;" oninput="sincronizarProgramaHorario(this.value)">
                     </div>
 
                     <div class="schedule-outer-frame">
                         <div class="schedule-white-box">
                             <div class="schedule-cal-toolbar">
-                                <button class="btn-mini-action" onclick="abrirModalBloqueHorario(-1)" title="Agregar bloque al horario">
+                                <button class="btn-mini-action edit-only" onclick="abrirModalBloqueHorario(-1)" title="Agregar bloque al horario">
                                     <i class="fa-solid fa-plus"></i> Agregar Clase
                                 </button>
                                 <div class="schedule-nav-group">
@@ -2327,7 +2574,7 @@
                     <div class="async-section-wrap">
                         <div class="async-blue-header">
                             <span>Cursos virtuales – Horas asincrónicas</span>
-                            <button onclick="agregarCursoAsincrono()" style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: #fff; font-size: 11px; padding: 3px 10px; border-radius: 4px; cursor: pointer;">
+                            <button class="edit-only" onclick="agregarCursoAsincrono()" style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: #fff; font-size: 11px; padding: 3px 10px; border-radius: 4px; cursor: pointer;">
                                 + Agregar fila
                             </button>
                         </div>
@@ -2340,7 +2587,7 @@
                                         <th>Inicio</th>
                                         <th>Fin</th>
                                         <th>Horas semanales</th>
-                                        <th style="width: 40px;"></th>
+                                        <th class="edit-only" style="width: 40px;"></th>
                                     </tr>
                                 </thead>
                                 <tbody id="tabla-asincronos-body"></tbody>
@@ -2349,7 +2596,7 @@
                     </div>
                 </div>
 
-                <!-- VISTA 5: PAGOS (ARMADAS 1 AL 5 EDITABLES Y GUARDABLES) -->
+                <!-- VISTA 5: PAGOS -->
                 <div id="view-pagos" class="hidden dynamic-view">
                     <div class="section-title" style="margin-bottom: 16px;">Cargos pendientes</div>
                     
@@ -2392,7 +2639,7 @@
                     </div>
                 </div>
 
-                <!-- VISTA 6: RESUMEN ACADÉMICO (IDÉNTICA A IMÁGENES 2 Y 3 Y 100% EDITABLE) -->
+                <!-- VISTA 6: RESUMEN ACADÉMICO -->
                 <div id="view-resumen" class="hidden dynamic-view">
                     <h1 class="resumen-title">Resumen Académico</h1>
 
@@ -2418,9 +2665,7 @@
                         </button>
                     </div>
 
-                    <!-- Cuadrícula Superior de Métricas -->
                     <div class="resumen-overview-grid">
-                        <!-- Panel Izquierdo (5 mini tarjetas) -->
                         <div class="resumen-panel-box">
                             <div class="resumen-subcards-top">
                                 <div class="resumen-mini-card">
@@ -2475,7 +2720,6 @@
                             </div>
                         </div>
 
-                        <!-- Panel Derecho (Total Créditos + Obligatorios/Electivos) -->
                         <div class="resumen-right-stack">
                             <div class="resumen-panel-box" style="position: relative; padding: 18px 22px;">
                                 <i class="fa-regular fa-star" style="position: absolute; top: 18px; right: 20px; color: #f87171; font-size: 16px;"></i>
@@ -2520,14 +2764,12 @@
                     <div class="curricular-card">
                         <div class="curricular-header-row">
                             <div class="curricular-title">Plan Curricular</div>
-                            <button class="btn-mini-action" onclick="agregarFilaPlanCurricular()">
+                            <button class="btn-mini-action edit-only" onclick="agregarFilaPlanCurricular()">
                                 <i class="fa-solid fa-plus"></i> Agregar Curso al Ciclo
                             </button>
                         </div>
 
-                        <div class="cycles-carousel-bar" id="cycles-carousel-bar">
-                            <!-- Renderizado dinámico Ciclo 01 - Ciclo 10 -->
-                        </div>
+                        <div class="cycles-carousel-bar" id="cycles-carousel-bar"></div>
 
                         <div class="table-responsive-wrapper">
                             <table class="curricular-table">
@@ -2540,7 +2782,7 @@
                                         <th>Nota</th>
                                         <th>Pre Requisitos</th>
                                         <th>Equivalencia</th>
-                                        <th style="width: 32px;"></th>
+                                        <th class="edit-only" style="width: 32px;"></th>
                                     </tr>
                                 </thead>
                                 <tbody id="tabla-plan-curricular-body"></tbody>
@@ -2552,7 +2794,7 @@
                     <div class="curricular-card">
                         <div class="curricular-header-row" style="margin-bottom: 10px;">
                             <div style="font-size: 13px; font-weight: 700; color: #1f2937;">Cursos electivos</div>
-                            <button class="btn-mini-action" onclick="agregarFilaElectivo()">
+                            <button class="btn-mini-action edit-only" onclick="agregarFilaElectivo()">
                                 <i class="fa-solid fa-plus"></i> Agregar Electivo
                             </button>
                         </div>
@@ -2566,7 +2808,7 @@
                                         <th>Nota</th>
                                         <th>Pre requisitos</th>
                                         <th>Equivalencia</th>
-                                        <th style="width: 32px;"></th>
+                                        <th class="edit-only" style="width: 32px;"></th>
                                     </tr>
                                 </thead>
                                 <tbody id="tabla-electivos-body"></tbody>
@@ -2669,7 +2911,7 @@
             <h3 id="modal-bloque-titulo">Editar Bloque de Horario</h3>
             <div class="form-group">
                 <label>Curso</label>
-                <input type="text" id="bloque-curso" placeholder="Ej. Biología">
+                <input type="text" id="bloque-curso" placeholder="Ej. Educación Ambiental">
             </div>
             <div class="form-row-2">
                 <div class="form-group">
@@ -2685,18 +2927,22 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Modalidad</label>
-                    <input type="text" id="bloque-modalidad" placeholder="PRESENCIAL">
+                    <label>Aula (para Inicio)</label>
+                    <input type="text" id="bloque-aula" placeholder="Aula M-301">
                 </div>
+            </div>
+            <div class="form-group">
+                <label>Modalidad</label>
+                <input type="text" id="bloque-modalidad" placeholder="PRESENCIAL">
             </div>
             <div class="form-row-2">
                 <div class="form-group">
                     <label>Hora Inicio (HH:MM:SS)</label>
-                    <input type="text" id="bloque-inicio" placeholder="07:00:00">
+                    <input type="text" id="bloque-inicio" placeholder="12:00:00">
                 </div>
                 <div class="form-group">
                     <label>Hora Fin (HH:MM:SS)</label>
-                    <input type="text" id="bloque-fin" placeholder="08:40:00">
+                    <input type="text" id="bloque-fin" placeholder="13:40:00">
                 </div>
             </div>
             <div class="modal-actions">
@@ -2733,6 +2979,34 @@
             return defecto;
         }
 
+        /* ==================== MODO EDICIÓN SECRETO (3 TOQUES) ==================== */
+        let toquesSecretos = 0;
+        let timerToquesSecretos = null;
+
+        function registrarToqueSecreto() {
+            toquesSecretos++;
+            clearTimeout(timerToquesSecretos);
+            if (toquesSecretos >= 3) {
+                toquesSecretos = 0;
+                const activo = document.body.classList.toggle('edit-mode');
+                mostrarToastSecreto(activo ? 'Modo edición activado' : 'Modo lectura activado');
+            } else {
+                timerToquesSecretos = setTimeout(() => {
+                    toquesSecretos = 0;
+                }, 700);
+            }
+        }
+
+        function mostrarToastSecreto(mensaje) {
+            const toast = document.getElementById('secret-toast');
+            toast.innerText = mensaje;
+            toast.classList.add('show');
+            clearTimeout(toast._hideTimer);
+            toast._hideTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 1800);
+        }
+
         /* ==================== DATOS INICIALES ==================== */
         let cursoSeleccionadoIndex = 0;
         let cursoAsistenciaIndex = 0;
@@ -2765,24 +3039,22 @@
             { concepto: "Armada N°5", vencimiento: "2026-12-01", importe: "S/1401.40", estado: "Pendiente" }
         ];
 
-        /* Datos iniciales exactos de Imagen 1 (Horario) */
         const horarioInicial = {
             programa: "Estomatología",
-            fechaHoraTexto: "Sábado, 21 noviembre 2026 19:48, Lima",
+            fechaHoraTexto: "Domingo, 22 noviembre 2026 12:33, Lima",
             rangoSemana: "Nov 16 - Nov 22, 2026",
             bloques: [
-                { dia: 0, inicio: "07:00:00", fin: "08:40:00", curso: "Biología", modalidad: "PRESENCIAL" },
-                { dia: 1, inicio: "07:00:00", fin: "09:30:00", curso: "Química", modalidad: "PRESENCIAL" },
-                { dia: 2, inicio: "08:40:00", fin: "10:20:00", curso: "Biología", modalidad: "PRESENCIAL" },
-                { dia: 3, inicio: "07:00:00", fin: "08:40:00", curso: "Química", modalidad: "PRESENCIAL" },
-                { dia: 5, inicio: "10:20:00", fin: "12:00:00", curso: "Matemática general", modalidad: "PRESENCIAL" },
-                { dia: 5, inicio: "12:00:00", fin: "13:40:00", curso: "Matemática general", modalidad: "PRESENCIAL" },
-                { dia: 6, inicio: "12:00:00", fin: "13:40:00", curso: "Educación Ambiental", modalidad: "PRESENCIAL" }
+                { dia: 0, inicio: "07:00:00", fin: "08:40:00", curso: "Biología", aula: "Aula B-204", modalidad: "PRESENCIAL" },
+                { dia: 1, inicio: "07:00:00", fin: "09:30:00", curso: "Química", aula: "Lab Q-102", modalidad: "PRESENCIAL" },
+                { dia: 2, inicio: "08:40:00", fin: "10:20:00", curso: "Biología", aula: "Lab B-105", modalidad: "PRESENCIAL" },
+                { dia: 3, inicio: "07:00:00", fin: "08:40:00", curso: "Química", aula: "Aula A-302", modalidad: "PRESENCIAL" },
+                { dia: 5, inicio: "10:20:00", fin: "12:00:00", curso: "Matemática general", aula: "Aula C-201", modalidad: "PRESENCIAL" },
+                { dia: 5, inicio: "12:00:00", fin: "13:40:00", curso: "Matemática general", aula: "Aula C-201", modalidad: "PRESENCIAL" },
+                { dia: 6, inicio: "12:00:00", fin: "13:40:00", curso: "Educación Ambiental", aula: "Aula M-301", modalidad: "PRESENCIAL" }
             ],
             asincronos: []
         };
 
-        /* Datos iniciales exactos de Imágenes 2 y 3 (Resumen Académico) */
         const resumenInicial = {
             carrera: "Estomatologia",
             campus: "Villa",
@@ -2839,19 +3111,16 @@
 
         /* ==================== INICIALIZACIÓN ==================== */
         document.addEventListener("DOMContentLoaded", () => {
-            // Cargar Perfil Guardado
             const savedUser = leerStorage('user', null);
             if (savedUser) {
                 actualizarUI(savedUser.name, savedUser.code, savedUser.email, savedUser.avatar);
             }
 
-            // Cargar Filtros Guardados
             document.getElementById('input-carrera').value = configGeneral.carreraNotas || "Estomatología";
             document.getElementById('input-ciclo').value = configGeneral.cicloNotas || "2026-2";
             document.getElementById('asis-input-carrera').value = configGeneral.carreraAsis || "ESTOMATOLOGIA";
             document.getElementById('asis-input-ciclo').value = configGeneral.cicloAsis || "2026-2";
 
-            // Asegurar estructura en cursos antiguos
             datosCursos.forEach(c => {
                 if (!c.notas) c.notas = [...notasPorDefecto];
                 if (!c.asistencias) c.asistencias = JSON.parse(JSON.stringify(asistenciasPorDefecto));
@@ -2862,19 +3131,89 @@
             renderizarPagos();
             inicializarVistaHorario();
             inicializarVistaResumen();
+            actualizarWidgetHorarioInicio();
+
+            // Actualizar estado "En curso" cada 30 segundos automáticamente
+            setInterval(actualizarWidgetHorarioInicio, 30000);
 
             if (datosCursos.length > 0) {
                 seleccionarCurso(0);
                 seleccionarCursoAsistencia(0);
             }
 
-            // Si ya había iniciado sesión antes en este dispositivo, mantener sesión o mostrar login
             const sesionActiva = leerStorage('sesion_activa', false);
             if (sesionActiva) {
                 document.getElementById('login-screen').classList.add('hidden');
                 document.getElementById('portal-app').classList.remove('hidden');
             }
         });
+
+        /* ==================== WIDGET DINÁMICO "EN CURSO" EN INICIO (IMAGEN 2) ==================== */
+        function actualizarWidgetHorarioInicio() {
+            const ahora = new Date();
+            const diasSemana = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+            const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+            const nombreDia = diasSemana[ahora.getDay()];
+            const numDia = ahora.getDate();
+            const nombreMes = meses[ahora.getMonth()];
+            document.getElementById('widget-fecha-actual').innerText = `${nombreDia}, ${numDia} de ${nombreMes}`;
+
+            // Mapear getDay() de JS (0=Dom, 1=Lun..6=Sáb) al índice del horario (0=Lun..5=Sáb, 6=Dom)
+            const diaHorarioIdx = ahora.getDay() === 0 ? 6 : ahora.getDay() - 1;
+            const minutosActuales = ahora.getHours() * 60 + ahora.getMinutes();
+
+            const bloquesHoy = (datosHorario.bloques || [])
+                .filter(b => Number(b.dia) === diaHorarioIdx)
+                .map(b => {
+                    const iniMin = horaTextoAMinutos(b.inicio);
+                    const finMin = horaTextoAMinutos(b.fin);
+                    return {
+                        ...b,
+                        iniMin,
+                        finMin,
+                        enCurso: minutosActuales >= iniMin && minutosActuales < finMin,
+                        proxima: minutosActuales < iniMin
+                    };
+                })
+                .sort((a, b) => a.iniMin - b.iniMin);
+
+            const contenedor = document.getElementById('widget-clases-dia-container');
+            const clasesRelevantes = bloquesHoy.filter(b => b.enCurso || b.proxima);
+
+            if (clasesRelevantes.length > 0) {
+                let html = '<div class="active-class-list">';
+                clasesRelevantes.forEach(c => {
+                    const horaCortaIni = (c.inicio || "12:00:00").slice(0, 5);
+                    const horaCortaFin = (c.fin || "13:40:00").slice(0, 5);
+                    const aulaTexto = c.aula || "Aula M-301";
+                    const estadoBadge = c.enCurso
+                        ? `<span class="status-dot-sep"></span><span class="status-en-curso">En curso</span>`
+                        : `<span class="status-dot-sep"></span><span class="status-proximo">Próxima</span>`;
+
+                    html += `
+                        <div class="active-class-item ${c.enCurso ? '' : 'upcoming'}">
+                            <div class="active-class-name">${c.curso}</div>
+                            <div class="active-class-room">${aulaTexto}</div>
+                            <div class="active-class-time-row">
+                                <span>${horaCortaIni} - ${horaCortaFin}</span>
+                                ${estadoBadge}
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                contenedor.innerHTML = html;
+            } else {
+                contenedor.innerHTML = `
+                    <div class="schedule-box">
+                        <div class="schedule-icon-circle"><i class="fa-solid fa-sun"></i></div>
+                        <p>No tienes clases ahora</p>
+                        <span>¡Tómate un descanso!</span>
+                    </div>
+                `;
+            }
+        }
 
         function guardarConfigGeneral() {
             configGeneral = {
@@ -3037,11 +3376,11 @@
             guardarStorage('cursos', datosCursos);
         }
 
-        /* ==================== VISTA HORARIO (COMPLETA Y EDITABLE) ==================== */
+        /* ==================== VISTA HORARIO ==================== */
         function inicializarVistaHorario() {
             document.getElementById('sched-prog-title-input').value = datosHorario.programa || "Estomatología";
             document.getElementById('sched-prog-bar-input').value = datosHorario.programa || "Estomatología";
-            document.getElementById('sched-datetime-input').value = datosHorario.fechaHoraTexto || "Sábado, 21 noviembre 2026 19:48, Lima";
+            document.getElementById('sched-datetime-input').value = datosHorario.fechaHoraTexto || "Domingo, 22 noviembre 2026 12:33, Lima";
             document.getElementById('sched-range-input').value = datosHorario.rangoSemana || "Nov 16 - Nov 22, 2026";
             renderizarCuadriculaHorario();
             renderizarCursosAsincronos();
@@ -3072,10 +3411,9 @@
             canvas.innerHTML = '';
 
             const horasEtiquetas = ["7 a. m.", "8 a. m.", "9 a. m.", "10 a. m.", "11 a. m.", "12 p. m.", "1 p. m."];
-            const BASE_MIN = 7 * 60; // 7:00 a.m.
+            const BASE_MIN = 7 * 60;
             const PX_POR_HORA = 64;
 
-            // Columna de horas
             const timeCol = document.createElement('div');
             timeCol.className = 'sched-time-col';
             horasEtiquetas.forEach(lbl => {
@@ -3086,7 +3424,6 @@
             });
             canvas.appendChild(timeCol);
 
-            // 7 columnas de días (0 = Lunes ... 6 = Domingo)
             for (let dia = 0; dia < 7; dia++) {
                 const dayCol = document.createElement('div');
                 dayCol.className = 'sched-day-col';
@@ -3094,8 +3431,8 @@
                 horasEtiquetas.forEach((_, hIdx) => {
                     const cell = document.createElement('div');
                     cell.className = 'sched-hour-cell';
-                    cell.title = 'Haz clic para agregar una clase aquí';
                     cell.onclick = () => {
+                        if (!document.body.classList.contains('edit-mode')) return;
                         const horaInicioNum = 7 + hIdx;
                         const horaFinNum = horaInicioNum + 1;
                         const hIniStr = (horaInicioNum < 10 ? '0' : '') + horaInicioNum + ':00:00';
@@ -3105,7 +3442,6 @@
                     dayCol.appendChild(cell);
                 });
 
-                // Renderizar bloques de ese día
                 datosHorario.bloques.forEach((bloque, bIdx) => {
                     if (Number(bloque.dia) !== dia) return;
                     const startMin = horaTextoAMinutos(bloque.inicio);
@@ -3117,7 +3453,6 @@
                     ev.className = 'sched-event-block';
                     ev.style.top = topPx + 'px';
                     ev.style.height = heightPx + 'px';
-                    ev.title = 'Haz clic para editar o eliminar este bloque';
                     ev.innerHTML = `
                         <div class="sched-event-time">${bloque.inicio}-${bloque.fin}</div>
                         <div class="sched-event-course">${bloque.curso}</div>
@@ -3125,6 +3460,7 @@
                     `;
                     ev.onclick = (e) => {
                         e.stopPropagation();
+                        if (!document.body.classList.contains('edit-mode')) return;
                         abrirModalBloqueHorario(bIdx);
                     };
                     dayCol.appendChild(ev);
@@ -3144,6 +3480,7 @@
                 document.getElementById('modal-bloque-titulo').innerText = "Editar Bloque de Horario";
                 document.getElementById('bloque-curso').value = b.curso;
                 document.getElementById('bloque-dia').value = b.dia;
+                document.getElementById('bloque-aula').value = b.aula || "Aula M-301";
                 document.getElementById('bloque-modalidad').value = b.modalidad;
                 document.getElementById('bloque-inicio').value = b.inicio;
                 document.getElementById('bloque-fin').value = b.fin;
@@ -3152,6 +3489,7 @@
                 document.getElementById('modal-bloque-titulo').innerText = "Agregar Clase al Horario";
                 document.getElementById('bloque-curso').value = "";
                 document.getElementById('bloque-dia').value = diaDefecto;
+                document.getElementById('bloque-aula').value = "Aula M-301";
                 document.getElementById('bloque-modalidad').value = "PRESENCIAL";
                 document.getElementById('bloque-inicio').value = iniDefecto;
                 document.getElementById('bloque-fin').value = finDefecto;
@@ -3167,11 +3505,12 @@
         function guardarBloqueHorario() {
             const curso = document.getElementById('bloque-curso').value.trim() || "Curso Nuevo";
             const dia = parseInt(document.getElementById('bloque-dia').value, 10);
+            const aula = document.getElementById('bloque-aula').value.trim() || "Aula M-301";
             const modalidad = document.getElementById('bloque-modalidad').value.trim() || "PRESENCIAL";
             const inicio = document.getElementById('bloque-inicio').value.trim() || "07:00:00";
             const fin = document.getElementById('bloque-fin').value.trim() || "08:40:00";
 
-            const nuevoBloque = { dia, inicio, fin, curso, modalidad };
+            const nuevoBloque = { dia, inicio, fin, curso, aula, modalidad };
             if (bloqueEditandoIdx >= 0) {
                 datosHorario.bloques[bloqueEditandoIdx] = nuevoBloque;
             } else {
@@ -3179,6 +3518,7 @@
             }
             guardarStorage('horario', datosHorario);
             renderizarCuadriculaHorario();
+            actualizarWidgetHorarioInicio();
             cerrarModalBloqueHorario();
         }
 
@@ -3187,6 +3527,7 @@
                 datosHorario.bloques.splice(bloqueEditandoIdx, 1);
                 guardarStorage('horario', datosHorario);
                 renderizarCuadriculaHorario();
+                actualizarWidgetHorarioInicio();
             }
             cerrarModalBloqueHorario();
         }
@@ -3224,7 +3565,7 @@
                     <td><input type="text" class="table-input" value="${fila.inicio}" oninput="actualizarAsincrono(${idx}, 'inicio', this.value)"></td>
                     <td><input type="text" class="table-input" value="${fila.fin}" oninput="actualizarAsincrono(${idx}, 'fin', this.value)"></td>
                     <td><input type="text" class="table-input" value="${fila.horas}" oninput="actualizarAsincrono(${idx}, 'horas', this.value)"></td>
-                    <td><button class="btn-delete-course" onclick="eliminarAsincrono(${idx})" title="Eliminar"><i class="fa-regular fa-trash-can"></i></button></td>
+                    <td class="edit-only"><button class="btn-delete-course" onclick="eliminarAsincrono(${idx})" title="Eliminar"><i class="fa-regular fa-trash-can"></i></button></td>
                 `;
                 tbody.appendChild(tr);
             });
@@ -3254,7 +3595,7 @@
             renderizarCursosAsincronos();
         }
 
-        /* ==================== VISTA RESUMEN ACADÉMICO (COMPLETA Y EDITABLE) ==================== */
+        /* ==================== VISTA RESUMEN ACADÉMICO ==================== */
         function inicializarVistaResumen() {
             document.getElementById('res-carrera').value = datosResumen.carrera || "Estomatologia";
             document.getElementById('res-campus').value = datosResumen.campus || "Villa";
@@ -3355,7 +3696,7 @@
             const lista = datosResumen.ciclos[cicloSeleccionadoResumen] || [];
 
             if (lista.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#9ca3af; padding:18px;">No hay cursos registrados en este ciclo. Haz clic en "+ Agregar Curso al Ciclo".</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#9ca3af; padding:18px;">No hay cursos registrados en este ciclo.</td></tr>`;
                 return;
             }
 
@@ -3374,7 +3715,7 @@
                     <td><input type="text" class="table-input" style="width:45px;" value="${item.nota}" oninput="actualizarFilaCurricular(${idx}, 'nota', this.value)"></td>
                     <td><input type="text" class="table-input" style="width:75px;" value="${item.prerequisitos}" oninput="actualizarFilaCurricular(${idx}, 'prerequisitos', this.value)"></td>
                     <td><span class="link-ver-equiv" onclick="alert('Equivalencia del curso: ${item.curso} (${item.id})')">${item.equivalencia || 'Ver'}</span></td>
-                    <td><button class="btn-delete-course" onclick="eliminarFilaCurricular(${idx})" title="Eliminar"><i class="fa-regular fa-trash-can"></i></button></td>
+                    <td class="edit-only"><button class="btn-delete-course" onclick="eliminarFilaCurricular(${idx})" title="Eliminar"><i class="fa-regular fa-trash-can"></i></button></td>
                 `;
                 tbody.appendChild(tr);
             });
@@ -3427,7 +3768,7 @@
                     <td><input type="text" class="table-input" style="width:45px;" value="${item.nota}" oninput="actualizarFilaElectivo(${idx}, 'nota', this.value)"></td>
                     <td><input type="text" class="table-input" style="width:75px;" value="${item.prerequisitos}" oninput="actualizarFilaElectivo(${idx}, 'prerequisitos', this.value)"></td>
                     <td><span class="link-ver-equiv" onclick="alert('Equivalencia: ${item.curso}')">Ver</span></td>
-                    <td><button class="btn-delete-course" onclick="eliminarFilaElectivo(${idx})" title="Eliminar"><i class="fa-regular fa-trash-can"></i></button></td>
+                    <td class="edit-only"><button class="btn-delete-course" onclick="eliminarFilaElectivo(${idx})" title="Eliminar"><i class="fa-regular fa-trash-can"></i></button></td>
                 `;
                 tbody.appendChild(tr);
             });
@@ -3590,6 +3931,7 @@
             if (vista === 'inicio') {
                 document.getElementById('view-inicio').classList.remove('hidden');
                 document.getElementById('nav-inicio').classList.add('active');
+                actualizarWidgetHorarioInicio();
             } else if (vista === 'notas') {
                 document.getElementById('view-notas').classList.remove('hidden');
                 document.getElementById('nav-notas').classList.add('active');
@@ -3629,6 +3971,7 @@
                 document.getElementById('portal-app').classList.remove('hidden');
                 btnText.innerHTML = 'Iniciar sesión con Microsoft';
                 guardarStorage('sesion_activa', true);
+                actualizarWidgetHorarioInicio();
             }, 800);
         }
 
@@ -3640,7 +3983,12 @@
         }
 
         function toggleSubmenu(id) {
-            document.getElementById(id).classList.toggle('open');
+            const sub = document.getElementById(id);
+            const isOpen = sub.classList.toggle('open');
+            const chev = document.getElementById('chev-' + id);
+            if (chev) {
+                chev.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+            }
         }
 
         function toggleDropdown(event) {
