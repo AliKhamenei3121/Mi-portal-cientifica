@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -573,17 +572,19 @@
             margin-bottom: 18px;
         }
 
-        /* Welcome Card */
+        /* Welcome Card (Estilo de la 3ra foto: fondo azul claro, texto azul oscuro y estudiante.png a la derecha) */
         .welcome-card {
-            background: linear-gradient(135deg, #1b4985 0%, #0b3c5d 100%);
-            border-radius: 20px;
-            padding: 30px 35px;
-            color: white;
-            box-shadow: 0 8px 25px rgba(27,73,133,0.2);
+            background: linear-gradient(115deg, #eef4fc 0%, #e1ecfa 100%);
+            border-radius: 18px;
+            padding: 26px 32px;
+            color: #1a2b4c;
+            box-shadow: 0 4px 18px rgba(27,73,133,0.06);
+            border: 1px solid #dce8f7;
             margin-bottom: 30px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 20px;
             position: relative;
             overflow: hidden;
         }
@@ -594,7 +595,7 @@
             bottom: -30px;
             width: 150px;
             height: 150px;
-            background: rgba(255,255,255,0.05);
+            background: rgba(0, 102, 230, 0.04);
             border-radius: 50%;
             pointer-events: none;
         }
@@ -602,18 +603,25 @@
             font-size: 22px;
             font-weight: 700;
             margin-bottom: 8px;
+            color: #1b4985;
+        }
+        .welcome-text h2 span.bienvenido-dark {
+            color: #1a2b4c;
+            font-weight: 600;
         }
         .welcome-text p {
             font-size: 13px;
-            opacity: 0.9;
+            color: #4b5563;
             font-style: italic;
             max-width: 480px;
             line-height: 1.5;
         }
         .welcome-illustration {
-            width: 95px;
-            height: auto;
-            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+            width: 190px;
+            max-height: 135px;
+            object-fit: contain;
+            flex-shrink: 0;
+            border-radius: 10px;
         }
 
         /* News Section */
@@ -686,7 +694,7 @@
         }
         .news-link:hover { text-decoration: underline; }
 
-        /* ==================== RIGHT PANEL WIDGETS (RÉPLICA EXACTA IMAGEN 2) ==================== */
+        /* ==================== RIGHT PANEL WIDGETS (RÉPLICA EXACTA IMAGEN 2 Y 4) ==================== */
         .widget-card {
             background: #ffffff;
             border-radius: 18px;
@@ -782,26 +790,21 @@
 
         .schedule-box {
             text-align: center;
-            padding: 18px 0;
+            padding: 14px 0;
             margin: auto 0;
         }
 
-        .schedule-icon-circle {
-            width: 65px;
-            height: 65px;
-            border-radius: 50%;
-            background: #fff6ee;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 12px auto;
-            color: var(--accent-orange);
-            font-size: 28px;
-            box-shadow: 0 4px 12px rgba(242,139,36,0.15);
+        .schedule-plant-img {
+            width: 92px;
+            height: 92px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 14px auto;
+            border-radius: 10px;
         }
 
-        .schedule-box p { font-size: 13px; font-weight: 700; color: #333; margin-bottom: 4px; }
-        .schedule-box span { font-size: 11.5px; color: #777; display: block; }
+        .schedule-box p { font-size: 13.5px; font-weight: 700; color: #1f2937; margin-bottom: 4px; }
+        .schedule-box span { font-size: 12px; color: #4b5563; display: block; }
 
         .ver-horario-link {
             font-size: 14px;
@@ -1815,6 +1818,7 @@
             cursor: pointer;
             z-index: 400;
             transition: transform 0.2s;
+            text-decoration: none;
         }
         .whatsapp-btn:hover { transform: scale(1.08); }
 
@@ -2106,6 +2110,11 @@
                 margin-bottom: 20px;
             }
 
+            .welcome-illustration {
+                width: 165px;
+                max-height: 115px;
+            }
+
             .welcome-text h2 {
                 font-size: 19px;
             }
@@ -2335,11 +2344,11 @@
                         <!-- Tarjeta de Bienvenida -->
                         <div class="welcome-card">
                             <div class="welcome-text">
-                                <h2 id="welcome-title">¡Hola Estudiante! Bienvenido.</h2>
+                                <h2 id="welcome-title">¡Hola Estudiante! <span class="bienvenido-dark">Bienvenido.</span></h2>
                                 <p>"Esfuérzate, supera las dificultades y crea tu propia historia de éxito"</p>
-                                <span style="font-size: 10.5px; opacity: 0.8; display: block; margin-top: 6px;">Fernando H. Lee</span>
+                                <span style="font-size: 10.5px; color: #6b7280; display: block; margin-top: 6px;">Fernando H. Lee</span>
                             </div>
-                            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="welcome-illustration" alt="Ilustración">
+                            <img src="estudiante.png" class="welcome-illustration" alt="Ilustración Estudiante">
                         </div>
 
                         <div class="section-title">Eventos y Noticias</div>
@@ -2392,7 +2401,7 @@
                     </div>
 
                     <div class="right-widgets">
-                        <!-- WIDGET DE CLASE EN CURSO / HORARIO DEL DÍA (RÉPLICA EXACTA IMAGEN 2) -->
+                        <!-- WIDGET DE CLASE EN CURSO / HORARIO DEL DÍA -->
                         <div class="widget-card schedule-widget-card">
                             <div>
                                 <div class="date-title-widget" id="widget-fecha-actual">Domingo, 22 de Noviembre</div>
@@ -2850,9 +2859,9 @@
     </div>
 
     <!-- Floating WhatsApp -->
-    <div class="whatsapp-btn" title="Contáctanos por WhatsApp">
+    <a href="https://wa.me/51924298122" target="_blank" rel="noopener noreferrer" class="whatsapp-btn" title="Contáctanos por WhatsApp (+51 924 298 122)">
         <i class="fa-brands fa-whatsapp"></i>
-    </div>
+    </a>
 
     <!-- Edit User Modal -->
     <div class="modal-overlay hidden" id="modal-edit">
@@ -3155,7 +3164,7 @@
             }
         });
 
-        /* ==================== WIDGET DINÁMICO "EN CURSO" EN INICIO (IMAGEN 2) ==================== */
+        /* ==================== WIDGET DINÁMICO "EN CURSO" EN INICIO ==================== */
         function actualizarWidgetHorarioInicio() {
             const ahora = new Date();
             const diasSemana = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
@@ -3214,7 +3223,7 @@
             } else {
                 contenedor.innerHTML = `
                     <div class="schedule-box">
-                        <div class="schedule-icon-circle"><i class="fa-solid fa-sun"></i></div>
+                        <img src="planta.jpg" class="schedule-plant-img" alt="Planta de descanso">
                         <p>No tienes clases ahora</p>
                         <span>¡Tómate un descanso!</span>
                     </div>
@@ -4027,7 +4036,7 @@
             document.getElementById('pop-email').innerText = email;
             document.getElementById('header-avatar').src = avatar;
             const primerNombre = name.trim().split(' ')[0] || 'Estudiante';
-            document.getElementById('welcome-title').innerText = `¡Hola ${primerNombre}! Bienvenido.`;
+            document.getElementById('welcome-title').innerHTML = `¡Hola ${primerNombre}! <span class="bienvenido-dark">Bienvenido.</span>`;
 
             document.getElementById('edit-name').value = name;
             document.getElementById('edit-code').value = code;
