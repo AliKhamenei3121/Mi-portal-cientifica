@@ -8,13 +8,13 @@
     
     <!-- FontAwesome & Google Fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary-blue: #0b3c5d;
             --header-blue: #1b4985;
             --accent-orange: #f28b24;
-            --hover-orange: #d97412;
+            --hover-orange: #e07b16;
             --bg-light: #f4f6f9;
             --text-dark: #333333;
             --text-muted: #666666;
@@ -122,162 +122,237 @@
             cursor: pointer;
         }
         .ucsour-logo .top-uni {
-            font-size: 11px;
-            font-weight: 300;
-            letter-spacing: 2px;
+            font-size: 11.5px;
+            font-weight: 400;
+            letter-spacing: 2.8px;
             color: #ffffff;
-            margin-bottom: 2px;
+            margin-bottom: 3px;
         }
         .ucsour-logo .main-cientifica {
-            font-size: 22px;
-            font-weight: 700;
+            font-size: 27px;
+            font-weight: 800;
             letter-spacing: 1px;
             color: #ffffff;
             text-transform: uppercase;
+            display: flex;
+            align-items: baseline;
+        }
+        .ucsour-logo .cientifica-a {
+            position: relative;
+            display: inline-block;
+        }
+        .ucsour-logo .cientifica-a::after {
+            content: '';
+            position: absolute;
+            bottom: 3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 5px;
+            background-color: #ffffff;
+            border-radius: 50%;
         }
         .ucsour-logo .sub-sur {
             font-size: 9px;
             font-weight: 600;
-            letter-spacing: 3.5px;
+            letter-spacing: 3.2px;
             color: #ffffff;
             text-align: right;
-            margin-top: -2px;
-            opacity: 0.9;
+            margin-top: 2px;
+            opacity: 0.95;
         }
 
         /* Versión compacta para navbar */
-        .navbar-brand .ucsour-logo .top-uni { font-size: 8px; letter-spacing: 1.5px; }
+        .navbar-brand .ucsour-logo .top-uni { font-size: 8px; letter-spacing: 1.5px; margin-bottom: 1px; }
         .navbar-brand .ucsour-logo .main-cientifica { font-size: 15px; }
-        .navbar-brand .ucsour-logo .sub-sur { font-size: 7px; letter-spacing: 2px; }
+        .navbar-brand .ucsour-logo .cientifica-a::after { width: 3px; height: 3px; bottom: 2px; }
+        .navbar-brand .ucsour-logo .sub-sur { font-size: 7px; letter-spacing: 2px; margin-top: 0; }
 
-        /* ==================== LOGIN SCREEN ==================== */
+        /* ==================== LOGIN SCREEN (RÉPLICA EXACTA DE CAPTURAS) ==================== */
         #login-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: linear-gradient(rgba(10, 40, 90, 0.45), rgba(10, 40, 90, 0.45)), 
-                        url('https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            min-height: 100vh;
+            width: 100%;
+            background-color: #ffffff;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            z-index: 1000;
-            overflow-y: auto;
+            position: relative;
+            z-index: 100;
         }
 
-        .login-header {
-            padding: 25px 40px;
-        }
-
-        .login-container {
+        .login-hero-section {
+            position: relative;
+            width: 100%;
+            min-height: 445px;
+            background: 
+                linear-gradient(105deg, rgba(16, 56, 128, 0.80) 0%, rgba(21, 68, 152, 0.74) 55%, rgba(24, 76, 168, 0.68) 100%),
+                url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1920&q=85') center 42%/cover no-repeat;
             display: flex;
-            justify-content: flex-end;
-            padding-right: 8%;
             align-items: center;
-            margin: 15px 0;
+            justify-content: center;
+            padding: 36px 24px;
+        }
+
+        .login-hero-inner {
+            width: 100%;
+            max-width: 1160px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .login-brand-col {
+            padding-top: 8px;
         }
 
         .login-card {
             background: #ffffff;
-            width: 380px;
-            padding: 35px 30px;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            width: 100%;
+            max-width: 405px;
+            padding: 46px 38px 42px 38px;
+            border-radius: 24px;
+            box-shadow: 0 14px 36px rgba(8, 28, 68, 0.22);
             text-align: center;
+            margin-right: 12px;
         }
 
         .login-card h2 {
-            font-size: 20px;
-            color: #1a2b4c;
-            margin-bottom: 20px;
+            font-size: 21px;
+            color: #1e293b;
+            margin-bottom: 22px;
             font-weight: 700;
+            letter-spacing: -0.2px;
         }
 
         .login-card p {
-            font-size: 12px;
-            color: #666;
-            margin-bottom: 5px;
+            font-size: 12.5px;
+            color: #4b5563;
+            margin-bottom: 6px;
+            font-weight: 400;
         }
 
         .login-card .ejemplo {
-            font-size: 11px;
-            color: #888;
-            margin-bottom: 25px;
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 28px;
         }
 
         .btn-ms {
             background-color: var(--accent-orange);
-            color: white;
+            color: #ffffff;
             border: none;
             width: 100%;
-            padding: 12px 20px;
+            padding: 13px 22px;
             border-radius: 25px;
-            font-size: 14px;
-            font-weight: 600;
+            font-size: 13.5px;
+            font-weight: 700;
             cursor: pointer;
-            transition: background 0.2s ease, transform 0.1s ease;
+            transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(242, 139, 36, 0.28);
         }
 
-        .btn-ms:hover { background-color: var(--hover-orange); }
-        .btn-ms:active { transform: scale(0.98); }
+        .btn-ms:hover {
+            background-color: var(--hover-orange);
+            box-shadow: 0 6px 16px rgba(242, 139, 36, 0.36);
+        }
+        .btn-ms:active { transform: scale(0.985); }
 
         .forgot-pass {
-            display: block;
-            margin-top: 25px;
-            font-size: 12px;
-            color: #555;
+            display: inline-block;
+            margin-top: 28px;
+            font-size: 12.5px;
+            color: #374151;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
         }
 
-        .forgot-pass:hover { text-decoration: underline; }
+        .forgot-pass:hover {
+            text-decoration: underline;
+            color: #1b4985;
+        }
+
+        /* Sección blanca inferior de servicios */
+        .login-services-wrapper {
+            background: #ffffff;
+            flex: 1;
+            padding: 48px 24px 56px 24px;
+            display: flex;
+            justify-content: center;
+        }
 
         .login-footer-services {
-            background: #ffffff;
-            padding: 20px 40px;
+            width: 100%;
+            max-width: 1120px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 15px;
-            box-shadow: 0 -4px 15px rgba(0,0,0,0.05);
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
         }
 
         .service-card {
             background: #ffffff;
-            border: 1px solid #f0f0f0;
-            border-radius: 12px;
-            padding: 12px 15px;
+            border: 1px solid #eef0f4;
+            border-radius: 14px;
+            padding: 26px 18px 24px 18px;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 15px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 3px 14px rgba(15, 23, 42, 0.035);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+            cursor: pointer;
+            min-height: 136px;
         }
 
-        .service-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: #f0f4f9;
-            color: #1b4985;
+        .service-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+            border-color: #dce4f0;
+        }
+
+        .service-icon-top {
+            width: 38px;
+            height: 38px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
+            margin-bottom: 12px;
             flex-shrink: 0;
         }
 
-        .service-info h4 { font-size: 12px; font-weight: 700; color: #222; }
-        .service-info p { font-size: 10px; color: #777; margin-top: 2px; }
+        .service-info h4 {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+
+        .service-info p {
+            font-size: 11px;
+            color: #6b7280;
+            line-height: 1.35;
+        }
+
+        /* Pie de página copyright */
+        .login-bottom-bar {
+            background-color: #f3f4f6;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 11px;
+            color: #6b7280;
+            border-top: 1px solid #ebedf0;
+        }
 
         /* Spinner Carga */
         .spinner {
-            width: 20px;
-            height: 20px;
-            border: 3px solid rgba(255,255,255,0.3);
+            width: 18px;
+            height: 18px;
+            border: 2.5px solid rgba(255,255,255,0.35);
             border-radius: 50%;
             border-top-color: #fff;
             animation: spin 0.8s linear infinite;
@@ -428,7 +503,7 @@
             width: 100%;
         }
 
-        /* ==================== SIDEBAR NAVIGATION (RÉPLICA EXACTA IMAGEN 1) ==================== */
+        /* ==================== SIDEBAR NAVIGATION ==================== */
         .sidebar {
             width: var(--sidebar-width);
             background: #ffffff;
@@ -572,7 +647,7 @@
             margin-bottom: 18px;
         }
 
-        /* Welcome Card (Estilo de la 3ra foto: fondo azul claro, texto azul oscuro y estudiante.png a la derecha) */
+        /* Welcome Card */
         .welcome-card {
             background: linear-gradient(115deg, #eef4fc 0%, #e1ecfa 100%);
             border-radius: 18px;
@@ -694,7 +769,7 @@
         }
         .news-link:hover { text-decoration: underline; }
 
-        /* ==================== RIGHT PANEL WIDGETS (RÉPLICA EXACTA IMAGEN 2 Y 4) ==================== */
+        /* ==================== RIGHT PANEL WIDGETS ==================== */
         .widget-card {
             background: #ffffff;
             border-radius: 18px;
@@ -958,7 +1033,6 @@
             overflow: hidden;
         }
 
-        /* Cabecera limpia del curso con botón eliminar discreto */
         .course-card-header {
             display: flex;
             align-items: center;
@@ -1803,20 +1877,20 @@
         /* Floating WhatsApp */
         .whatsapp-btn {
             position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 50px;
-            height: 50px;
+            bottom: 24px;
+            right: 24px;
+            width: 52px;
+            height: 52px;
             background-color: #25d366;
             color: white;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 26px;
+            font-size: 28px;
             box-shadow: 0 4px 14px rgba(0,0,0,0.22);
             cursor: pointer;
-            z-index: 400;
+            z-index: 900;
             transition: transform 0.2s;
             text-decoration: none;
         }
@@ -1932,6 +2006,9 @@
         @media (max-width: 960px) {
             .resumen-overview-grid {
                 grid-template-columns: 1fr;
+            }
+            .login-footer-services {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
@@ -2064,23 +2141,35 @@
                 margin: 0 -10px;
             }
 
-            .login-header {
-                padding: 20px;
+            /* Login móvil */
+            .login-hero-section {
+                min-height: auto;
+                padding: 28px 18px 34px 18px;
             }
 
-            .login-container {
-                justify-content: center;
-                padding-right: 0;
+            .login-hero-inner {
+                flex-direction: column;
+                align-items: center;
+                gap: 24px;
+            }
+
+            .login-brand-col {
+                align-self: flex-start;
+                padding-top: 0;
             }
 
             .login-card {
-                width: 92%;
-                max-width: 380px;
-                padding: 28px 22px;
+                margin-right: 0;
+                padding: 34px 24px 30px 24px;
+            }
+
+            .login-services-wrapper {
+                padding: 28px 18px 36px 18px;
             }
 
             .login-footer-services {
-                padding: 16px 20px;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
             }
 
             .news-item {
@@ -2124,6 +2213,12 @@
                 font-size: 12px;
             }
         }
+
+        @media (max-width: 480px) {
+            .login-footer-services {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
@@ -2131,61 +2226,175 @@
     <!-- Toast discreto al tocar 3 veces -->
     <div id="secret-toast" class="secret-toast"></div>
 
-    <!-- 1. LOGIN SCREEN -->
+    <!-- 1. LOGIN SCREEN (IDÉNTICO A LAS IMÁGENES) -->
     <div id="login-screen">
-        <div class="login-header">
-            <div class="ucsour-logo" onclick="registrarToqueSecreto()">
-                <span class="top-uni">UNIVERSIDAD</span>
-                <span class="main-cientifica">CIENTÍFICA</span>
-                <span class="sub-sur">DEL SUR</span>
+        <div class="login-hero-section">
+            <div class="login-hero-inner">
+                <div class="login-brand-col">
+                    <div class="ucsour-logo" onclick="registrarToqueSecreto()">
+                        <span class="top-uni">UNIVERSIDAD</span>
+                        <span class="main-cientifica">CIENTÍFIC<span class="cientifica-a">A</span></span>
+                        <span class="sub-sur">DEL SUR</span>
+                    </div>
+                </div>
+
+                <div class="login-card">
+                    <h2 onclick="registrarToqueSecreto()" style="user-select: none;">¡Bienvenidos a Mi Portal!</h2>
+                    <p>Inicia sesión con tu correo Científica</p>
+                    <p class="ejemplo">Ejm: 1001100528@cientifica.edu.pe</p>
+                    
+                    <button class="btn-ms" id="btn-login" onclick="ejecutarLogin()">
+                        <span id="btn-text">Iniciar sesión con Microsoft</span>
+                    </button>
+
+                    <a href="#" class="forgot-pass" onclick="return false;">¿Olvidaste tu contraseña?</a>
+                </div>
             </div>
         </div>
 
-        <div class="login-container">
-            <div class="login-card">
-                <h2 onclick="registrarToqueSecreto()" style="user-select: none;">¡Bienvenidos a Mi Portal!</h2>
-                <p>Inicia sesión con tu correo Científica</p>
-                <p class="ejemplo">Ejm: 100333338@cientifica.edu.pe</p>
-                
-                <button class="btn-ms" id="btn-login" onclick="ejecutarLogin()">
-                    <i class="fa-brands fa-microsoft"></i> 
-                    <span id="btn-text">Iniciar sesión con Microsoft</span>
-                </button>
+        <div class="login-services-wrapper">
+            <div class="login-footer-services">
+                <!-- 1. Aula Virtual Científica -->
+                <div class="service-card" onclick="ejecutarLogin()">
+                    <div class="service-icon-top">
+                        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                            <circle cx="18" cy="18" r="16" fill="#FDECEB"/>
+                            <circle cx="18" cy="18" r="9.5" stroke="#E13F38" stroke-width="2" stroke-dasharray="2.4 2.4"/>
+                            <circle cx="18" cy="18" r="5" stroke="#E13F38" stroke-width="1.8" stroke-dasharray="1.8 2"/>
+                            <circle cx="18" cy="18" r="1.8" fill="#E13F38"/>
+                        </svg>
+                    </div>
+                    <div class="service-info">
+                        <h4>Aula Virtual Científica</h4>
+                        <p>Plataforma Canvas</p>
+                    </div>
+                </div>
 
-                <a href="#" class="forgot-pass">¿Olvidaste tu contraseña?</a>
+                <!-- 2. Microsoft Teams -->
+                <div class="service-card" onclick="ejecutarLogin()">
+                    <div class="service-icon-top">
+                        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                            <rect x="3" y="3" width="30" height="30" rx="8" fill="#EEF0FA"/>
+                            <circle cx="24" cy="12" r="2.6" fill="#7B83EB"/>
+                            <path d="M21 16.5H26.5C27.3 16.5 28 17.2 28 18V22.5C28 23.9 26.9 25 25.5 25H21V16.5Z" fill="#7B83EB"/>
+                            <circle cx="17.5" cy="11.2" r="3.2" fill="#5059C9"/>
+                            <rect x="8.5" y="13" width="12.5" height="12.5" rx="2.2" fill="#4B53BC"/>
+                            <path d="M12.3 16.5H17.2V18H15.6V22.5H13.9V18H12.3V16.5Z" fill="#FFFFFF"/>
+                        </svg>
+                    </div>
+                    <div class="service-info">
+                        <h4>Microsoft Teams</h4>
+                        <p>Clases virtuales en tiempo real</p>
+                    </div>
+                </div>
+
+                <!-- 3. Conexión Científica -->
+                <div class="service-card" onclick="ejecutarLogin()">
+                    <div class="service-icon-top">
+                        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                            <circle cx="18" cy="18" r="16" fill="#FEF7E2"/>
+                            <path d="M18 10C13.3 10 9.5 13.4 9.5 17.6C9.5 19.6 10.4 21.4 11.8 22.8L10.8 26L14.3 24.7C15.5 25.1 16.7 25.3 18 25.3C22.7 25.3 26.5 21.9 26.5 17.6C26.5 13.4 22.7 10 18 10Z" stroke="#EAB308" stroke-width="2" stroke-linejoin="round"/>
+                            <circle cx="18" cy="14.6" r="1.2" fill="#EAB308"/>
+                            <rect x="17" y="17.2" width="2" height="4.5" rx="1" fill="#EAB308"/>
+                        </svg>
+                    </div>
+                    <div class="service-info">
+                        <h4>Conexión Científica</h4>
+                        <p>Información las 24 horas del día</p>
+                    </div>
+                </div>
+
+                <!-- 4. Reserva de espacios -->
+                <div class="service-card" onclick="ejecutarLogin()">
+                    <div class="service-icon-top">
+                        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                            <circle cx="18" cy="18" r="16" fill="#EBF3FE"/>
+                            <rect x="10.5" y="11.5" width="13" height="12" rx="2" stroke="#1D63DC" stroke-width="1.9"/>
+                            <line x1="10.5" y1="15.5" x2="23.5" y2="15.5" stroke="#1D63DC" stroke-width="1.8"/>
+                            <line x1="14" y1="9.8" x2="14" y2="12.8" stroke="#1D63DC" stroke-width="1.9" stroke-linecap="round"/>
+                            <line x1="20" y1="9.8" x2="20" y2="12.8" stroke="#1D63DC" stroke-width="1.9" stroke-linecap="round"/>
+                            <circle cx="23" cy="22.5" r="4.2" fill="#EBF3FE" stroke="#1D63DC" stroke-width="1.8"/>
+                            <path d="M23 20.6V22.6L24.4 23.4" stroke="#1D63DC" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="service-info">
+                        <h4>Reserva de espacios</h4>
+                        <p>Campos deportivos y más</p>
+                    </div>
+                </div>
+
+                <!-- 5. App Científica Móvil -->
+                <div class="service-card" onclick="ejecutarLogin()">
+                    <div class="service-icon-top">
+                        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                            <circle cx="18" cy="18" r="16" fill="#EEF3FA"/>
+                            <path d="M22.2 13.6C21.1 12.5 19.6 11.8 17.9 11.8C14.4 11.8 11.6 14.6 11.6 18C11.6 21.4 14.4 24.2 17.9 24.2C19.6 24.2 21.1 23.5 22.2 22.4" stroke="#164183" stroke-width="3.2" stroke-linecap="round"/>
+                            <circle cx="23.4" cy="18" r="1.7" fill="#3B82F6"/>
+                        </svg>
+                    </div>
+                    <div class="service-info">
+                        <h4>App Científica Móvil</h4>
+                        <p>Datos académicos y carnet digital</p>
+                    </div>
+                </div>
+
+                <!-- 6. App Científica Bus -->
+                <div class="service-card" onclick="ejecutarLogin()">
+                    <div class="service-icon-top">
+                        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                            <circle cx="18" cy="18" r="16" fill="#EEF3FA"/>
+                            <rect x="11.5" y="10.5" width="13" height="13.5" rx="2.5" stroke="#164183" stroke-width="1.9"/>
+                            <line x1="11.5" y1="18.2" x2="24.5" y2="18.2" stroke="#164183" stroke-width="1.7"/>
+                            <line x1="14" y1="13.2" x2="22" y2="13.2" stroke="#164183" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="14.5" cy="21.2" r="1.1" fill="#164183"/>
+                            <circle cx="21.5" cy="21.2" r="1.1" fill="#164183"/>
+                            <line x1="13.5" y1="24" x2="13.5" y2="25.8" stroke="#164183" stroke-width="1.9" stroke-linecap="round"/>
+                            <line x1="22.5" y1="24" x2="22.5" y2="25.8" stroke="#164183" stroke-width="1.9" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="service-info">
+                        <h4>App Científica Bus</h4>
+                        <p>Recarga y reserva el servicio</p>
+                    </div>
+                </div>
+
+                <!-- 7. Soluciones Lucía -->
+                <div class="service-card" onclick="ejecutarLogin()">
+                    <div class="service-icon-top">
+                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                            <circle cx="18" cy="18" r="16.5" fill="#F3F4F6" stroke="#E5E7EB" stroke-width="1"/>
+                            <clipPath id="luciaClip">
+                                <circle cx="18" cy="18" r="16"/>
+                            </clipPath>
+                            <g clip-path="url(#luciaClip)">
+                                <!-- Cabello trasero -->
+                                <path d="M10.5 16C10.5 10.8 13.8 7.5 18 7.5C22.2 7.5 25.5 10.8 25.5 16V27H10.5V16Z" fill="#3B2314"/>
+                                <!-- Blazer rojo/coral -->
+                                <path d="M8.5 34C9.2 27.5 13 25 18 25C23 25 26.8 27.5 27.5 34H8.5Z" fill="#D9383A"/>
+                                <path d="M15.2 25L18 30.5L20.8 25H15.2Z" fill="#FFFFFF"/>
+                                <!-- Cuello y rostro -->
+                                <rect x="16" y="21.5" width="4" height="4.2" rx="1.5" fill="#F5C6A5"/>
+                                <ellipse cx="18" cy="16.8" rx="5.2" ry="6.2" fill="#FAD2B8"/>
+                                <!-- Flequillo / cabello frontal -->
+                                <path d="M12.5 15.8C13 11.8 15.5 9.8 18.8 10C21.8 10.2 23.5 12.5 23.5 16C22.2 13.5 20.5 12.4 18 12.4C15.5 12.4 13.8 13.6 12.5 15.8Z" fill="#3B2314"/>
+                                <!-- Ojos y sonrisa -->
+                                <circle cx="16.1" cy="16.8" r="0.75" fill="#2D1B10"/>
+                                <circle cx="19.9" cy="16.8" r="0.75" fill="#2D1B10"/>
+                                <path d="M16.4 19.4C17.2 20.2 18.8 20.2 19.6 19.4" stroke="#B94A48" stroke-width="1.1" stroke-linecap="round"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="service-info">
+                        <h4>Soluciones Lucía</h4>
+                        <p>Asistente Virtual para tus consultas</p>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <div class="login-footer-services">
-            <div class="service-card">
-                <div class="service-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-                <div class="service-info">
-                    <h4>Aula Virtual Científica</h4>
-                    <p>Plataforma Canvas</p>
-                </div>
-            </div>
-            <div class="service-card">
-                <div class="service-icon"><i class="fa-solid fa-users-viewfinder"></i></div>
-                <div class="service-info">
-                    <h4>Microsoft Teams</h4>
-                    <p>Clases virtuales en tiempo real</p>
-                </div>
-            </div>
-            <div class="service-card">
-                <div class="service-icon"><i class="fa-solid fa-circle-info"></i></div>
-                <div class="service-info">
-                    <h4>Conexión Científica</h4>
-                    <p>Información las 24 horas del día</p>
-                </div>
-            </div>
-            <div class="service-card">
-                <div class="service-icon"><i class="fa-solid fa-calendar-check"></i></div>
-                <div class="service-info">
-                    <h4>Reserva de espacios</h4>
-                    <p>Campos deportivos y más</p>
-                </div>
-            </div>
-        </div>
+        <footer class="login-bottom-bar">
+            © 2023 Universidad Científica del Sur · Todos los derechos reservados
+        </footer>
     </div>
 
     <!-- 2. MAIN PORTAL APP -->
@@ -2196,7 +2405,7 @@
                 <button class="mobile-menu-btn" onclick="toggleMobileSidebar()"><i class="fa-solid fa-bars"></i></button>
                 <div class="ucsour-logo" onclick="registrarToqueSecreto()" title="Mi Portal">
                     <span class="top-uni">UNIVERSIDAD</span>
-                    <span class="main-cientifica">CIENTÍFICA</span>
+                    <span class="main-cientifica">CIENTÍFIC<span class="cientifica-a">A</span></span>
                     <span class="sub-sur">DEL SUR</span>
                 </div>
                 <span class="edit-indicator-badge"><i class="fa-solid fa-pen"></i> Edición</span>
@@ -2228,7 +2437,7 @@
         </div>
 
         <div class="main-wrapper">
-            <!-- Sidebar Left (Íconos SVG idénticos a la página oficial) -->
+            <!-- Sidebar Left -->
             <nav class="sidebar" id="app-sidebar">
                 <div class="nav-item active" id="nav-inicio" onclick="cambiarVista('inicio')">
                     <div class="nav-item-left">
@@ -3149,7 +3358,6 @@
             inicializarVistaResumen();
             actualizarWidgetHorarioInicio();
 
-            // Actualizar estado "En curso" cada 30 segundos automáticamente
             setInterval(actualizarWidgetHorarioInicio, 30000);
 
             if (datosCursos.length > 0) {
@@ -3157,11 +3365,10 @@
                 seleccionarCursoAsistencia(0);
             }
 
-            const sesionActiva = leerStorage('sesion_activa', false);
-            if (sesionActiva) {
-                document.getElementById('login-screen').classList.add('hidden');
-                document.getElementById('portal-app').classList.remove('hidden');
-            }
+            // Al abrir el enlace siempre inicia en la vista de inicio de sesión
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('portal-app').classList.add('hidden');
+            window.scrollTo(0, 0);
         });
 
         /* ==================== WIDGET DINÁMICO "EN CURSO" EN INICIO ==================== */
@@ -3175,7 +3382,6 @@
             const nombreMes = meses[ahora.getMonth()];
             document.getElementById('widget-fecha-actual').innerText = `${nombreDia}, ${numDia} de ${nombreMes}`;
 
-            // Mapear getDay() de JS (0=Dom, 1=Lun..6=Sáb) al índice del horario (0=Lun..5=Sáb, 6=Dom)
             const diaHorarioIdx = ahora.getDay() === 0 ? 6 : ahora.getDay() - 1;
             const minutosActuales = ahora.getHours() * 60 + ahora.getMinutes();
 
@@ -3988,7 +4194,8 @@
                 btnText.innerHTML = 'Iniciar sesión con Microsoft';
                 guardarStorage('sesion_activa', true);
                 actualizarWidgetHorarioInicio();
-            }, 800);
+                window.scrollTo(0, 0);
+            }, 600);
         }
 
         function cerrarSesion() {
@@ -3996,6 +4203,7 @@
             document.getElementById('portal-app').classList.add('hidden');
             document.getElementById('login-screen').classList.remove('hidden');
             guardarStorage('sesion_activa', false);
+            window.scrollTo(0, 0);
         }
 
         function toggleSubmenu(id) {
