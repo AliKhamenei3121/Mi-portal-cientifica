@@ -186,7 +186,7 @@
             min-height: 445px;
             background: 
                 linear-gradient(105deg, rgba(16, 56, 128, 0.80) 0%, rgba(21, 68, 152, 0.74) 55%, rgba(24, 76, 168, 0.68) 100%),
-                url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1920&q=85') center 42%/cover no-repeat;
+                url('fondomediado.jpg') center 42%/cover no-repeat;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -316,13 +316,26 @@
         }
 
         .service-icon-top {
-            width: 38px;
-            height: 38px;
+            width: 42px;
+            height: 42px;
             display: flex;
             align-items: center;
             justify-content: center;
             margin-bottom: 12px;
             flex-shrink: 0;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .service-icon-top img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .service-icon-top.icon-square img {
+            border-radius: 10px;
         }
 
         .service-info h4 {
@@ -2257,12 +2270,7 @@
                 <!-- 1. Aula Virtual Científica -->
                 <div class="service-card" onclick="ejecutarLogin()">
                     <div class="service-icon-top">
-                        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-                            <circle cx="18" cy="18" r="16" fill="#FDECEB"/>
-                            <circle cx="18" cy="18" r="9.5" stroke="#E13F38" stroke-width="2" stroke-dasharray="2.4 2.4"/>
-                            <circle cx="18" cy="18" r="5" stroke="#E13F38" stroke-width="1.8" stroke-dasharray="1.8 2"/>
-                            <circle cx="18" cy="18" r="1.8" fill="#E13F38"/>
-                        </svg>
+                        <img src="CANVA.jpg" alt="Aula Virtual Científica">
                     </div>
                     <div class="service-info">
                         <h4>Aula Virtual Científica</h4>
@@ -2272,15 +2280,8 @@
 
                 <!-- 2. Microsoft Teams -->
                 <div class="service-card" onclick="ejecutarLogin()">
-                    <div class="service-icon-top">
-                        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-                            <rect x="3" y="3" width="30" height="30" rx="8" fill="#EEF0FA"/>
-                            <circle cx="24" cy="12" r="2.6" fill="#7B83EB"/>
-                            <path d="M21 16.5H26.5C27.3 16.5 28 17.2 28 18V22.5C28 23.9 26.9 25 25.5 25H21V16.5Z" fill="#7B83EB"/>
-                            <circle cx="17.5" cy="11.2" r="3.2" fill="#5059C9"/>
-                            <rect x="8.5" y="13" width="12.5" height="12.5" rx="2.2" fill="#4B53BC"/>
-                            <path d="M12.3 16.5H17.2V18H15.6V22.5H13.9V18H12.3V16.5Z" fill="#FFFFFF"/>
-                        </svg>
+                    <div class="service-icon-top icon-square">
+                        <img src="TEMS.jpg" alt="Microsoft Teams">
                     </div>
                     <div class="service-info">
                         <h4>Microsoft Teams</h4>
@@ -2291,12 +2292,7 @@
                 <!-- 3. Conexión Científica -->
                 <div class="service-card" onclick="ejecutarLogin()">
                     <div class="service-icon-top">
-                        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-                            <circle cx="18" cy="18" r="16" fill="#FEF7E2"/>
-                            <path d="M18 10C13.3 10 9.5 13.4 9.5 17.6C9.5 19.6 10.4 21.4 11.8 22.8L10.8 26L14.3 24.7C15.5 25.1 16.7 25.3 18 25.3C22.7 25.3 26.5 21.9 26.5 17.6C26.5 13.4 22.7 10 18 10Z" stroke="#EAB308" stroke-width="2" stroke-linejoin="round"/>
-                            <circle cx="18" cy="14.6" r="1.2" fill="#EAB308"/>
-                            <rect x="17" y="17.2" width="2" height="4.5" rx="1" fill="#EAB308"/>
-                        </svg>
+                        <img src="OPINION.jpg" alt="Conexión Científica">
                     </div>
                     <div class="service-info">
                         <h4>Conexión Científica</h4>
@@ -2307,15 +2303,7 @@
                 <!-- 4. Reserva de espacios -->
                 <div class="service-card" onclick="ejecutarLogin()">
                     <div class="service-icon-top">
-                        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-                            <circle cx="18" cy="18" r="16" fill="#EBF3FE"/>
-                            <rect x="10.5" y="11.5" width="13" height="12" rx="2" stroke="#1D63DC" stroke-width="1.9"/>
-                            <line x1="10.5" y1="15.5" x2="23.5" y2="15.5" stroke="#1D63DC" stroke-width="1.8"/>
-                            <line x1="14" y1="9.8" x2="14" y2="12.8" stroke="#1D63DC" stroke-width="1.9" stroke-linecap="round"/>
-                            <line x1="20" y1="9.8" x2="20" y2="12.8" stroke="#1D63DC" stroke-width="1.9" stroke-linecap="round"/>
-                            <circle cx="23" cy="22.5" r="4.2" fill="#EBF3FE" stroke="#1D63DC" stroke-width="1.8"/>
-                            <path d="M23 20.6V22.6L24.4 23.4" stroke="#1D63DC" stroke-width="1.5" stroke-linecap="round"/>
-                        </svg>
+                        <img src="HORARIO.jpg" alt="Reserva de espacios">
                     </div>
                     <div class="service-info">
                         <h4>Reserva de espacios</h4>
@@ -2326,11 +2314,7 @@
                 <!-- 5. App Científica Móvil -->
                 <div class="service-card" onclick="ejecutarLogin()">
                     <div class="service-icon-top">
-                        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-                            <circle cx="18" cy="18" r="16" fill="#EEF3FA"/>
-                            <path d="M22.2 13.6C21.1 12.5 19.6 11.8 17.9 11.8C14.4 11.8 11.6 14.6 11.6 18C11.6 21.4 14.4 24.2 17.9 24.2C19.6 24.2 21.1 23.5 22.2 22.4" stroke="#164183" stroke-width="3.2" stroke-linecap="round"/>
-                            <circle cx="23.4" cy="18" r="1.7" fill="#3B82F6"/>
-                        </svg>
+                        <img src="APPMOVIL.jpg" alt="App Científica Móvil">
                     </div>
                     <div class="service-info">
                         <h4>App Científica Móvil</h4>
@@ -2341,16 +2325,7 @@
                 <!-- 6. App Científica Bus -->
                 <div class="service-card" onclick="ejecutarLogin()">
                     <div class="service-icon-top">
-                        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-                            <circle cx="18" cy="18" r="16" fill="#EEF3FA"/>
-                            <rect x="11.5" y="10.5" width="13" height="13.5" rx="2.5" stroke="#164183" stroke-width="1.9"/>
-                            <line x1="11.5" y1="18.2" x2="24.5" y2="18.2" stroke="#164183" stroke-width="1.7"/>
-                            <line x1="14" y1="13.2" x2="22" y2="13.2" stroke="#164183" stroke-width="1.5" stroke-linecap="round"/>
-                            <circle cx="14.5" cy="21.2" r="1.1" fill="#164183"/>
-                            <circle cx="21.5" cy="21.2" r="1.1" fill="#164183"/>
-                            <line x1="13.5" y1="24" x2="13.5" y2="25.8" stroke="#164183" stroke-width="1.9" stroke-linecap="round"/>
-                            <line x1="22.5" y1="24" x2="22.5" y2="25.8" stroke="#164183" stroke-width="1.9" stroke-linecap="round"/>
-                        </svg>
+                        <img src="BUS.jpg" alt="App Científica Bus">
                     </div>
                     <div class="service-info">
                         <h4>App Científica Bus</h4>
@@ -2361,23 +2336,18 @@
                 <!-- 7. Soluciones Lucía -->
                 <div class="service-card" onclick="ejecutarLogin()">
                     <div class="service-icon-top">
-                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                        <svg width="42" height="42" viewBox="0 0 36 36" fill="none">
                             <circle cx="18" cy="18" r="16.5" fill="#F3F4F6" stroke="#E5E7EB" stroke-width="1"/>
                             <clipPath id="luciaClip">
                                 <circle cx="18" cy="18" r="16"/>
                             </clipPath>
                             <g clip-path="url(#luciaClip)">
-                                <!-- Cabello trasero -->
                                 <path d="M10.5 16C10.5 10.8 13.8 7.5 18 7.5C22.2 7.5 25.5 10.8 25.5 16V27H10.5V16Z" fill="#3B2314"/>
-                                <!-- Blazer rojo/coral -->
                                 <path d="M8.5 34C9.2 27.5 13 25 18 25C23 25 26.8 27.5 27.5 34H8.5Z" fill="#D9383A"/>
                                 <path d="M15.2 25L18 30.5L20.8 25H15.2Z" fill="#FFFFFF"/>
-                                <!-- Cuello y rostro -->
                                 <rect x="16" y="21.5" width="4" height="4.2" rx="1.5" fill="#F5C6A5"/>
                                 <ellipse cx="18" cy="16.8" rx="5.2" ry="6.2" fill="#FAD2B8"/>
-                                <!-- Flequillo / cabello frontal -->
                                 <path d="M12.5 15.8C13 11.8 15.5 9.8 18.8 10C21.8 10.2 23.5 12.5 23.5 16C22.2 13.5 20.5 12.4 18 12.4C15.5 12.4 13.8 13.6 12.5 15.8Z" fill="#3B2314"/>
-                                <!-- Ojos y sonrisa -->
                                 <circle cx="16.1" cy="16.8" r="0.75" fill="#2D1B10"/>
                                 <circle cx="19.9" cy="16.8" r="0.75" fill="#2D1B10"/>
                                 <path d="M16.4 19.4C17.2 20.2 18.8 20.2 19.6 19.4" stroke="#B94A48" stroke-width="1.1" stroke-linecap="round"/>
@@ -2550,7 +2520,6 @@
                 <!-- VISTA 1: INICIO -->
                 <main class="content-area" id="view-inicio">
                     <div class="left-main-content">
-                        <!-- Tarjeta de Bienvenida -->
                         <div class="welcome-card">
                             <div class="welcome-text">
                                 <h2 id="welcome-title">¡Hola Estudiante! <span class="bienvenido-dark">Bienvenido.</span></h2>
@@ -2610,13 +2579,10 @@
                     </div>
 
                     <div class="right-widgets">
-                        <!-- WIDGET DE CLASE EN CURSO / HORARIO DEL DÍA -->
                         <div class="widget-card schedule-widget-card">
                             <div>
                                 <div class="date-title-widget" id="widget-fecha-actual">Domingo, 22 de Noviembre</div>
-                                <div id="widget-clases-dia-container">
-                                    <!-- Se llena dinámicamente con la clase en curso o descanso -->
-                                </div>
+                                <div id="widget-clases-dia-container"></div>
                             </div>
                             <div>
                                 <a class="ver-horario-link" onclick="cambiarVista('horario')">Ver Horario</a>
@@ -2784,9 +2750,7 @@
                             </div>
 
                             <div class="schedule-grid-scroll">
-                                <div class="schedule-grid-canvas" id="schedule-grid-canvas">
-                                    <!-- Renderizado dinámico por JS -->
-                                </div>
+                                <div class="schedule-grid-canvas" id="schedule-grid-canvas"></div>
                             </div>
 
                             <div class="schedule-footer-note">
@@ -3365,7 +3329,6 @@
                 seleccionarCursoAsistencia(0);
             }
 
-            // Al abrir el enlace siempre inicia en la vista de inicio de sesión
             document.getElementById('login-screen').classList.remove('hidden');
             document.getElementById('portal-app').classList.add('hidden');
             window.scrollTo(0, 0);
