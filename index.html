@@ -168,7 +168,7 @@
         .navbar-brand .ucsour-logo .cientifica-a::after { width: 3px; height: 3px; bottom: 2px; }
         .navbar-brand .ucsour-logo .sub-sur { font-size: 7px; letter-spacing: 2px; margin-top: 0; }
 
-        /* ==================== LOGIN SCREEN (RÉPLICA EXACTA DE CAPTURAS) ==================== */
+        /* ==================== LOGIN SCREEN ==================== */
         #login-screen {
             min-height: 100vh;
             width: 100%;
@@ -334,7 +334,7 @@
             display: block;
         }
 
-        .service-icon-top.icon-square img {
+        .service-icon-top.icon-square {
             border-radius: 10px;
         }
 
@@ -553,6 +553,25 @@
             flex-shrink: 0;
             color: #5a708c;
             transition: color 0.18s ease;
+        }
+
+        .nav-img-icon {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            object-fit: contain;
+            border-radius: 4px;
+            display: block;
+        }
+
+        .nav-lucia-avatar {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            border: 1px solid #e2e8f0;
         }
 
         .nav-chevron-icon {
@@ -909,8 +928,8 @@
         .quick-link-item { display: flex; align-items: center; gap: 14px; text-decoration: none; color: #333; transition: transform 0.2s; }
         .quick-link-item:hover { transform: translateX(3px); }
         .quick-icon {
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             border-radius: 10px;
             background: #f0f4f9;
             color: var(--accent-blue);
@@ -919,8 +938,17 @@
             justify-content: center;
             font-size: 15px;
             flex-shrink: 0;
+            overflow: hidden;
+            padding: 4px;
         }
-        .quick-text h5 { font-size: 12px; font-weight: 700; color: #1a2b4c; }
+        .quick-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 6px;
+            display: block;
+        }
+        .quick-text h5 { font-size: 12.5px; font-weight: 700; color: #1a2b4c; }
         .quick-text p { font-size: 10.5px; color: #777; }
 
         /* ==================== VISTA GENERAL PARA DINÁMICAS ==================== */
@@ -1887,6 +1915,154 @@
         }
         .btn-mini-action:hover { background: #e0ecff; }
 
+        /* ==================== PANEL SOLUCIONES LUCÍA (RÉPLICA EXACTA) ==================== */
+        .lucia-widget-panel {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 390px;
+            max-width: calc(100vw - 32px);
+            background: #f5f7fb;
+            border-radius: 20px;
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.25);
+            z-index: 2500;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            animation: luciaPopIn 0.22s ease-out;
+        }
+        @keyframes luciaPopIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .lucia-widget-header {
+            background-color: #164183;
+            color: #ffffff;
+            padding: 15px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .lucia-header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .lucia-header-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #ffffff;
+            border: 1.5px solid rgba(255,255,255,0.85);
+        }
+        .lucia-header-title {
+            font-size: 15.5px;
+            font-weight: 700;
+            letter-spacing: -0.1px;
+        }
+        .lucia-close-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.18s;
+        }
+        .lucia-close-btn:hover { background: rgba(255, 255, 255, 0.28); }
+        .lucia-widget-body {
+            padding: 16px;
+        }
+        .lucia-inner-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 20px 18px 22px 18px;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+        }
+        .lucia-inner-card h3 {
+            font-size: 19px;
+            font-weight: 800;
+            color: #164183;
+            margin-bottom: 6px;
+        }
+        .lucia-inner-card .lucia-sub {
+            font-size: 13px;
+            color: #1f2937;
+            margin-bottom: 16px;
+        }
+        .lucia-textarea {
+            width: 100%;
+            height: 112px;
+            border: 1px solid #d1d5db;
+            border-radius: 14px;
+            padding: 13px 14px;
+            font-size: 13px;
+            color: #374151;
+            resize: vertical;
+            outline: none;
+            line-height: 1.45;
+            transition: border-color 0.2s;
+        }
+        .lucia-textarea::placeholder { color: #6b7280; }
+        .lucia-textarea:focus { border-color: #164183; }
+        .lucia-char-count {
+            text-align: right;
+            font-size: 11.5px;
+            color: #164183;
+            margin-top: 6px;
+            margin-bottom: 14px;
+        }
+        .lucia-attach-box {
+            border: 1px dashed #cbd5e1;
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: background 0.18s, border-color 0.18s;
+            margin-bottom: 18px;
+        }
+        .lucia-attach-box:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+        .lucia-attach-box i {
+            font-size: 18px;
+            color: #4b5563;
+        }
+        .lucia-attach-text {
+            font-size: 12.5px;
+            color: #4b5563;
+            line-height: 1.35;
+        }
+        .lucia-submit-btn {
+            width: 100%;
+            background-color: #f38b1c;
+            color: #ffffff;
+            border: none;
+            border-radius: 26px;
+            padding: 13px 20px;
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 4px 12px rgba(243, 139, 28, 0.28);
+        }
+        .lucia-submit-btn:hover { background-color: #e07b16; }
+        .lucia-submit-btn:active { transform: scale(0.985); }
+        .lucia-widget-footer {
+            text-align: center;
+            font-size: 11.5px;
+            color: #4b5563;
+            padding: 14px 12px 16px 12px;
+        }
+
         /* Floating WhatsApp */
         .whatsapp-btn {
             position: fixed;
@@ -2225,6 +2401,11 @@
                 max-width: 100%;
                 font-size: 12px;
             }
+
+            .lucia-widget-panel {
+                right: 16px;
+                bottom: 16px;
+            }
         }
 
         @media (max-width: 480px) {
@@ -2239,7 +2420,7 @@
     <!-- Toast discreto al tocar 3 veces -->
     <div id="secret-toast" class="secret-toast"></div>
 
-    <!-- 1. LOGIN SCREEN (IDÉNTICO A LAS IMÁGENES) -->
+    <!-- 1. LOGIN SCREEN -->
     <div id="login-screen">
         <div class="login-hero-section">
             <div class="login-hero-inner">
@@ -2267,7 +2448,7 @@
 
         <div class="login-services-wrapper">
             <div class="login-footer-services">
-                <!-- 1. Aula Virtual Científica -->
+                <!-- 1. Aula Virtual Científica (CANVA.jpg) -->
                 <div class="service-card" onclick="ejecutarLogin()">
                     <div class="service-icon-top">
                         <img src="CANVA.jpg" alt="Aula Virtual Científica">
@@ -2278,7 +2459,7 @@
                     </div>
                 </div>
 
-                <!-- 2. Microsoft Teams -->
+                <!-- 2. Microsoft Teams (TEMS.jpg) -->
                 <div class="service-card" onclick="ejecutarLogin()">
                     <div class="service-icon-top icon-square">
                         <img src="TEMS.jpg" alt="Microsoft Teams">
@@ -2289,7 +2470,7 @@
                     </div>
                 </div>
 
-                <!-- 3. Conexión Científica -->
+                <!-- 3. Conexión Científica (OPINION.jpg) -->
                 <div class="service-card" onclick="ejecutarLogin()">
                     <div class="service-icon-top">
                         <img src="OPINION.jpg" alt="Conexión Científica">
@@ -2300,7 +2481,7 @@
                     </div>
                 </div>
 
-                <!-- 4. Reserva de espacios -->
+                <!-- 4. Reserva de espacios (HORARIO.jpg) -->
                 <div class="service-card" onclick="ejecutarLogin()">
                     <div class="service-icon-top">
                         <img src="HORARIO.jpg" alt="Reserva de espacios">
@@ -2311,7 +2492,7 @@
                     </div>
                 </div>
 
-                <!-- 5. App Científica Móvil -->
+                <!-- 5. App Científica Móvil (APPMOVIL.jpg) -->
                 <div class="service-card" onclick="ejecutarLogin()">
                     <div class="service-icon-top">
                         <img src="APPMOVIL.jpg" alt="App Científica Móvil">
@@ -2322,7 +2503,7 @@
                     </div>
                 </div>
 
-                <!-- 6. App Científica Bus -->
+                <!-- 6. App Científica Bus (BUS.jpg) -->
                 <div class="service-card" onclick="ejecutarLogin()">
                     <div class="service-icon-top">
                         <img src="BUS.jpg" alt="App Científica Bus">
@@ -2333,26 +2514,10 @@
                     </div>
                 </div>
 
-                <!-- 7. Soluciones Lucía -->
-                <div class="service-card" onclick="ejecutarLogin()">
+                <!-- 7. Soluciones Lucía (lucia.png) -->
+                <div class="service-card" onclick="abrirLuciaPanel(event)">
                     <div class="service-icon-top">
-                        <svg width="42" height="42" viewBox="0 0 36 36" fill="none">
-                            <circle cx="18" cy="18" r="16.5" fill="#F3F4F6" stroke="#E5E7EB" stroke-width="1"/>
-                            <clipPath id="luciaClip">
-                                <circle cx="18" cy="18" r="16"/>
-                            </clipPath>
-                            <g clip-path="url(#luciaClip)">
-                                <path d="M10.5 16C10.5 10.8 13.8 7.5 18 7.5C22.2 7.5 25.5 10.8 25.5 16V27H10.5V16Z" fill="#3B2314"/>
-                                <path d="M8.5 34C9.2 27.5 13 25 18 25C23 25 26.8 27.5 27.5 34H8.5Z" fill="#D9383A"/>
-                                <path d="M15.2 25L18 30.5L20.8 25H15.2Z" fill="#FFFFFF"/>
-                                <rect x="16" y="21.5" width="4" height="4.2" rx="1.5" fill="#F5C6A5"/>
-                                <ellipse cx="18" cy="16.8" rx="5.2" ry="6.2" fill="#FAD2B8"/>
-                                <path d="M12.5 15.8C13 11.8 15.5 9.8 18.8 10C21.8 10.2 23.5 12.5 23.5 16C22.2 13.5 20.5 12.4 18 12.4C15.5 12.4 13.8 13.6 12.5 15.8Z" fill="#3B2314"/>
-                                <circle cx="16.1" cy="16.8" r="0.75" fill="#2D1B10"/>
-                                <circle cx="19.9" cy="16.8" r="0.75" fill="#2D1B10"/>
-                                <path d="M16.4 19.4C17.2 20.2 18.8 20.2 19.6 19.4" stroke="#B94A48" stroke-width="1.1" stroke-linecap="round"/>
-                            </g>
-                        </svg>
+                        <img src="lucia.png" alt="Soluciones Lucía">
                     </div>
                     <div class="service-info">
                         <h4>Soluciones Lucía</h4>
@@ -2407,7 +2572,7 @@
         </div>
 
         <div class="main-wrapper">
-            <!-- Sidebar Left -->
+            <!-- Sidebar Left con los nuevos logos exactos y Soluciones Lucía -->
             <nav class="sidebar" id="app-sidebar">
                 <div class="nav-item active" id="nav-inicio" onclick="cambiarVista('inicio')">
                     <div class="nav-item-left">
@@ -2421,18 +2586,7 @@
                 
                 <div class="nav-item">
                     <div class="nav-item-left">
-                        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="8.5"></circle>
-                            <circle cx="12" cy="12" r="3.2"></circle>
-                            <line x1="12" y1="3.5" x2="12" y2="7"></line>
-                            <line x1="12" y1="17" x2="12" y2="20.5"></line>
-                            <line x1="3.5" y1="12" x2="7" y2="12"></line>
-                            <line x1="17" y1="12" x2="20.5" y2="12"></line>
-                            <line x1="6" y1="6" x2="8.5" y2="8.5"></line>
-                            <line x1="15.5" y1="15.5" x2="18" y2="18"></line>
-                            <line x1="18" y1="6" x2="15.5" y2="8.5"></line>
-                            <line x1="8.5" y1="15.5" x2="6" y2="18"></line>
-                        </svg>
+                        <img src="aula virtual.jpg" class="nav-img-icon" alt="Aula Virtual">
                         <span>Aula Virtual</span>
                     </div>
                 </div>
@@ -2440,14 +2594,7 @@
                 <!-- Submenu Cursos -->
                 <div class="nav-item" onclick="toggleSubmenu('sub-cursos')">
                     <div class="nav-item-left">
-                        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v16H4.5A2.5 2.5 0 0 0 2 21V5.5z"></path>
-                            <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v16h7.5a2.5 2.5 0 0 1 2.5 2V5.5z"></path>
-                            <line x1="5.5" y1="7.5" x2="9" y2="7.5"></line>
-                            <line x1="5.5" y1="11" x2="9" y2="11"></line>
-                            <line x1="15" y1="7.5" x2="18.5" y2="7.5"></line>
-                            <line x1="15" y1="11" x2="18.5" y2="11"></line>
-                        </svg>
+                        <img src="mis cursos.jpg" class="nav-img-icon" alt="Mis Cursos">
                         <span>Mis Cursos</span>
                     </div>
                     <svg class="nav-chevron-icon" id="chev-sub-cursos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -2462,10 +2609,7 @@
 
                 <div class="nav-item" id="nav-pagos" onclick="cambiarVista('pagos')">
                     <div class="nav-item-left">
-                        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="9.2"></circle>
-                            <text x="12" y="15.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" stroke="none" font-family="Open Sans, sans-serif">S/</text>
-                        </svg>
+                        <img src="pagos.jpg" class="nav-img-icon" alt="Mis Pagos">
                         <span>Mis Pagos</span>
                     </div>
                 </div>
@@ -2473,11 +2617,7 @@
                 <!-- Submenu Condiciones -->
                 <div class="nav-item" onclick="toggleSubmenu('sub-condiciones')">
                     <div class="nav-item-left">
-                        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon points="12 4 2 9.5 12 15 22 9.5 12 4"></polygon>
-                            <path d="M6 11.8v4.7c0 1.8 2.7 3.2 6 3.2s6-1.4 6-3.2v-4.7"></path>
-                            <line x1="21" y1="10" x2="21" y2="16"></line>
-                        </svg>
+                        <img src="condificiones academicas.jpg" class="nav-img-icon" alt="Condiciones académicas">
                         <span>Condiciones académicas</span>
                     </div>
                     <svg class="nav-chevron-icon" id="chev-sub-condiciones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -2512,6 +2652,14 @@
                         <span>Conexión Científica</span>
                     </div>
                 </div>
+
+                <!-- Nueva sección Soluciones Lucía en la barra lateral -->
+                <div class="nav-item" id="nav-lucia" onclick="abrirLuciaPanel(event)">
+                    <div class="nav-item-left">
+                        <img src="lucia.png" class="nav-lucia-avatar" alt="Soluciones Lucía">
+                        <span>Soluciones Lucía</span>
+                    </div>
+                </div>
             </nav>
 
             <!-- CONTENEDOR DE VISTAS DINÁMICAS -->
@@ -2520,6 +2668,7 @@
                 <!-- VISTA 1: INICIO -->
                 <main class="content-area" id="view-inicio">
                     <div class="left-main-content">
+                        <!-- Tarjeta de Bienvenida -->
                         <div class="welcome-card">
                             <div class="welcome-text">
                                 <h2 id="welcome-title">¡Hola Estudiante! <span class="bienvenido-dark">Bienvenido.</span></h2>
@@ -2579,33 +2728,41 @@
                     </div>
 
                     <div class="right-widgets">
+                        <!-- WIDGET DE CLASE EN CURSO / HORARIO DEL DÍA -->
                         <div class="widget-card schedule-widget-card">
                             <div>
                                 <div class="date-title-widget" id="widget-fecha-actual">Domingo, 22 de Noviembre</div>
-                                <div id="widget-clases-dia-container"></div>
+                                <div id="widget-clases-dia-container">
+                                    <!-- Se llena dinámicamente con la clase en curso o descanso -->
+                                </div>
                             </div>
                             <div>
                                 <a class="ver-horario-link" onclick="cambiarVista('horario')">Ver Horario</a>
                             </div>
                         </div>
 
+                        <!-- Tarjeta de Accesos Directos ordenada con los nuevos logos -->
                         <div class="widget-card">
                             <div class="quick-links-list">
-                                <a href="#" class="quick-link-item">
-                                    <div class="quick-icon"><i class="fa-solid fa-envelope"></i></div>
+                                <a href="#" class="quick-link-item" onclick="return false;">
+                                    <div class="quick-icon"><img src="ockltub.jpg" alt="Correo Científica"></div>
                                     <div class="quick-text"><h5>Correo Científica</h5><p>Buzón institucional</p></div>
                                 </a>
-                                <a href="#" class="quick-link-item">
-                                    <div class="quick-icon"><i class="fa-solid fa-calendar"></i></div>
+                                <a href="#" class="quick-link-item" onclick="return false;">
+                                    <div class="quick-icon"><img src="horas.jpg" alt="Reserva de espacios"></div>
                                     <div class="quick-text"><h5>Reserva de espacios</h5><p>Campos deportivos y más</p></div>
                                 </a>
-                                <a href="#" class="quick-link-item">
-                                    <div class="quick-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+                                <a href="#" class="quick-link-item" onclick="return false;">
+                                    <div class="quick-icon"><img src="libros.jpg" alt="Biblioteca virtual"></div>
                                     <div class="quick-text"><h5>Biblioteca virtual</h5><p>Red de bibliotecas</p></div>
                                 </a>
-                                <a href="#" class="quick-link-item">
-                                    <div class="quick-icon"><i class="fa-solid fa-briefcase"></i></div>
+                                <a href="#" class="quick-link-item" onclick="return false;">
+                                    <div class="quick-icon"><img src="trabajo.jpg" alt="Bolsa de trabajo"></div>
                                     <div class="quick-text"><h5>Bolsa de trabajo</h5><p>Trabajo y Prácticas</p></div>
+                                </a>
+                                <a href="#" class="quick-link-item" onclick="return false;">
+                                    <div class="quick-icon"><img src="beneficios.jpg" alt="Beneficios Científica"></div>
+                                    <div class="quick-text"><h5>Beneficios Científica</h5><p>Convenios y descuentos</p></div>
                                 </a>
                             </div>
                         </div>
@@ -2750,7 +2907,9 @@
                             </div>
 
                             <div class="schedule-grid-scroll">
-                                <div class="schedule-grid-canvas" id="schedule-grid-canvas"></div>
+                                <div class="schedule-grid-canvas" id="schedule-grid-canvas">
+                                    <!-- Renderizado dinámico por JS -->
+                                </div>
                             </div>
 
                             <div class="schedule-footer-note">
@@ -3031,6 +3190,36 @@
         </div>
     </div>
 
+    <!-- PANEL INTERACTIVO SOLUCIONES LUCÍA -->
+    <div id="lucia-panel" class="lucia-widget-panel hidden">
+        <div class="lucia-widget-header">
+            <div class="lucia-header-left">
+                <img src="lucia.png" class="lucia-header-avatar" alt="Lucía">
+                <span class="lucia-header-title">Soluciones Lucía</span>
+            </div>
+            <button class="lucia-close-btn" onclick="cerrarLuciaPanel()" title="Cerrar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="lucia-widget-body">
+            <div class="lucia-inner-card">
+                <h3>¿Qué necesitas?</h3>
+                <p class="lucia-sub">Elige un tema o escríbelo libremente.</p>
+                <textarea id="lucia-consulta-input" class="lucia-textarea" maxlength="4000" placeholder="Ej.: No me aparece el horario del curso de Estadística y las clases ya empezaron..." oninput="actualizarContadorLucia()"></textarea>
+                <div class="lucia-char-count" id="lucia-char-count">4000 caracteres disponibles</div>
+
+                <label class="lucia-attach-box" for="lucia-file-input">
+                    <i class="fa-solid fa-paperclip"></i>
+                    <span class="lucia-attach-text" id="lucia-attach-label">Adjuntar evidencia (JPG/PNG/PDF, máx 5 MB c/u)</span>
+                    <input type="file" id="lucia-file-input" class="hidden" accept=".jpg,.jpeg,.png,.pdf" onchange="mostrarArchivoLucia(this)">
+                </label>
+
+                <button class="lucia-submit-btn" onclick="enviarConsultaLucia()">Enviar consulta</button>
+            </div>
+            <div class="lucia-widget-footer">Universidad Científica del Sur · Soluciones Lucía</div>
+        </div>
+    </div>
+
     <!-- Floating WhatsApp -->
     <a href="https://wa.me/51924298122" target="_blank" rel="noopener noreferrer" class="whatsapp-btn" title="Contáctanos por WhatsApp (+51 924 298 122)">
         <i class="fa-brands fa-whatsapp"></i>
@@ -3144,7 +3333,7 @@
 
     <script>
         /* ==================== SISTEMA DE ALMACENAMIENTO UNIVERSAL (MÓVIL + PC) ==================== */
-        const STORAGE_PREFIX = 'ucsur_portal_v2_';
+        const STORAGE_PREFIX = 'ucsur_portal_v3_';
 
         function guardarStorage(clave, valor) {
             const json = JSON.stringify(valor);
@@ -3196,6 +3385,48 @@
             }, 1800);
         }
 
+        /* ==================== SOLUCIONES LUCÍA ==================== */
+        function abrirLuciaPanel(e) {
+            if (e) e.stopPropagation();
+            const panel = document.getElementById('lucia-panel');
+            panel.classList.remove('hidden');
+            const sidebar = document.getElementById('app-sidebar');
+            if (sidebar) sidebar.classList.remove('mobile-open');
+        }
+
+        function cerrarLuciaPanel() {
+            document.getElementById('lucia-panel').classList.add('hidden');
+        }
+
+        function actualizarContadorLucia() {
+            const txt = document.getElementById('lucia-consulta-input').value;
+            const restantes = 4000 - txt.length;
+            document.getElementById('lucia-char-count').innerText = `${restantes} caracteres disponibles`;
+        }
+
+        function mostrarArchivoLucia(input) {
+            const label = document.getElementById('lucia-attach-label');
+            if (input.files && input.files[0]) {
+                label.innerText = `Archivo adjunto: ${input.files[0].name}`;
+            } else {
+                label.innerText = 'Adjuntar evidencia (JPG/PNG/PDF, máx 5 MB c/u)';
+            }
+        }
+
+        function enviarConsultaLucia() {
+            const txt = document.getElementById('lucia-consulta-input').value.trim();
+            if (!txt) {
+                alert('Por favor, escribe tu consulta antes de enviarla.');
+                return;
+            }
+            alert('¡Tu consulta ha sido enviada a Soluciones Lucía! Pronto recibirás respuesta en tu correo institucional.');
+            document.getElementById('lucia-consulta-input').value = '';
+            document.getElementById('lucia-file-input').value = '';
+            document.getElementById('lucia-attach-label').innerText = 'Adjuntar evidencia (JPG/PNG/PDF, máx 5 MB c/u)';
+            actualizarContadorLucia();
+            cerrarLuciaPanel();
+        }
+
         /* ==================== DATOS INICIALES ==================== */
         let cursoSeleccionadoIndex = 0;
         let cursoAsistenciaIndex = 0;
@@ -3216,32 +3447,32 @@
             { nombre: "Matematica General", docente: "Rosa Laura Gomez", teoria: "Martes 2:00 PM - 3:40 PM", practica: "Jueves 2:00 PM - 3:40 PM", notas: [...notasPorDefecto], asistencias: JSON.parse(JSON.stringify(asistenciasPorDefecto)) },
             { nombre: "Quimica", docente: "Luis Alberto Cardenas", teoria: "Viernes 8:00 AM - 9:40 AM", practica: "Sábados 8:00 AM - 9:40 AM", notas: [...notasPorDefecto], asistencias: JSON.parse(JSON.stringify(asistenciasPorDefecto)) },
             { nombre: "Anatomía Humana", docente: "Dr. Walter White", teoria: "Lunes 2:00 PM - 4:00 PM", practica: "Martes 2:00 PM - 4:00 PM", notas: [...notasPorDefecto], asistencias: JSON.parse(JSON.stringify(asistenciasPorDefecto)) },
-            { nombre: "Fisiología General", docente: "Dra. Carmen Rosa", teoria: "Miércoles 4:00 PM - 6:00 PM", practica: "Viernes 4:00 PM - 6:00 PM", notas: [...notasPorDefecto], asistencias: JSON.parse(JSON.stringify(asistenciasPorDefecto)) },
-            { nombre: "Genética", docente: "Dr. Julio César", teoria: "Jueves 8:00 AM - 10:00 AM", practica: "Sábados 10:00 AM - 12:00 PM", notas: [...notasPorDefecto], asistencias: JSON.parse(JSON.stringify(asistenciasPorDefecto)) }
+            { nombre: "Fisiología General", docente: "Dra. Carmen Rosa", teoria: "Miércoles 4:00 PM - 6:00 PM", practica: "Viernes 4:00 PM - 6:00 PM", notas: [...notasPorDefecto], asistencias: JSON.parse(JSON.stringify(asistenciasPorDefecto)) }
         ];
 
         const pagosIniciales = [
-            { concepto: "Armada N°1", vencimiento: "2026-08-01", importe: "S/1401.40", estado: "Pendiente" },
-            { concepto: "Armada N°2", vencimiento: "2026-09-01", importe: "S/1401.40", estado: "Pendiente" },
-            { concepto: "Armada N°3", vencimiento: "2026-10-01", importe: "S/1401.40", estado: "Pendiente" },
-            { concepto: "Armada N°4", vencimiento: "2026-11-01", importe: "S/1401.40", estado: "Pendiente" },
-            { concepto: "Armada N°5", vencimiento: "2026-12-01", importe: "S/1401.40", estado: "Pendiente" }
+            { concepto: "Cuota 4 - 2026-2", vencimiento: "27/11/2026", importe: "S/ 1,150.00", estado: "Pendiente de pago" },
+            { concepto: "Cuota 5 - 2026-2", vencimiento: "18/12/2026", importe: "S/ 1,150.00", estado: "Pendiente de pago" }
         ];
 
         const horarioInicial = {
             programa: "Estomatología",
-            fechaHoraTexto: "Domingo, 22 noviembre 2026 12:33, Lima",
-            rangoSemana: "Nov 16 - Nov 22, 2026",
+            fechaTexto: "Domingo, 22 noviembre 2026 12:33, Lima",
+            rangoTexto: "Nov 16 - Nov 22, 2026",
             bloques: [
-                { dia: 0, inicio: "07:00:00", fin: "08:40:00", curso: "Biología", aula: "Aula B-204", modalidad: "PRESENCIAL" },
-                { dia: 1, inicio: "07:00:00", fin: "09:30:00", curso: "Química", aula: "Lab Q-102", modalidad: "PRESENCIAL" },
-                { dia: 2, inicio: "08:40:00", fin: "10:20:00", curso: "Biología", aula: "Lab B-105", modalidad: "PRESENCIAL" },
-                { dia: 3, inicio: "07:00:00", fin: "08:40:00", curso: "Química", aula: "Aula A-302", modalidad: "PRESENCIAL" },
-                { dia: 5, inicio: "10:20:00", fin: "12:00:00", curso: "Matemática general", aula: "Aula C-201", modalidad: "PRESENCIAL" },
-                { dia: 5, inicio: "12:00:00", fin: "13:40:00", curso: "Matemática general", aula: "Aula C-201", modalidad: "PRESENCIAL" },
-                { dia: 6, inicio: "12:00:00", fin: "13:40:00", curso: "Educación Ambiental", aula: "Aula M-301", modalidad: "PRESENCIAL" }
+                { dia: 0, inicio: "12:00:00", fin: "13:40:00", curso: "Educación Ambiental", aula: "Aula M-301", modalidad: "PRESENCIAL" },
+                { dia: 0, inicio: "13:50:00", fin: "15:30:00", curso: "Biología", aula: "Lab. B-204", modalidad: "PRESENCIAL" },
+                { dia: 1, inicio: "13:50:00", fin: "17:20:00", curso: "Biología", aula: "Lab. B-204", modalidad: "PRESENCIAL" },
+                { dia: 2, inicio: "12:00:00", fin: "13:40:00", curso: "Química", aula: "Aula A-105", modalidad: "PRESENCIAL" },
+                { dia: 2, inicio: "13:50:00", fin: "15:30:00", curso: "Matemática General", aula: "Aula A-105", modalidad: "PRESENCIAL" },
+                { dia: 3, inicio: "12:00:00", fin: "13:40:00", curso: "Educación Ambiental", aula: "Aula M-301", modalidad: "PRESENCIAL" },
+                { dia: 3, inicio: "13:50:00", fin: "17:20:00", curso: "Química", aula: "Lab. Q-102", modalidad: "PRESENCIAL" },
+                { dia: 4, inicio: "12:00:00", fin: "13:40:00", curso: "Matemática General", aula: "Aula A-105", modalidad: "PRESENCIAL" },
+                { dia: 4, inicio: "13:50:00", fin: "15:30:00", curso: "Expresión Artística", aula: "Taller T-03", modalidad: "PRESENCIAL" }
             ],
-            asincronos: []
+            asincronos: [
+                { curso: "INGLES", descripcion: "VIRTUAL - SINCRÓNICO", inicio: "09:10:00", fin: "10:50:00", horas: "2" }
+            ]
         };
 
         const resumenInicial = {
@@ -3249,948 +3480,98 @@
             campus: "Villa",
             promedio: "10.70",
             merito: "-",
-            cicloRelativo: "1",
+            cicloRel: "1",
             inglesActual: "-",
             inglesEstado: "Apto para Matrícula",
             inglesReq: "-",
             totalAprobados: "11",
-            creditosOblig: { aprobados: "11", requeridos: "202", avance: "5.45%" },
-            creditosElect: { aprobados: "0", requeridos: "12", avance: "0.00%" },
+            tabCreditos: "obligatorios",
+            creditos: {
+                obligatorios: { aprob: "11", req: "202", porc: "5.45%" },
+                electivos: { aprob: "0", req: "12", porc: "0.00%" }
+            },
+            cicloActivo: 1,
             ciclos: {
                 1: [
-                    { id: "810347", curso: "Realidad Nacional", descripcion: "Semest Pregrad Regular 2026-1", creditos: "2", nota: "18", prerequisitos: "-", equivalencia: "Ver" },
-                    { id: "813854", curso: "Quimica", descripcion: "Semest Pregrad Regular 2026-1", creditos: "5", nota: "05", prerequisitos: "-", equivalencia: "Ver" },
-                    { id: "813853", curso: "Lengua y Comunicacion", descripcion: "Semest Pregrad Regular 2026-1", creditos: "4", nota: "13", prerequisitos: "-", equivalencia: "Ver" },
-                    { id: "813868", curso: "Introducc. a la Estomatologia", descripcion: "Semest Pregrad Regular 2026-1", creditos: "3", nota: "13", prerequisitos: "-", equivalencia: "Ver" },
-                    { id: "813857", curso: "Desempeno Universitario", descripcion: "Semest Pregrad Regular 2026-1", creditos: "2", nota: "17", prerequisitos: "-", equivalencia: "Ver" },
-                    { id: "813856", curso: "Biologia", descripcion: "Semest Pregrad Regular 2026-1", creditos: "4", nota: "07", prerequisitos: "-", equivalencia: "Ver" }
+                    { id: "BIO-101", curso: "BIOLOGÍA", desc: "OBLIGATORIO", cred: "4", nota: "11", prereq: "-", equiv: "Ver equivalencia" },
+                    { id: "MAT-101", curso: "MATEMÁTICA GENERAL", desc: "OBLIGATORIO", cred: "3", nota: "12", prereq: "-", equiv: "Ver equivalencia" },
+                    { id: "QUI-101", curso: "QUÍMICA", desc: "OBLIGATORIO", cred: "4", nota: "11", prereq: "-", equiv: "Ver equivalencia" },
+                    { id: "EDA-101", curso: "EDUCACIÓN AMBIENTAL", desc: "OBLIGATORIO", cred: "2", nota: "08", prereq: "-", equiv: "Ver equivalencia" },
+                    { id: "ING-101", curso: "INGLÉS", desc: "OBLIGATORIO", cred: "2", nota: "07", prereq: "-", equiv: "Ver equivalencia" }
                 ],
-                2: [
-                    { id: "813860", curso: "Anatomía Humana", descripcion: "Semest Pregrad Regular 2026-2", creditos: "4", nota: "-", prerequisitos: "813856", equivalencia: "Ver" },
-                    { id: "813861", curso: "Educación Ambiental", descripcion: "Semest Pregrad Regular 2026-2", creditos: "2", nota: "-", prerequisitos: "-", equivalencia: "Ver" },
-                    { id: "813862", curso: "Matemática General", descripcion: "Semest Pregrad Regular 2026-2", creditos: "3", nota: "-", prerequisitos: "-", equivalencia: "Ver" }
-                ],
-                3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 10: []
+                2: [{ id: "ANA-201", curso: "ANATOMÍA HUMANA GENERAL", desc: "OBLIGATORIO", cred: "5", nota: "-", prereq: "BIO-101", equiv: "Ver equivalencia" }],
+                3: [{ id: "FIS-301", curso: "FISIOLOGÍA HUMANA", desc: "OBLIGATORIO", cred: "4", nota: "-", prereq: "ANA-201", equiv: "Ver equivalencia" }],
+                4: [{ id: "PAT-401", curso: "PATOLOGÍA GENERAL", desc: "OBLIGATORIO", cred: "4", nota: "-", prereq: "FIS-301", equiv: "Ver equivalencia" }],
+                5: [{ id: "FAR-501", curso: "FARMACOLOGÍA ESTOMATOLÓGICA", desc: "OBLIGATORIO", cred: "3", nota: "-", prereq: "PAT-401", equiv: "Ver equivalencia" }],
+                6: [{ id: "RAD-601", curso: "RADIOLOGÍA BUCAL", desc: "OBLIGATORIO", cred: "3", nota: "-", prereq: "PAT-401", equiv: "Ver equivalencia" }],
+                7: [{ id: "CIR-701", curso: "CIRUGÍA BUCAL I", desc: "OBLIGATORIO", cred: "4", nota: "-", prereq: "RAD-601", equiv: "Ver equivalencia" }],
+                8: [{ id: "PRO-801", curso: "PRÓTESIS FIJA Y REMOVIBLE", desc: "OBLIGATORIO", cred: "4", nota: "-", prereq: "CIR-701", equiv: "Ver equivalencia" }],
+                9: [{ id: "CLI-901", curso: "CLÍNICA INTEGRAL DEL ADULTO", desc: "OBLIGATORIO", cred: "6", nota: "-", prereq: "PRO-801", equiv: "Ver equivalencia" }],
+                10: [{ id: "INT-100", curso: "INTERNADO HOSPITALARIO", desc: "OBLIGATORIO", cred: "12", nota: "-", prereq: "CLI-901", equiv: "Ver equivalencia" }]
             },
-            electivos: [],
-            requisitosBachiller: [
-                { condicion: "Trabajo De Investigación", requerido: "No", logro: "-" }
+            electivos: [
+                { curso: "EXPRESIÓN ARTÍSTICA", desc: "ELECTIVO", cred: "2", nota: "-", prereq: "-", equiv: "Ver equivalencia" }
             ],
-            requisitosEgresado: [
-                { condicion: "Créditos Totales Aprobados", requerido: "Sí", logro: "En curso" },
-                { condicion: "Idioma Extranjero", requerido: "Sí", logro: "-" }
-            ]
+            tabRequisitos: "bachiller",
+            requisitos: {
+                bachiller: [
+                    { condicion: "Aprobar la totalidad de créditos obligatorios del plan de estudios", requerido: "202", logro: "11" },
+                    { condicion: "Aprobar la totalidad de créditos electivos del plan de estudios", requerido: "12", logro: "0" },
+                    { condicion: "Acreditar el conocimiento de un idioma extranjero (Nivel Intermedio)", requerido: "1", logro: "0" }
+                ],
+                egresado: [
+                    { condicion: "Completar el 100% de créditos académicos de la carrera", requerido: "214", logro: "11" },
+                    { condicion: "Culminar satisfactoriamente el Internado Estomatológico", requerido: "1", logro: "0" }
+                ]
+            }
         };
 
-        let datosCursos = leerStorage('cursos', cursosIniciales);
-        let datosPagos = leerStorage('pagos', pagosIniciales);
-        let datosHorario = leerStorage('horario', horarioInicial);
-        let datosResumen = leerStorage('resumen', resumenInicial);
-        let configGeneral = leerStorage('config', {
-            carreraNotas: "Estomatología",
-            cicloNotas: "2026-2",
-            carreraAsis: "ESTOMATOLOGIA",
-            cicloAsis: "2026-2"
-        });
-
-        let bloqueEditandoIdx = -1;
-        let tabCreditosActual = 'obligatorios';
-        let tabRequisitosActual = 'bachiller';
-        let cicloSeleccionadoResumen = 1;
-
-        /* ==================== INICIALIZACIÓN ==================== */
-        document.addEventListener("DOMContentLoaded", () => {
-            const savedUser = leerStorage('user', null);
-            if (savedUser) {
-                actualizarUI(savedUser.name, savedUser.code, savedUser.email, savedUser.avatar);
-            }
-
-            document.getElementById('input-carrera').value = configGeneral.carreraNotas || "Estomatología";
-            document.getElementById('input-ciclo').value = configGeneral.cicloNotas || "2026-2";
-            document.getElementById('asis-input-carrera').value = configGeneral.carreraAsis || "ESTOMATOLOGIA";
-            document.getElementById('asis-input-ciclo').value = configGeneral.cicloAsis || "2026-2";
-
-            datosCursos.forEach(c => {
-                if (!c.notas) c.notas = [...notasPorDefecto];
-                if (!c.asistencias) c.asistencias = JSON.parse(JSON.stringify(asistenciasPorDefecto));
-            });
-
-            renderizarSidebarCursos();
-            renderizarSidebarAsistencias();
-            renderizarPagos();
-            inicializarVistaHorario();
-            inicializarVistaResumen();
-            actualizarWidgetHorarioInicio();
-
-            setInterval(actualizarWidgetHorarioInicio, 30000);
-
-            if (datosCursos.length > 0) {
-                seleccionarCurso(0);
-                seleccionarCursoAsistencia(0);
-            }
-
-            document.getElementById('login-screen').classList.remove('hidden');
-            document.getElementById('portal-app').classList.add('hidden');
-            window.scrollTo(0, 0);
-        });
-
-        /* ==================== WIDGET DINÁMICO "EN CURSO" EN INICIO ==================== */
-        function actualizarWidgetHorarioInicio() {
-            const ahora = new Date();
-            const diasSemana = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
-            const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
-
-            const nombreDia = diasSemana[ahora.getDay()];
-            const numDia = ahora.getDate();
-            const nombreMes = meses[ahora.getMonth()];
-            document.getElementById('widget-fecha-actual').innerText = `${nombreDia}, ${numDia} de ${nombreMes}`;
-
-            const diaHorarioIdx = ahora.getDay() === 0 ? 6 : ahora.getDay() - 1;
-            const minutosActuales = ahora.getHours() * 60 + ahora.getMinutes();
-
-            const bloquesHoy = (datosHorario.bloques || [])
-                .filter(b => Number(b.dia) === diaHorarioIdx)
-                .map(b => {
-                    const iniMin = horaTextoAMinutos(b.inicio);
-                    const finMin = horaTextoAMinutos(b.fin);
-                    return {
-                        ...b,
-                        iniMin,
-                        finMin,
-                        enCurso: minutosActuales >= iniMin && minutosActuales < finMin,
-                        proxima: minutosActuales < iniMin
-                    };
-                })
-                .sort((a, b) => a.iniMin - b.iniMin);
-
-            const contenedor = document.getElementById('widget-clases-dia-container');
-            const clasesRelevantes = bloquesHoy.filter(b => b.enCurso || b.proxima);
-
-            if (clasesRelevantes.length > 0) {
-                let html = '<div class="active-class-list">';
-                clasesRelevantes.forEach(c => {
-                    const horaCortaIni = (c.inicio || "12:00:00").slice(0, 5);
-                    const horaCortaFin = (c.fin || "13:40:00").slice(0, 5);
-                    const aulaTexto = c.aula || "Aula M-301";
-                    const estadoBadge = c.enCurso
-                        ? `<span class="status-dot-sep"></span><span class="status-en-curso">En curso</span>`
-                        : `<span class="status-dot-sep"></span><span class="status-proximo">Próxima</span>`;
-
-                    html += `
-                        <div class="active-class-item ${c.enCurso ? '' : 'upcoming'}">
-                            <div class="active-class-name">${c.curso}</div>
-                            <div class="active-class-room">${aulaTexto}</div>
-                            <div class="active-class-time-row">
-                                <span>${horaCortaIni} - ${horaCortaFin}</span>
-                                ${estadoBadge}
-                            </div>
-                        </div>
-                    `;
-                });
-                html += '</div>';
-                contenedor.innerHTML = html;
-            } else {
-                contenedor.innerHTML = `
-                    <div class="schedule-box">
-                        <img src="planta.jpg" class="schedule-plant-img" alt="Planta de descanso">
-                        <p>No tienes clases ahora</p>
-                        <span>¡Tómate un descanso!</span>
-                    </div>
-                `;
-            }
-        }
-
-        function guardarConfigGeneral() {
-            configGeneral = {
-                carreraNotas: document.getElementById('input-carrera').value,
-                cicloNotas: document.getElementById('input-ciclo').value,
-                carreraAsis: document.getElementById('asis-input-carrera').value,
-                cicloAsis: document.getElementById('asis-input-ciclo').value
-            };
-            guardarStorage('config', configGeneral);
-        }
-
-        /* ==================== RENDERIZADO CURSOS Y NOTAS ==================== */
-        function renderizarSidebarCursos() {
-            const sidebar = document.getElementById('sidebar-cursos-notas');
-            sidebar.innerHTML = '';
-            datosCursos.forEach((curso, idx) => {
-                const btn = document.createElement('div');
-                btn.className = `course-nav-btn ${idx === cursoSeleccionadoIndex ? 'active' : ''}`;
-                btn.innerHTML = `<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${curso.nombre}</span> <i class="fa-solid fa-chevron-right" style="font-size:10px; flex-shrink:0;"></i>`;
-                btn.onclick = () => seleccionarCurso(idx);
-                sidebar.appendChild(btn);
-            });
-            guardarStorage('cursos', datosCursos);
-        }
-
-        function seleccionarCurso(index) {
-            if (index >= datosCursos.length) index = datosCursos.length - 1;
-            if (index < 0) index = 0;
-            cursoSeleccionadoIndex = index;
-            
-            const curso = datosCursos[index];
-            if (!curso) return;
-
-            document.getElementById('det-nombre-curso').value = curso.nombre;
-            document.getElementById('det-docente').value = curso.docente;
-            document.getElementById('det-teoria').value = curso.teoria;
-            document.getElementById('det-practica').value = curso.practica;
-
-            const inputsNotas = document.querySelectorAll('#tabla-notas-body .editable-input');
-            const notasGuardadas = curso.notas || [...notasPorDefecto];
-            inputsNotas.forEach((inp, i) => {
-                inp.value = notasGuardadas[i] !== undefined ? notasGuardadas[i] : "";
-            });
-
-            const botones = document.querySelectorAll('#sidebar-cursos-notas .course-nav-btn');
-            botones.forEach((btn, idx) => {
-                if (idx === index) btn.classList.add('active');
-                else btn.classList.remove('active');
-            });
-        }
-
-        function guardarNotasCursoActual(recalcularFinal) {
-            const curso = datosCursos[cursoSeleccionadoIndex];
-            if (!curso) return;
-
-            const inputsNotas = document.querySelectorAll('#tabla-notas-body .editable-input');
-            const valores = Array.from(inputsNotas).map(inp => inp.value);
-
-            if (recalcularFinal) {
-                const pesos = [0, 0.18, 0.20, 0.18, 0.19, 0.25];
-                let suma = 0;
-                let hayDato = false;
-                for (let i = 1; i <= 5; i++) {
-                    const num = parseFloat(valores[i]);
-                    if (!isNaN(num)) {
-                        suma += num * pesos[i];
-                        hayDato = true;
-                    }
-                }
-                if (hayDato) {
-                    const finalCalc = (Math.round(suma * 100) / 100).toString();
-                    valores[7] = finalCalc;
-                    document.getElementById('nota-final-input').value = finalCalc;
-                }
-            }
-
-            curso.notas = valores;
-            guardarStorage('cursos', datosCursos);
-        }
-
-        function sincronizarNombreCurso() {
-            const nuevoNombre = document.getElementById('det-nombre-curso').value;
-            datosCursos[cursoSeleccionadoIndex].nombre = nuevoNombre;
-            renderizarSidebarCursos();
-            renderizarSidebarAsistencias();
-            if (cursoAsistenciaIndex === cursoSeleccionadoIndex) {
-                document.getElementById('asis-titulo-curso').innerText = nuevoNombre;
-            }
-        }
-
-        function sincronizarDetalles() {
-            datosCursos[cursoSeleccionadoIndex].docente = document.getElementById('det-docente').value;
-            datosCursos[cursoSeleccionadoIndex].teoria = document.getElementById('det-teoria').value;
-            datosCursos[cursoSeleccionadoIndex].practica = document.getElementById('det-practica').value;
-            guardarStorage('cursos', datosCursos);
-        }
-
-        /* ==================== RENDERIZADO ASISTENCIAS ==================== */
-        function renderizarSidebarAsistencias() {
-            const sidebar = document.getElementById('sidebar-cursos-asistencias');
-            sidebar.innerHTML = '';
-            datosCursos.forEach((curso, idx) => {
-                const btn = document.createElement('div');
-                btn.className = `course-nav-btn ${idx === cursoAsistenciaIndex ? 'active' : ''}`;
-                btn.innerHTML = `<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${curso.nombre}</span> <i class="fa-solid fa-chevron-right" style="font-size:10px; flex-shrink:0;"></i>`;
-                btn.onclick = () => seleccionarCursoAsistencia(idx);
-                sidebar.appendChild(btn);
-            });
-        }
-
-        function seleccionarCursoAsistencia(index) {
-            if (index >= datosCursos.length) index = datosCursos.length - 1;
-            if (index < 0) index = 0;
-            cursoAsistenciaIndex = index;
-            
-            const curso = datosCursos[index];
-            if (!curso) return;
-
-            document.getElementById('asis-titulo-curso').innerText = curso.nombre;
-            document.getElementById('asis-docente').value = curso.docente;
-            document.getElementById('asis-teoria').value = curso.teoria;
-            document.getElementById('asis-practica').value = curso.practica;
-
-            const tbody = document.getElementById('tabla-asistencias-body');
-            tbody.innerHTML = '';
-            const listaAsis = curso.asistencias || JSON.parse(JSON.stringify(asistenciasPorDefecto));
-
-            listaAsis.forEach((fila, rowIdx) => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td><input type="text" class="table-input" value="${fila.tipo}" oninput="actualizarFilaAsistencia(${rowIdx}, 'tipo', this.value)"></td>
-                    <td><input type="text" class="table-input" value="${fila.fecha}" oninput="actualizarFilaAsistencia(${rowIdx}, 'fecha', this.value)"></td>
-                    <td><input type="text" class="table-input" value="${fila.inicio}" oninput="actualizarFilaAsistencia(${rowIdx}, 'inicio', this.value)"></td>
-                    <td><input type="text" class="table-input" value="${fila.fin}" oninput="actualizarFilaAsistencia(${rowIdx}, 'fin', this.value)"></td>
-                    <td><input type="text" class="table-input" value="${fila.estado}" oninput="actualizarFilaAsistencia(${rowIdx}, 'estado', this.value)"></td>
-                `;
-                tbody.appendChild(tr);
-            });
-
-            const botones = document.querySelectorAll('#sidebar-cursos-asistencias .course-nav-btn');
-            botones.forEach((btn, idx) => {
-                if (idx === index) btn.classList.add('active');
-                else btn.classList.remove('active');
-            });
-        }
-
-        function actualizarFilaAsistencia(rowIdx, campo, valor) {
-            const curso = datosCursos[cursoAsistenciaIndex];
-            if (!curso || !curso.asistencias[rowIdx]) return;
-            curso.asistencias[rowIdx][campo] = valor;
-            guardarStorage('cursos', datosCursos);
-        }
-
-        function sincronizarDetallesAsistencia() {
-            const curso = datosCursos[cursoAsistenciaIndex];
-            if (!curso) return;
-            curso.docente = document.getElementById('asis-docente').value;
-            curso.teoria = document.getElementById('asis-teoria').value;
-            curso.practica = document.getElementById('asis-practica').value;
-            guardarStorage('cursos', datosCursos);
-        }
-
-        /* ==================== VISTA HORARIO ==================== */
-        function inicializarVistaHorario() {
-            document.getElementById('sched-prog-title-input').value = datosHorario.programa || "Estomatología";
-            document.getElementById('sched-prog-bar-input').value = datosHorario.programa || "Estomatología";
-            document.getElementById('sched-datetime-input').value = datosHorario.fechaHoraTexto || "Domingo, 22 noviembre 2026 12:33, Lima";
-            document.getElementById('sched-range-input').value = datosHorario.rangoSemana || "Nov 16 - Nov 22, 2026";
-            renderizarCuadriculaHorario();
-            renderizarCursosAsincronos();
-        }
-
-        function sincronizarProgramaHorario(valor) {
-            datosHorario.programa = valor;
-            document.getElementById('sched-prog-title-input').value = valor;
-            document.getElementById('sched-prog-bar-input').value = valor;
-            guardarStorage('horario', datosHorario);
-        }
-
-        function guardarHorarioData() {
-            datosHorario.fechaHoraTexto = document.getElementById('sched-datetime-input').value;
-            datosHorario.rangoSemana = document.getElementById('sched-range-input').value;
-            guardarStorage('horario', datosHorario);
-        }
-
-        function horaTextoAMinutos(horaStr) {
-            const partes = (horaStr || "07:00:00").split(':').map(Number);
-            const h = isNaN(partes[0]) ? 7 : partes[0];
-            const m = isNaN(partes[1]) ? 0 : partes[1];
-            return h * 60 + m;
-        }
-
-        function renderizarCuadriculaHorario() {
-            const canvas = document.getElementById('schedule-grid-canvas');
-            canvas.innerHTML = '';
-
-            const horasEtiquetas = ["7 a. m.", "8 a. m.", "9 a. m.", "10 a. m.", "11 a. m.", "12 p. m.", "1 p. m."];
-            const BASE_MIN = 7 * 60;
-            const PX_POR_HORA = 64;
-
-            const timeCol = document.createElement('div');
-            timeCol.className = 'sched-time-col';
-            horasEtiquetas.forEach(lbl => {
-                const slot = document.createElement('div');
-                slot.className = 'sched-time-slot-label';
-                slot.innerText = lbl;
-                timeCol.appendChild(slot);
-            });
-            canvas.appendChild(timeCol);
-
-            for (let dia = 0; dia < 7; dia++) {
-                const dayCol = document.createElement('div');
-                dayCol.className = 'sched-day-col';
-
-                horasEtiquetas.forEach((_, hIdx) => {
-                    const cell = document.createElement('div');
-                    cell.className = 'sched-hour-cell';
-                    cell.onclick = () => {
-                        if (!document.body.classList.contains('edit-mode')) return;
-                        const horaInicioNum = 7 + hIdx;
-                        const horaFinNum = horaInicioNum + 1;
-                        const hIniStr = (horaInicioNum < 10 ? '0' : '') + horaInicioNum + ':00:00';
-                        const hFinStr = (horaFinNum < 10 ? '0' : '') + horaFinNum + ':40:00';
-                        abrirModalBloqueHorario(-1, dia, hIniStr, hFinStr);
-                    };
-                    dayCol.appendChild(cell);
-                });
-
-                datosHorario.bloques.forEach((bloque, bIdx) => {
-                    if (Number(bloque.dia) !== dia) return;
-                    const startMin = horaTextoAMinutos(bloque.inicio);
-                    const endMin = Math.max(startMin + 30, horaTextoAMinutos(bloque.fin));
-                    const topPx = Math.max(0, ((startMin - BASE_MIN) / 60) * PX_POR_HORA);
-                    const heightPx = Math.max(36, ((endMin - startMin) / 60) * PX_POR_HORA);
-
-                    const ev = document.createElement('div');
-                    ev.className = 'sched-event-block';
-                    ev.style.top = topPx + 'px';
-                    ev.style.height = heightPx + 'px';
-                    ev.innerHTML = `
-                        <div class="sched-event-time">${bloque.inicio}-${bloque.fin}</div>
-                        <div class="sched-event-course">${bloque.curso}</div>
-                        <div class="sched-event-mod">${bloque.modalidad}</div>
-                    `;
-                    ev.onclick = (e) => {
-                        e.stopPropagation();
-                        if (!document.body.classList.contains('edit-mode')) return;
-                        abrirModalBloqueHorario(bIdx);
-                    };
-                    dayCol.appendChild(ev);
-                });
-
-                canvas.appendChild(dayCol);
-            }
-        }
-
-        function abrirModalBloqueHorario(idx, diaDefecto = 0, iniDefecto = "07:00:00", finDefecto = "08:40:00") {
-            bloqueEditandoIdx = idx;
-            const modal = document.getElementById('modal-bloque-horario');
-            const btnEliminar = document.getElementById('btn-eliminar-bloque');
-
-            if (idx >= 0 && datosHorario.bloques[idx]) {
-                const b = datosHorario.bloques[idx];
-                document.getElementById('modal-bloque-titulo').innerText = "Editar Bloque de Horario";
-                document.getElementById('bloque-curso').value = b.curso;
-                document.getElementById('bloque-dia').value = b.dia;
-                document.getElementById('bloque-aula').value = b.aula || "Aula M-301";
-                document.getElementById('bloque-modalidad').value = b.modalidad;
-                document.getElementById('bloque-inicio').value = b.inicio;
-                document.getElementById('bloque-fin').value = b.fin;
-                btnEliminar.classList.remove('hidden');
-            } else {
-                document.getElementById('modal-bloque-titulo').innerText = "Agregar Clase al Horario";
-                document.getElementById('bloque-curso').value = "";
-                document.getElementById('bloque-dia').value = diaDefecto;
-                document.getElementById('bloque-aula').value = "Aula M-301";
-                document.getElementById('bloque-modalidad').value = "PRESENCIAL";
-                document.getElementById('bloque-inicio').value = iniDefecto;
-                document.getElementById('bloque-fin').value = finDefecto;
-                btnEliminar.classList.add('hidden');
-            }
-            modal.classList.remove('hidden');
-        }
-
-        function cerrarModalBloqueHorario() {
-            document.getElementById('modal-bloque-horario').classList.add('hidden');
-        }
-
-        function guardarBloqueHorario() {
-            const curso = document.getElementById('bloque-curso').value.trim() || "Curso Nuevo";
-            const dia = parseInt(document.getElementById('bloque-dia').value, 10);
-            const aula = document.getElementById('bloque-aula').value.trim() || "Aula M-301";
-            const modalidad = document.getElementById('bloque-modalidad').value.trim() || "PRESENCIAL";
-            const inicio = document.getElementById('bloque-inicio').value.trim() || "07:00:00";
-            const fin = document.getElementById('bloque-fin').value.trim() || "08:40:00";
-
-            const nuevoBloque = { dia, inicio, fin, curso, aula, modalidad };
-            if (bloqueEditandoIdx >= 0) {
-                datosHorario.bloques[bloqueEditandoIdx] = nuevoBloque;
-            } else {
-                datosHorario.bloques.push(nuevoBloque);
-            }
-            guardarStorage('horario', datosHorario);
-            renderizarCuadriculaHorario();
-            actualizarWidgetHorarioInicio();
-            cerrarModalBloqueHorario();
-        }
-
-        function eliminarBloqueHorario() {
-            if (bloqueEditandoIdx >= 0) {
-                datosHorario.bloques.splice(bloqueEditandoIdx, 1);
-                guardarStorage('horario', datosHorario);
-                renderizarCuadriculaHorario();
-                actualizarWidgetHorarioInicio();
-            }
-            cerrarModalBloqueHorario();
-        }
-
-        const semanasEjemplo = [
-            "Nov 09 - Nov 15, 2026",
-            "Nov 16 - Nov 22, 2026",
-            "Nov 23 - Nov 29, 2026",
-            "Nov 30 - Dic 06, 2026"
-        ];
-        let semanaIdxActual = 1;
-
-        function cambiarSemanaHorario(dir) {
-            semanaIdxActual = Math.max(0, Math.min(semanasEjemplo.length - 1, semanaIdxActual + (dir > 0 ? 1 : -1)));
-            datosHorario.rangoSemana = semanasEjemplo[semanaIdxActual];
-            document.getElementById('sched-range-input').value = datosHorario.rangoSemana;
-            guardarStorage('horario', datosHorario);
-        }
-
-        function resetSemanaHorario() {
-            semanaIdxActual = 1;
-            datosHorario.rangoSemana = "Nov 16 - Nov 22, 2026";
-            document.getElementById('sched-range-input').value = datosHorario.rangoSemana;
-            guardarStorage('horario', datosHorario);
-        }
-
-        function renderizarCursosAsincronos() {
-            const tbody = document.getElementById('tabla-asincronos-body');
-            tbody.innerHTML = '';
-            (datosHorario.asincronos || []).forEach((fila, idx) => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td><input type="text" class="table-input" value="${fila.curso}" oninput="actualizarAsincrono(${idx}, 'curso', this.value)"></td>
-                    <td><input type="text" class="table-input" value="${fila.descripcion}" oninput="actualizarAsincrono(${idx}, 'descripcion', this.value)"></td>
-                    <td><input type="text" class="table-input" value="${fila.inicio}" oninput="actualizarAsincrono(${idx}, 'inicio', this.value)"></td>
-                    <td><input type="text" class="table-input" value="${fila.fin}" oninput="actualizarAsincrono(${idx}, 'fin', this.value)"></td>
-                    <td><input type="text" class="table-input" value="${fila.horas}" oninput="actualizarAsincrono(${idx}, 'horas', this.value)"></td>
-                    <td class="edit-only"><button class="btn-delete-course" onclick="eliminarAsincrono(${idx})" title="Eliminar"><i class="fa-regular fa-trash-can"></i></button></td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        function agregarCursoAsincrono() {
-            if (!datosHorario.asincronos) datosHorario.asincronos = [];
-            datosHorario.asincronos.push({
-                curso: "Inglés Virtual",
-                descripcion: "Sesión asincrónica semanal",
-                inicio: "2026-08-17",
-                fin: "2026-12-05",
-                horas: "2 hrs"
-            });
-            guardarStorage('horario', datosHorario);
-            renderizarCursosAsincronos();
-        }
-
-        function actualizarAsincrono(idx, campo, val) {
-            datosHorario.asincronos[idx][campo] = val;
-            guardarStorage('horario', datosHorario);
-        }
-
-        function eliminarAsincrono(idx) {
-            datosHorario.asincronos.splice(idx, 1);
-            guardarStorage('horario', datosHorario);
-            renderizarCursosAsincronos();
-        }
-
-        /* ==================== VISTA RESUMEN ACADÉMICO ==================== */
-        function inicializarVistaResumen() {
-            document.getElementById('res-carrera').value = datosResumen.carrera || "Estomatologia";
-            document.getElementById('res-campus').value = datosResumen.campus || "Villa";
-            document.getElementById('res-promedio').value = datosResumen.promedio || "10.70";
-            document.getElementById('res-merito').value = datosResumen.merito || "-";
-            document.getElementById('res-ciclo-rel').value = datosResumen.cicloRelativo || "1";
-            document.getElementById('res-ingles-actual').value = datosResumen.inglesActual || "-";
-            document.getElementById('res-ingles-estado').innerText = datosResumen.inglesEstado || "Apto para Matrícula";
-            document.getElementById('res-ingles-req').value = datosResumen.inglesReq || "-";
-            document.getElementById('res-total-aprobados').value = datosResumen.totalAprobados || "11";
-
-            cargarTabCreditosUI();
-            renderizarCarruselCiclos();
-            renderizarPlanCurricular();
-            renderizarElectivos();
-            renderizarRequisitos();
-        }
-
-        function guardarResumenData() {
-            datosResumen.carrera = document.getElementById('res-carrera').value;
-            datosResumen.campus = document.getElementById('res-campus').value;
-            datosResumen.promedio = document.getElementById('res-promedio').value;
-            datosResumen.merito = document.getElementById('res-merito').value;
-            datosResumen.cicloRelativo = document.getElementById('res-ciclo-rel').value;
-            datosResumen.inglesActual = document.getElementById('res-ingles-actual').value;
-            datosResumen.inglesEstado = document.getElementById('res-ingles-estado').innerText;
-            datosResumen.inglesReq = document.getElementById('res-ingles-req').value;
-            datosResumen.totalAprobados = document.getElementById('res-total-aprobados').value;
-            guardarStorage('resumen', datosResumen);
-        }
-
-        function cambiarTabCreditos(tipo) {
-            tabCreditosActual = tipo;
-            document.getElementById('tab-cred-oblig').classList.toggle('active', tipo === 'obligatorios');
-            document.getElementById('tab-cred-elect').classList.toggle('active', tipo === 'electivos');
-            cargarTabCreditosUI();
-        }
-
-        function cargarTabCreditosUI() {
-            const obj = tabCreditosActual === 'obligatorios' ? datosResumen.creditosOblig : datosResumen.creditosElect;
-            document.getElementById('res-cred-aprob').value = obj.aprobados;
-            document.getElementById('res-cred-req').value = obj.requeridos;
-            document.getElementById('res-cred-porc').value = obj.avance;
-        }
-
-        function actualizarMetricasCreditos() {
-            const obj = tabCreditosActual === 'obligatorios' ? datosResumen.creditosOblig : datosResumen.creditosElect;
-            obj.aprobados = document.getElementById('res-cred-aprob').value;
-            obj.requeridos = document.getElementById('res-cred-req').value;
-            obj.avance = document.getElementById('res-cred-porc').value;
-            guardarStorage('resumen', datosResumen);
-        }
-
-        function renderizarCarruselCiclos() {
-            const bar = document.getElementById('cycles-carousel-bar');
-            bar.innerHTML = '';
-
-            const btnPrev = document.createElement('button');
-            btnPrev.className = 'cycle-circle-arrow prev';
-            btnPrev.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
-            btnPrev.onclick = () => {
-                if (cicloSeleccionadoResumen > 1) {
-                    cicloSeleccionadoResumen--;
-                    renderizarCarruselCiclos();
-                    renderizarPlanCurricular();
-                }
-            };
-            bar.appendChild(btnPrev);
-
-            for (let c = 1; c <= 10; c++) {
-                const tab = document.createElement('div');
-                tab.className = `cycle-tab-item ${c === cicloSeleccionadoResumen ? 'active' : ''}`;
-                tab.innerText = `Ciclo ${c < 10 ? '0' + c : c}`;
-                tab.onclick = () => {
-                    cicloSeleccionadoResumen = c;
-                    renderizarCarruselCiclos();
-                    renderizarPlanCurricular();
-                };
-                bar.appendChild(tab);
-            }
-
-            const btnNext = document.createElement('button');
-            btnNext.className = 'cycle-circle-arrow next';
-            btnNext.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
-            btnNext.onclick = () => {
-                if (cicloSeleccionadoResumen < 10) {
-                    cicloSeleccionadoResumen++;
-                    renderizarCarruselCiclos();
-                    renderizarPlanCurricular();
-                }
-            };
-            bar.appendChild(btnNext);
-        }
-
-        function renderizarPlanCurricular() {
-            const tbody = document.getElementById('tabla-plan-curricular-body');
-            tbody.innerHTML = '';
-            const lista = datosResumen.ciclos[cicloSeleccionadoResumen] || [];
-
-            if (lista.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#9ca3af; padding:18px;">No hay cursos registrados en este ciclo.</td></tr>`;
-                return;
-            }
-
-            lista.forEach((item, idx) => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td><input type="text" class="table-input" style="width:72px;" value="${item.id}" oninput="actualizarFilaCurricular(${idx}, 'id', this.value)"></td>
-                    <td>
-                        <div class="course-dot-cell">
-                            <span class="course-dot-bullet"></span>
-                            <input type="text" class="table-input" value="${item.curso}" oninput="actualizarFilaCurricular(${idx}, 'curso', this.value)">
-                        </div>
-                    </td>
-                    <td><input type="text" class="table-input" value="${item.descripcion}" oninput="actualizarFilaCurricular(${idx}, 'descripcion', this.value)"></td>
-                    <td><input type="text" class="table-input" style="width:45px;" value="${item.creditos}" oninput="actualizarFilaCurricular(${idx}, 'creditos', this.value)"></td>
-                    <td><input type="text" class="table-input" style="width:45px;" value="${item.nota}" oninput="actualizarFilaCurricular(${idx}, 'nota', this.value)"></td>
-                    <td><input type="text" class="table-input" style="width:75px;" value="${item.prerequisitos}" oninput="actualizarFilaCurricular(${idx}, 'prerequisitos', this.value)"></td>
-                    <td><span class="link-ver-equiv" onclick="alert('Equivalencia del curso: ${item.curso} (${item.id})')">${item.equivalencia || 'Ver'}</span></td>
-                    <td class="edit-only"><button class="btn-delete-course" onclick="eliminarFilaCurricular(${idx})" title="Eliminar"><i class="fa-regular fa-trash-can"></i></button></td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        function actualizarFilaCurricular(idx, campo, val) {
-            datosResumen.ciclos[cicloSeleccionadoResumen][idx][campo] = val;
-            guardarStorage('resumen', datosResumen);
-        }
-
-        function agregarFilaPlanCurricular() {
-            if (!datosResumen.ciclos[cicloSeleccionadoResumen]) {
-                datosResumen.ciclos[cicloSeleccionadoResumen] = [];
-            }
-            datosResumen.ciclos[cicloSeleccionadoResumen].push({
-                id: "814001",
-                curso: "Nuevo Curso",
-                descripcion: "Semest Pregrad Regular 2026-2",
-                creditos: "3",
-                nota: "15",
-                prerequisitos: "-",
-                equivalencia: "Ver"
-            });
-            guardarStorage('resumen', datosResumen);
-            renderizarPlanCurricular();
-        }
-
-        function eliminarFilaCurricular(idx) {
-            datosResumen.ciclos[cicloSeleccionadoResumen].splice(idx, 1);
-            guardarStorage('resumen', datosResumen);
-            renderizarPlanCurricular();
-        }
-
-        function renderizarElectivos() {
-            const tbody = document.getElementById('tabla-electivos-body');
-            tbody.innerHTML = '';
-            const lista = datosResumen.electivos || [];
-
-            lista.forEach((item, idx) => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td>
-                        <div class="course-dot-cell">
-                            <span class="course-dot-bullet"></span>
-                            <input type="text" class="table-input" value="${item.curso}" oninput="actualizarFilaElectivo(${idx}, 'curso', this.value)">
-                        </div>
-                    </td>
-                    <td><input type="text" class="table-input" value="${item.descripcion}" oninput="actualizarFilaElectivo(${idx}, 'descripcion', this.value)"></td>
-                    <td><input type="text" class="table-input" style="width:45px;" value="${item.creditos}" oninput="actualizarFilaElectivo(${idx}, 'creditos', this.value)"></td>
-                    <td><input type="text" class="table-input" style="width:45px;" value="${item.nota}" oninput="actualizarFilaElectivo(${idx}, 'nota', this.value)"></td>
-                    <td><input type="text" class="table-input" style="width:75px;" value="${item.prerequisitos}" oninput="actualizarFilaElectivo(${idx}, 'prerequisitos', this.value)"></td>
-                    <td><span class="link-ver-equiv" onclick="alert('Equivalencia: ${item.curso}')">Ver</span></td>
-                    <td class="edit-only"><button class="btn-delete-course" onclick="eliminarFilaElectivo(${idx})" title="Eliminar"><i class="fa-regular fa-trash-can"></i></button></td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        function agregarFilaElectivo() {
-            if (!datosResumen.electivos) datosResumen.electivos = [];
-            datosResumen.electivos.push({
-                curso: "Expresión Artística",
-                descripcion: "Semest Pregrad Regular 2026-2",
-                creditos: "2",
-                nota: "16",
-                prerequisitos: "-"
-            });
-            guardarStorage('resumen', datosResumen);
-            renderizarElectivos();
-        }
-
-        function actualizarFilaElectivo(idx, campo, val) {
-            datosResumen.electivos[idx][campo] = val;
-            guardarStorage('resumen', datosResumen);
-        }
-
-        function eliminarFilaElectivo(idx) {
-            datosResumen.electivos.splice(idx, 1);
-            guardarStorage('resumen', datosResumen);
-            renderizarElectivos();
-        }
-
-        function cambiarTabRequisitos(tipo) {
-            tabRequisitosActual = tipo;
-            document.getElementById('tab-req-bachiller').classList.toggle('active', tipo === 'bachiller');
-            document.getElementById('tab-req-egresado').classList.toggle('active', tipo === 'egresado');
-            renderizarRequisitos();
-        }
-
-        function renderizarRequisitos() {
-            const tbody = document.getElementById('tabla-requisitos-body');
-            tbody.innerHTML = '';
-            const lista = tabRequisitosActual === 'bachiller' ? datosResumen.requisitosBachiller : datosResumen.requisitosEgresado;
-
-            lista.forEach((item, idx) => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td>
-                        <div class="course-dot-cell">
-                            <span class="course-dot-bullet"></span>
-                            <input type="text" class="table-input" value="${item.condicion}" oninput="actualizarFilaRequisito(${idx}, 'condicion', this.value)">
-                        </div>
-                    </td>
-                    <td><input type="text" class="table-input" style="width:70px;" value="${item.requerido}" oninput="actualizarFilaRequisito(${idx}, 'requerido', this.value)"></td>
-                    <td><input type="text" class="table-input" style="width:90px;" value="${item.logro}" oninput="actualizarFilaRequisito(${idx}, 'logro', this.value)"></td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        function actualizarFilaRequisito(idx, campo, val) {
-            const lista = tabRequisitosActual === 'bachiller' ? datosResumen.requisitosBachiller : datosResumen.requisitosEgresado;
-            lista[idx][campo] = val;
-            guardarStorage('resumen', datosResumen);
-        }
-
-        /* ==================== RENDERIZADO PAGOS ==================== */
-        function renderizarPagos() {
-            const tbody = document.getElementById('tabla-pagos-body');
-            tbody.innerHTML = '';
-            datosPagos.forEach((pago, idx) => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td><input type="text" class="table-input" value="${pago.concepto}" oninput="actualizarPago(${idx}, 'concepto', this.value)"></td>
-                    <td><input type="text" class="table-input" value="${pago.vencimiento}" oninput="actualizarPago(${idx}, 'vencimiento', this.value)"></td>
-                    <td><input type="text" class="table-input" value="${pago.importe}" oninput="actualizarPago(${idx}, 'importe', this.value)"></td>
-                    <td><span class="badge-pending" contenteditable="true" onblur="actualizarPago(${idx}, 'estado', this.innerText)">${pago.estado}</span></td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        function actualizarPago(idx, campo, valor) {
-            if (!datosPagos[idx]) return;
-            datosPagos[idx][campo] = valor;
-            guardarStorage('pagos', datosPagos);
-        }
-
-        /* ==================== GESTIÓN DE CURSOS ==================== */
-        function abrirModalNuevoCurso() {
-            document.getElementById('modal-nuevo-curso').classList.remove('hidden');
-        }
-
-        function cerrarModalNuevoCurso() {
-            document.getElementById('modal-nuevo-curso').classList.add('hidden');
-        }
-
-        function agregarCursoConfirmar() {
-            const nombre = document.getElementById('nuevo-curso-nombre').value.trim();
-            const docente = document.getElementById('nuevo-curso-docente').value.trim();
-            const teoria = document.getElementById('nuevo-curso-teoria').value.trim();
-            const practica = document.getElementById('nuevo-curso-practica').value.trim();
-
-            if (!nombre) {
-                alert("Por favor ingresa un nombre para el curso.");
-                return;
-            }
-
-            datosCursos.push({
-                nombre: nombre,
-                docente: docente || "Por asignar",
-                teoria: teoria || "Por definir",
-                practica: practica || "Por definir",
-                notas: [...notasPorDefecto],
-                asistencias: JSON.parse(JSON.stringify(asistenciasPorDefecto))
-            });
-
-            cerrarModalNuevoCurso();
-            renderizarSidebarCursos();
-            renderizarSidebarAsistencias();
-            seleccionarCurso(datosCursos.length - 1);
-
-            document.getElementById('nuevo-curso-nombre').value = '';
-            document.getElementById('nuevo-curso-docente').value = '';
-            document.getElementById('nuevo-curso-teoria').value = '';
-            document.getElementById('nuevo-curso-practica').value = '';
-        }
-
-        function eliminarCursoActual() {
-            if (datosCursos.length <= 1) {
-                alert("Debes tener al menos un curso registrado.");
-                return;
-            }
-            if (confirm(`¿Eliminar el curso "${datosCursos[cursoSeleccionadoIndex].nombre}"?`)) {
-                datosCursos.splice(cursoSeleccionadoIndex, 1);
-                renderizarSidebarCursos();
-                renderizarSidebarAsistencias();
-                seleccionarCurso(0);
-                seleccionarCursoAsistencia(0);
-            }
-        }
-
-        /* ==================== NAVEGACIÓN Y LOGIN ==================== */
-        function toggleMobileSidebar() {
-            document.getElementById('app-sidebar').classList.toggle('mobile-open');
-        }
-
-        function cambiarVista(vista) {
-            document.getElementById('view-inicio').classList.add('hidden');
-            document.getElementById('view-notas').classList.add('hidden');
-            document.getElementById('view-asistencias').classList.add('hidden');
-            document.getElementById('view-horario').classList.add('hidden');
-            document.getElementById('view-pagos').classList.add('hidden');
-            document.getElementById('view-resumen').classList.add('hidden');
-            
-            document.getElementById('nav-inicio').classList.remove('active');
-            document.getElementById('nav-notas').classList.remove('active');
-            document.getElementById('nav-asistencias').classList.remove('active');
-            document.getElementById('nav-horario').classList.remove('active');
-            document.getElementById('nav-pagos').classList.remove('active');
-            document.getElementById('nav-resumen').classList.remove('active');
-
-            if (vista === 'inicio') {
-                document.getElementById('view-inicio').classList.remove('hidden');
-                document.getElementById('nav-inicio').classList.add('active');
-                actualizarWidgetHorarioInicio();
-            } else if (vista === 'notas') {
-                document.getElementById('view-notas').classList.remove('hidden');
-                document.getElementById('nav-notas').classList.add('active');
-                document.getElementById('sub-cursos').classList.add('open');
-                renderizarSidebarCursos();
-            } else if (vista === 'asistencias') {
-                document.getElementById('view-asistencias').classList.remove('hidden');
-                document.getElementById('nav-asistencias').classList.add('active');
-                document.getElementById('sub-cursos').classList.add('open');
-                renderizarSidebarAsistencias();
-                seleccionarCursoAsistencia(cursoAsistenciaIndex);
-            } else if (vista === 'horario') {
-                document.getElementById('view-horario').classList.remove('hidden');
-                document.getElementById('nav-horario').classList.add('active');
-                document.getElementById('sub-cursos').classList.add('open');
-                inicializarVistaHorario();
-            } else if (vista === 'pagos') {
-                document.getElementById('view-pagos').classList.remove('hidden');
-                document.getElementById('nav-pagos').classList.add('active');
-            } else if (vista === 'resumen') {
-                document.getElementById('view-resumen').classList.remove('hidden');
-                document.getElementById('nav-resumen').classList.add('active');
-                document.getElementById('sub-condiciones').classList.add('open');
-                inicializarVistaResumen();
-            }
-
-            if (window.innerWidth <= 900) {
-                document.getElementById('app-sidebar').classList.remove('mobile-open');
-            }
-        }
-
+        let cursosData = leerStorage('cursos', cursosIniciales);
+        let pagosData = leerStorage('pagos', pagosIniciales);
+        let horarioData = leerStorage('horario', horarioInicial);
+        let resumenData = leerStorage('resumen', resumenInicial);
+
+        /* ==================== LOGIN & PERFIL ==================== */
         function ejecutarLogin() {
             const btnText = document.getElementById('btn-text');
-            btnText.innerHTML = '<div class="spinner"></div> Cargando...';
+            btnText.innerHTML = '<div class="spinner"></div>';
             setTimeout(() => {
                 document.getElementById('login-screen').classList.add('hidden');
                 document.getElementById('portal-app').classList.remove('hidden');
-                btnText.innerHTML = 'Iniciar sesión con Microsoft';
-                guardarStorage('sesion_activa', true);
-                actualizarWidgetHorarioInicio();
-                window.scrollTo(0, 0);
-            }, 600);
+                btnText.innerText = 'Iniciar sesión con Microsoft';
+                actualizarWidgetInicio();
+            }, 450);
         }
 
         function cerrarSesion() {
             document.getElementById('profile-popup').classList.add('hidden');
             document.getElementById('portal-app').classList.add('hidden');
             document.getElementById('login-screen').classList.remove('hidden');
-            guardarStorage('sesion_activa', false);
-            window.scrollTo(0, 0);
+        }
+
+        function toggleDropdown(e) {
+            e.stopPropagation();
+            document.getElementById('profile-popup').classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', () => {
+            const popup = document.getElementById('profile-popup');
+            if (popup) popup.classList.add('hidden');
+        });
+
+        function toggleMobileSidebar() {
+            document.getElementById('app-sidebar').classList.toggle('mobile-open');
         }
 
         function toggleSubmenu(id) {
             const sub = document.getElementById(id);
-            const isOpen = sub.classList.toggle('open');
+            sub.classList.toggle('open');
             const chev = document.getElementById('chev-' + id);
             if (chev) {
-                chev.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+                chev.style.transform = sub.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
             }
         }
 
-        function toggleDropdown(event) {
-            event.stopPropagation();
-            document.getElementById('profile-popup').classList.toggle('hidden');
-        }
-
-        window.addEventListener('click', (e) => {
-            const popup = document.getElementById('profile-popup');
-            if (!popup.classList.contains('hidden') && !popup.contains(e.target)) {
-                popup.classList.add('hidden');
-            }
-        });
-
-        /* ==================== EDICIÓN DE PERFIL CON COMPRESIÓN DE FOTO ==================== */
         function abrirModalEditar() {
             document.getElementById('profile-popup').classList.add('hidden');
             document.getElementById('modal-edit').classList.remove('hidden');
@@ -4200,76 +3581,649 @@
             document.getElementById('modal-edit').classList.add('hidden');
         }
 
-        function actualizarUI(name, code, email, avatar) {
-            document.getElementById('display-name').innerText = name;
-            document.getElementById('display-code').innerText = code;
-            document.getElementById('pop-name').innerText = name;
-            document.getElementById('pop-email').innerText = email;
-            document.getElementById('header-avatar').src = avatar;
-            const primerNombre = name.trim().split(' ')[0] || 'Estudiante';
-            document.getElementById('welcome-title').innerHTML = `¡Hola ${primerNombre}! <span class="bienvenido-dark">Bienvenido.</span>`;
-
-            document.getElementById('edit-name').value = name;
-            document.getElementById('edit-code').value = code;
-            document.getElementById('edit-email').value = email;
-            document.getElementById('edit-avatar').value = avatar;
-        }
-
-        function comprimirImagen(file, callback) {
-            const reader = new FileReader();
-            reader.onload = function(event) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    const MAX_SIZE = 220;
-                    let width = img.width;
-                    let height = img.height;
-
-                    if (width > height) {
-                        if (width > MAX_SIZE) {
-                            height *= MAX_SIZE / width;
-                            width = MAX_SIZE;
-                        }
-                    } else {
-                        if (height > MAX_SIZE) {
-                            width *= MAX_SIZE / height;
-                            height = MAX_SIZE;
-                        }
-                    }
-                    canvas.width = width;
-                    canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, width, height);
-                    callback(canvas.toDataURL('image/jpeg', 0.8));
-                };
-                img.src = event.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
         function guardarDatosUsuario() {
-            const name = document.getElementById('edit-name').value.trim() || "Alex Torres";
-            const code = document.getElementById('edit-code').value.trim() || "100582910";
+            const name = document.getElementById('edit-name').value.trim() || 'Alex Torres';
+            const code = document.getElementById('edit-code').value.trim() || '100582910';
             const email = document.getElementById('edit-email').value.trim() || `${code}@cientifica.edu.pe`;
-            let avatar = document.getElementById('edit-avatar').value.trim();
-
             const fileInput = document.getElementById('edit-file-avatar');
+            let avatarUrl = document.getElementById('edit-avatar').value.trim();
+
+            const aplicar = (imgSrc) => {
+                const userObj = { name, code, email, avatar: imgSrc };
+                guardarStorage('usuario', userObj);
+                aplicarUsuarioDOM(userObj);
+                cerrarModalEditar();
+            };
+
             if (fileInput.files && fileInput.files[0]) {
-                comprimirImagen(fileInput.files[0], (compressedBase64) => {
-                    salvarYActualizar(name, code, email, compressedBase64);
-                    fileInput.value = '';
-                });
+                const reader = new FileReader();
+                reader.onload = (ev) => aplicar(ev.target.result);
+                reader.readAsDataURL(fileInput.files[0]);
             } else {
-                salvarYActualizar(name, code, email, avatar);
+                aplicar(avatarUrl);
             }
         }
 
-        function salvarYActualizar(name, code, email, avatar) {
-            const userData = { name, code, email, avatar };
-            guardarStorage('user', userData);
-            actualizarUI(name, code, email, avatar);
-            cerrarModalEditar();
+        function aplicarUsuarioDOM(u) {
+            document.getElementById('display-name').innerText = u.name;
+            document.getElementById('display-code').innerText = u.code;
+            document.getElementById('pop-name').innerText = u.name;
+            document.getElementById('pop-email').innerText = u.email;
+            if (u.avatar) document.getElementById('header-avatar').src = u.avatar;
+            const primerNombre = u.name.split(' ')[0];
+            document.getElementById('welcome-title').innerHTML = `¡Hola ${primerNombre}! <span class="bienvenido-dark">Bienvenido.</span>`;
         }
+
+        /* ==================== NAVEGACIÓN DE VISTAS ==================== */
+        function cambiarVista(vista) {
+            ['inicio', 'notas', 'asistencias', 'horario', 'pagos', 'resumen'].forEach(v => {
+                const el = document.getElementById('view-' + v);
+                if (el) el.classList.add('hidden');
+                const nav = document.getElementById('nav-' + v);
+                if (nav) nav.classList.remove('active');
+            });
+            const target = document.getElementById('view-' + vista);
+            if (target) target.classList.remove('hidden');
+            const activeNav = document.getElementById('nav-' + vista);
+            if (activeNav) activeNav.classList.add('active');
+
+            document.getElementById('app-sidebar').classList.remove('mobile-open');
+
+            if (vista === 'inicio') actualizarWidgetInicio();
+            if (vista === 'notas') renderizarVistaNotas();
+            if (vista === 'asistencias') renderizarVistaAsistencias();
+            if (vista === 'horario') renderizarVistaHorario();
+            if (vista === 'pagos') renderizarVistaPagos();
+            if (vista === 'resumen') renderizarVistaResumen();
+        }
+
+        function guardarConfigGeneral() {
+            const cfg = {
+                carrera: document.getElementById('input-carrera').value,
+                ciclo: document.getElementById('input-ciclo').value
+            };
+            guardarStorage('config', cfg);
+        }
+
+        /* ==================== WIDGET INICIO (CLASES DEL DÍA) ==================== */
+        function actualizarWidgetInicio() {
+            const container = document.getElementById('widget-clases-dia-container');
+            const fechaTitulo = document.getElementById('widget-fecha-actual');
+            const dias = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+            const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+            const hoy = new Date();
+            fechaTitulo.innerText = `${dias[hoy.getDay()]}, ${hoy.getDate()} de ${meses[hoy.getMonth()]}`;
+
+            const diaIdx = hoy.getDay() === 0 ? 6 : hoy.getDay() - 1;
+            const clasesHoy = (horarioData.bloques || []).filter(b => Number(b.dia) === diaIdx);
+
+            if (clasesHoy.length === 0) {
+                container.innerHTML = `
+                    <div class="schedule-box">
+                        <img src="planta.png" class="schedule-plant-img" alt="Sin clases">
+                        <p>¡Hoy no tienes clases programadas!</p>
+                        <span>Aprovecha tu día para repasar o descansar.</span>
+                    </div>`;
+                return;
+            }
+
+            let html = '<div class="active-class-list">';
+            clasesHoy.forEach((c, idx) => {
+                const estadoTxt = idx === 0
+                    ? '<span class="status-en-curso">En curso</span>'
+                    : '<span class="status-proximo">Próximo</span>';
+                html += `
+                    <div class="active-class-item ${idx > 0 ? 'upcoming' : ''}">
+                        <div class="active-class-name">${c.curso}</div>
+                        <div class="active-class-room">${c.aula || 'Aula asignada'} · ${c.modalidad || 'PRESENCIAL'}</div>
+                        <div class="active-class-time-row">
+                            <span>${c.inicio.slice(0,5)} - ${c.fin.slice(0,5)}</span>
+                            <span class="status-dot-sep"></span>
+                            ${estadoTxt}
+                        </div>
+                    </div>`;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        /* ==================== VISTA NOTAS ==================== */
+        function renderizarVistaNotas() {
+            const sidebar = document.getElementById('sidebar-cursos-notas');
+            sidebar.innerHTML = '';
+            cursosData.forEach((c, idx) => {
+                const div = document.createElement('div');
+                div.className = 'course-nav-btn' + (idx === cursoSeleccionadoIndex ? ' active' : '');
+                div.innerHTML = `<span>${c.nombre}</span><i class="fa-solid fa-chevron-right" style="font-size:10px; opacity:0.6;"></i>`;
+                div.onclick = () => {
+                    cursoSeleccionadoIndex = idx;
+                    renderizarVistaNotas();
+                };
+                sidebar.appendChild(div);
+            });
+
+            if (cursosData.length === 0) return;
+            if (cursoSeleccionadoIndex >= cursosData.length) cursoSeleccionadoIndex = 0;
+            const curso = cursosData[cursoSeleccionadoIndex];
+            document.getElementById('det-nombre-curso').value = curso.nombre;
+            document.getElementById('det-docente').value = curso.docente;
+            document.getElementById('det-teoria').value = curso.teoria;
+            document.getElementById('det-practica').value = curso.practica;
+
+            const inputs = document.querySelectorAll('#tabla-notas-body input.editable-input');
+            inputs.forEach(inp => {
+                const i = Number(inp.dataset.idx);
+                inp.value = curso.notas[i] !== undefined ? curso.notas[i] : '';
+            });
+        }
+
+        function sincronizarNombreCurso() {
+            if (!cursosData[cursoSeleccionadoIndex]) return;
+            cursosData[cursoSeleccionadoIndex].nombre = document.getElementById('det-nombre-curso').value;
+            guardarStorage('cursos', cursosData);
+            const btns = document.querySelectorAll('#sidebar-cursos-notas .course-nav-btn span');
+            if (btns[cursoSeleccionadoIndex]) {
+                btns[cursoSeleccionadoIndex].innerText = cursosData[cursoSeleccionadoIndex].nombre;
+            }
+        }
+
+        function sincronizarDetalles() {
+            if (!cursosData[cursoSeleccionadoIndex]) return;
+            cursosData[cursoSeleccionadoIndex].docente = document.getElementById('det-docente').value;
+            cursosData[cursoSeleccionadoIndex].teoria = document.getElementById('det-teoria').value;
+            cursosData[cursoSeleccionadoIndex].practica = document.getElementById('det-practica').value;
+            guardarStorage('cursos', cursosData);
+        }
+
+        function guardarNotasCursoActual(recalcular) {
+            const curso = cursosData[cursoSeleccionadoIndex];
+            if (!curso) return;
+            const inputs = document.querySelectorAll('#tabla-notas-body input.editable-input');
+            inputs.forEach(inp => {
+                curso.notas[Number(inp.dataset.idx)] = inp.value;
+            });
+
+            if (recalcular) {
+                const pesos = [0, 0.18, 0.20, 0.18, 0.19, 0.25];
+                let suma = 0;
+                for (let i = 1; i <= 5; i++) {
+                    const val = parseFloat(curso.notas[i]);
+                    if (!isNaN(val)) suma += val * pesos[i];
+                }
+                const finalRedondeado = Math.round(suma).toString();
+                curso.notas[7] = finalRedondeado;
+                document.getElementById('nota-final-input').value = finalRedondeado;
+            }
+            guardarStorage('cursos', cursosData);
+        }
+
+        function abrirModalNuevoCurso() {
+            document.getElementById('modal-nuevo-curso').classList.remove('hidden');
+        }
+
+        function cerrarModalNuevoCurso() {
+            document.getElementById('modal-nuevo-curso').classList.add('hidden');
+        }
+
+        function agregarCursoConfirmar() {
+            const nombre = document.getElementById('nuevo-curso-nombre').value.trim() || 'Nuevo Curso';
+            const docente = document.getElementById('nuevo-curso-docente').value.trim() || 'Docente Asignado';
+            const teoria = document.getElementById('nuevo-curso-teoria').value.trim() || 'Lunes 8:00 AM - 10:00 AM';
+            const practica = document.getElementById('nuevo-curso-practica').value.trim() || 'Miércoles 8:00 AM - 10:00 AM';
+            cursosData.push({
+                nombre,
+                docente,
+                teoria,
+                practica,
+                notas: [...notasPorDefecto],
+                asistencias: JSON.parse(JSON.stringify(asistenciasPorDefecto))
+            });
+            cursoSeleccionadoIndex = cursosData.length - 1;
+            guardarStorage('cursos', cursosData);
+            cerrarModalNuevoCurso();
+            renderizarVistaNotas();
+        }
+
+        function eliminarCursoActual() {
+            if (cursosData.length <= 1) {
+                alert('Debe haber al menos un curso.');
+                return;
+            }
+            cursosData.splice(cursoSeleccionadoIndex, 1);
+            cursoSeleccionadoIndex = 0;
+            guardarStorage('cursos', cursosData);
+            renderizarVistaNotas();
+        }
+
+        /* ==================== VISTA ASISTENCIAS ==================== */
+        function renderizarVistaAsistencias() {
+            const sidebar = document.getElementById('sidebar-cursos-asistencias');
+            sidebar.innerHTML = '';
+            cursosData.forEach((c, idx) => {
+                const div = document.createElement('div');
+                div.className = 'course-nav-btn' + (idx === cursoAsistenciaIndex ? ' active' : '');
+                div.innerHTML = `<span>${c.nombre}</span><i class="fa-solid fa-chevron-right" style="font-size:10px; opacity:0.6;"></i>`;
+                div.onclick = () => {
+                    cursoAsistenciaIndex = idx;
+                    renderizarVistaAsistencias();
+                };
+                sidebar.appendChild(div);
+            });
+
+            const curso = cursosData[cursoAsistenciaIndex] || cursosData[0];
+            document.getElementById('asis-titulo-curso').innerText = curso.nombre;
+            document.getElementById('asis-docente').value = curso.docente;
+            document.getElementById('asis-teoria').value = curso.teoria;
+            document.getElementById('asis-practica').value = curso.practica;
+
+            const tbody = document.getElementById('tabla-asistencias-body');
+            tbody.innerHTML = '';
+            (curso.asistencias || []).forEach((a, rowIdx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><input class="table-input" value="${a.tipo}" oninput="editarAsistencia(${rowIdx}, 'tipo', this.value)"></td>
+                    <td><input class="table-input" value="${a.fecha}" oninput="editarAsistencia(${rowIdx}, 'fecha', this.value)"></td>
+                    <td><input class="table-input" value="${a.inicio}" oninput="editarAsistencia(${rowIdx}, 'inicio', this.value)"></td>
+                    <td><input class="table-input" value="${a.fin}" oninput="editarAsistencia(${rowIdx}, 'fin', this.value)"></td>
+                    <td><input class="table-input" value="${a.estado}" oninput="editarAsistencia(${rowIdx}, 'estado', this.value)"></td>`;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function sincronizarDetallesAsistencia() {
+            const c = cursosData[cursoAsistenciaIndex];
+            if (!c) return;
+            c.docente = document.getElementById('asis-docente').value;
+            c.teoria = document.getElementById('asis-teoria').value;
+            c.practica = document.getElementById('asis-practica').value;
+            guardarStorage('cursos', cursosData);
+        }
+
+        function editarAsistencia(rowIdx, campo, val) {
+            cursosData[cursoAsistenciaIndex].asistencias[rowIdx][campo] = val;
+            guardarStorage('cursos', cursosData);
+        }
+
+        /* ==================== VISTA HORARIO ==================== */
+        let bloqueEditandoIdx = -1;
+
+        function sincronizarProgramaHorario(val) {
+            horarioData.programa = val;
+            document.getElementById('sched-prog-title-input').value = val;
+            document.getElementById('sched-prog-bar-input').value = val;
+            guardarHorarioData();
+        }
+
+        function guardarHorarioData() {
+            horarioData.fechaTexto = document.getElementById('sched-datetime-input').value;
+            horarioData.rangoTexto = document.getElementById('sched-range-input').value;
+            guardarStorage('horario', horarioData);
+        }
+
+        function cambiarSemanaHorario(dias) {
+            mostrarToastSecreto(dias > 0 ? 'Semana siguiente' : 'Semana anterior');
+        }
+
+        function resetSemanaHorario() {
+            document.getElementById('sched-range-input').value = 'Nov 16 - Nov 22, 2026';
+            guardarHorarioData();
+        }
+
+        function horaAMinutos(hhmm) {
+            const p = hhmm.split(':');
+            return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+        }
+
+        function renderizarVistaHorario() {
+            document.getElementById('sched-prog-title-input').value = horarioData.programa;
+            document.getElementById('sched-prog-bar-input').value = horarioData.programa;
+            document.getElementById('sched-datetime-input').value = horarioData.fechaTexto;
+            document.getElementById('sched-range-input').value = horarioData.rangoTexto;
+
+            const canvas = document.getElementById('schedule-grid-canvas');
+            const horas = ['12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
+            let html = '<div class="sched-time-col">';
+            horas.forEach(h => {
+                html += `<div class="sched-time-slot-label">${h}</div>`;
+            });
+            html += '</div>';
+
+            for (let d = 0; d < 7; d++) {
+                html += `<div class="sched-day-col" data-day="${d}">`;
+                horas.forEach((h, hIdx) => {
+                    html += `<div class="sched-hour-cell" onclick="if(document.body.classList.contains('edit-mode')) abrirModalBloqueHorario(-1, ${d}, '${horas[hIdx]}:00')"></div>`;
+                });
+                (horarioData.bloques || []).forEach((b, bIdx) => {
+                    if (Number(b.dia) === d) {
+                        const startMin = Math.max(0, horaAMinutos(b.inicio) - 12 * 60);
+                        const endMin = Math.max(startMin + 30, horaAMinutos(b.fin) - 12 * 60);
+                        const topPx = (startMin / 60) * 64;
+                        const heightPx = ((endMin - startMin) / 60) * 64;
+                        html += `
+                            <div class="sched-event-block" style="top:${topPx}px; height:${heightPx}px;" onclick="if(document.body.classList.contains('edit-mode')) abrirModalBloqueHorario(${bIdx})">
+                                <div class="sched-event-time">${b.inicio} - ${b.fin}</div>
+                                <div class="sched-event-course">${b.curso}</div>
+                                <div class="sched-event-mod">${b.modalidad || 'PRESENCIAL'}</div>
+                            </div>`;
+                    }
+                });
+                html += '</div>';
+            }
+            canvas.innerHTML = html;
+
+            const tbody = document.getElementById('tabla-asincronos-body');
+            tbody.innerHTML = '';
+            (horarioData.asincronos || []).forEach((item, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><input class="table-input" value="${item.curso}" oninput="editarAsincrono(${idx}, 'curso', this.value)"></td>
+                    <td><input class="table-input" value="${item.descripcion}" oninput="editarAsincrono(${idx}, 'descripcion', this.value)"></td>
+                    <td><input class="table-input" value="${item.inicio}" oninput="editarAsincrono(${idx}, 'inicio', this.value)"></td>
+                    <td><input class="table-input" value="${item.fin}" oninput="editarAsincrono(${idx}, 'fin', this.value)"></td>
+                    <td><input class="table-input" value="${item.horas}" oninput="editarAsincrono(${idx}, 'horas', this.value)"></td>
+                    <td class="edit-only"><button class="btn-delete-course" onclick="eliminarAsincrono(${idx})"><i class="fa-regular fa-trash-can"></i></button></td>`;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function editarAsincrono(idx, campo, val) {
+            horarioData.asincronos[idx][campo] = val;
+            guardarStorage('horario', horarioData);
+        }
+
+        function agregarCursoAsincrono() {
+            horarioData.asincronos.push({
+                curso: "CURSO VIRTUAL",
+                descripcion: "VIRTUAL - ASINCRÓNICO",
+                inicio: "08:00:00",
+                fin: "09:40:00",
+                horas: "2"
+            });
+            guardarStorage('horario', horarioData);
+            renderizarVistaHorario();
+        }
+
+        function eliminarAsincrono(idx) {
+            horarioData.asincronos.splice(idx, 1);
+            guardarStorage('horario', horarioData);
+            renderizarVistaHorario();
+        }
+
+        function abrirModalBloqueHorario(idx, diaDef = 0, horaDef = '12:00:00') {
+            bloqueEditandoIdx = idx;
+            const btnDel = document.getElementById('btn-eliminar-bloque');
+            if (idx >= 0) {
+                const b = horarioData.bloques[idx];
+                document.getElementById('modal-bloque-titulo').innerText = 'Editar Bloque de Horario';
+                document.getElementById('bloque-curso').value = b.curso;
+                document.getElementById('bloque-dia').value = b.dia;
+                document.getElementById('bloque-aula').value = b.aula || '';
+                document.getElementById('bloque-modalidad').value = b.modalidad || 'PRESENCIAL';
+                document.getElementById('bloque-inicio').value = b.inicio;
+                document.getElementById('bloque-fin').value = b.fin;
+                btnDel.classList.remove('hidden');
+            } else {
+                document.getElementById('modal-bloque-titulo').innerText = 'Agregar Bloque de Horario';
+                document.getElementById('bloque-curso').value = '';
+                document.getElementById('bloque-dia').value = diaDef;
+                document.getElementById('bloque-aula').value = 'Aula A-101';
+                document.getElementById('bloque-modalidad').value = 'PRESENCIAL';
+                document.getElementById('bloque-inicio').value = horaDef;
+                document.getElementById('bloque-fin').value = '13:40:00';
+                btnDel.classList.add('hidden');
+            }
+            document.getElementById('modal-bloque-horario').classList.remove('hidden');
+        }
+
+        function cerrarModalBloqueHorario() {
+            document.getElementById('modal-bloque-horario').classList.add('hidden');
+        }
+
+        function guardarBloqueHorario() {
+            const obj = {
+                curso: document.getElementById('bloque-curso').value.trim() || 'Curso',
+                dia: Number(document.getElementById('bloque-dia').value),
+                aula: document.getElementById('bloque-aula').value.trim(),
+                modalidad: document.getElementById('bloque-modalidad').value.trim() || 'PRESENCIAL',
+                inicio: document.getElementById('bloque-inicio').value.trim() || '12:00:00',
+                fin: document.getElementById('bloque-fin').value.trim() || '13:40:00'
+            };
+            if (bloqueEditandoIdx >= 0) {
+                horarioData.bloques[bloqueEditandoIdx] = obj;
+            } else {
+                horarioData.bloques.push(obj);
+            }
+            guardarStorage('horario', horarioData);
+            cerrarModalBloqueHorario();
+            renderizarVistaHorario();
+        }
+
+        function eliminarBloqueHorario() {
+            if (bloqueEditandoIdx >= 0) {
+                horarioData.bloques.splice(bloqueEditandoIdx, 1);
+                guardarStorage('horario', horarioData);
+            }
+            cerrarModalBloqueHorario();
+            renderizarVistaHorario();
+        }
+
+        /* ==================== VISTA PAGOS ==================== */
+        function renderizarVistaPagos() {
+            const tbody = document.getElementById('tabla-pagos-body');
+            tbody.innerHTML = '';
+            pagosData.forEach((p, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><input class="table-input" style="font-weight:600;" value="${p.concepto}" oninput="editarPago(${idx}, 'concepto', this.value)"></td>
+                    <td><input class="table-input" value="${p.vencimiento}" oninput="editarPago(${idx}, 'vencimiento', this.value)"></td>
+                    <td><input class="table-input" style="font-weight:700;" value="${p.importe}" oninput="editarPago(${idx}, 'importe', this.value)"></td>
+                    <td><span class="badge-pending" contenteditable="true" onblur="editarPago(${idx}, 'estado', this.innerText)">${p.estado}</span></td>`;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function editarPago(idx, campo, val) {
+            pagosData[idx][campo] = val;
+            guardarStorage('pagos', pagosData);
+        }
+
+        /* ==================== VISTA RESUMEN ACADÉMICO ==================== */
+        function renderizarVistaResumen() {
+            document.getElementById('res-carrera').value = resumenData.carrera;
+            document.getElementById('res-campus').value = resumenData.campus;
+            document.getElementById('res-promedio').value = resumenData.promedio;
+            document.getElementById('res-merito').value = resumenData.merito;
+            document.getElementById('res-ciclo-rel').value = resumenData.cicloRel;
+            document.getElementById('res-ingles-actual').value = resumenData.inglesActual;
+            document.getElementById('res-ingles-estado').innerText = resumenData.inglesEstado;
+            document.getElementById('res-ingles-req').value = resumenData.inglesReq;
+            document.getElementById('res-total-aprobados').value = resumenData.totalAprobados;
+
+            cambiarTabCreditos(resumenData.tabCreditos || 'obligatorios', false);
+            renderizarCarruselCiclos();
+            renderizarTablaPlanCurricular();
+            renderizarTablaElectivos();
+            cambiarTabRequisitos(resumenData.tabRequisitos || 'bachiller', false);
+        }
+
+        function guardarResumenData() {
+            resumenData.carrera = document.getElementById('res-carrera').value;
+            resumenData.campus = document.getElementById('res-campus').value;
+            resumenData.promedio = document.getElementById('res-promedio').value;
+            resumenData.merito = document.getElementById('res-merito').value;
+            resumenData.cicloRel = document.getElementById('res-ciclo-rel').value;
+            resumenData.inglesActual = document.getElementById('res-ingles-actual').value;
+            resumenData.inglesEstado = document.getElementById('res-ingles-estado').innerText;
+            resumenData.inglesReq = document.getElementById('res-ingles-req').value;
+            resumenData.totalAprobados = document.getElementById('res-total-aprobados').value;
+            guardarStorage('resumen', resumenData);
+        }
+
+        function cambiarTabCreditos(tab, guardar = true) {
+            resumenData.tabCreditos = tab;
+            document.getElementById('tab-cred-oblig').classList.toggle('active', tab === 'obligatorios');
+            document.getElementById('tab-cred-elect').classList.toggle('active', tab === 'electivos');
+            const obj = resumenData.creditos[tab];
+            document.getElementById('res-cred-aprob').value = obj.aprob;
+            document.getElementById('res-cred-req').value = obj.req;
+            document.getElementById('res-cred-porc').value = obj.porc;
+            if (guardar) guardarStorage('resumen', resumenData);
+        }
+
+        function actualizarMetricasCreditos() {
+            const tab = resumenData.tabCreditos;
+            resumenData.creditos[tab].aprob = document.getElementById('res-cred-aprob').value;
+            resumenData.creditos[tab].req = document.getElementById('res-cred-req').value;
+            resumenData.creditos[tab].porc = document.getElementById('res-cred-porc').value;
+            guardarStorage('resumen', resumenData);
+        }
+
+        function renderizarCarruselCiclos() {
+            const bar = document.getElementById('cycles-carousel-bar');
+            let html = `<button class="cycle-circle-arrow prev" onclick="moverCicloActivo(-1)"><i class="fa-solid fa-chevron-left"></i></button>`;
+            for (let c = 1; c <= 10; c++) {
+                html += `<div class="cycle-tab-item ${resumenData.cicloActivo === c ? 'active' : ''}" onclick="seleccionarCiclo(${c})">Ciclo ${c}</div>`;
+            }
+            html += `<button class="cycle-circle-arrow next" onclick="moverCicloActivo(1)"><i class="fa-solid fa-chevron-right"></i></button>`;
+            bar.innerHTML = html;
+        }
+
+        function seleccionarCiclo(c) {
+            resumenData.cicloActivo = c;
+            guardarStorage('resumen', resumenData);
+            renderizarCarruselCiclos();
+            renderizarTablaPlanCurricular();
+        }
+
+        function moverCicloActivo(delta) {
+            const nuevo = Math.min(10, Math.max(1, resumenData.cicloActivo + delta));
+            seleccionarCiclo(nuevo);
+        }
+
+        function renderizarTablaPlanCurricular() {
+            const tbody = document.getElementById('tabla-plan-curricular-body');
+            const lista = resumenData.ciclos[resumenData.cicloActivo] || [];
+            tbody.innerHTML = '';
+            lista.forEach((item, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><input class="table-input" style="width:72px;" value="${item.id}" oninput="editarPlanCurricular(${idx}, 'id', this.value)"></td>
+                    <td><div class="course-dot-cell"><span class="course-dot-bullet"></span><input class="table-input" style="font-weight:600;" value="${item.curso}" oninput="editarPlanCurricular(${idx}, 'curso', this.value)"></div></td>
+                    <td><input class="table-input" value="${item.desc}" oninput="editarPlanCurricular(${idx}, 'desc', this.value)"></td>
+                    <td><input class="table-input" style="width:45px;" value="${item.cred}" oninput="editarPlanCurricular(${idx}, 'cred', this.value)"></td>
+                    <td><input class="table-input" style="width:45px; font-weight:700;" value="${item.nota}" oninput="editarPlanCurricular(${idx}, 'nota', this.value)"></td>
+                    <td><input class="table-input" style="width:80px;" value="${item.prereq}" oninput="editarPlanCurricular(${idx}, 'prereq', this.value)"></td>
+                    <td><a class="link-ver-equiv" onclick="return false;">${item.equiv}</a></td>
+                    <td class="edit-only"><button class="btn-delete-course" onclick="eliminarFilaPlanCurricular(${idx})"><i class="fa-regular fa-trash-can"></i></button></td>`;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function editarPlanCurricular(idx, campo, val) {
+            resumenData.ciclos[resumenData.cicloActivo][idx][campo] = val;
+            guardarStorage('resumen', resumenData);
+        }
+
+        function agregarFilaPlanCurricular() {
+            resumenData.ciclos[resumenData.cicloActivo].push({
+                id: "CUR-000",
+                curso: "NUEVO CURSO",
+                desc: "OBLIGATORIO",
+                cred: "3",
+                nota: "-",
+                prereq: "-",
+                equiv: "Ver equivalencia"
+            });
+            guardarStorage('resumen', resumenData);
+            renderizarTablaPlanCurricular();
+        }
+
+        function eliminarFilaPlanCurricular(idx) {
+            resumenData.ciclos[resumenData.cicloActivo].splice(idx, 1);
+            guardarStorage('resumen', resumenData);
+            renderizarTablaPlanCurricular();
+        }
+
+        function renderizarTablaElectivos() {
+            const tbody = document.getElementById('tabla-electivos-body');
+            tbody.innerHTML = '';
+            (resumenData.electivos || []).forEach((item, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><div class="course-dot-cell"><span class="course-dot-bullet"></span><input class="table-input" style="font-weight:600;" value="${item.curso}" oninput="editarElectivo(${idx}, 'curso', this.value)"></div></td>
+                    <td><input class="table-input" value="${item.desc}" oninput="editarElectivo(${idx}, 'desc', this.value)"></td>
+                    <td><input class="table-input" style="width:45px;" value="${item.cred}" oninput="editarElectivo(${idx}, 'cred', this.value)"></td>
+                    <td><input class="table-input" style="width:45px; font-weight:700;" value="${item.nota}" oninput="editarElectivo(${idx}, 'nota', this.value)"></td>
+                    <td><input class="table-input" style="width:80px;" value="${item.prereq}" oninput="editarElectivo(${idx}, 'prereq', this.value)"></td>
+                    <td><a class="link-ver-equiv" onclick="return false;">${item.equiv}</a></td>
+                    <td class="edit-only"><button class="btn-delete-course" onclick="eliminarFilaElectivo(${idx})"><i class="fa-regular fa-trash-can"></i></button></td>`;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function editarElectivo(idx, campo, val) {
+            resumenData.electivos[idx][campo] = val;
+            guardarStorage('resumen', resumenData);
+        }
+
+        function agregarFilaElectivo() {
+            resumenData.electivos.push({
+                curso: "ELECTIVO NUEVO",
+                desc: "ELECTIVO",
+                cred: "2",
+                nota: "-",
+                prereq: "-",
+                equiv: "Ver equivalencia"
+            });
+            guardarStorage('resumen', resumenData);
+            renderizarTablaElectivos();
+        }
+
+        function eliminarFilaElectivo(idx) {
+            resumenData.electivos.splice(idx, 1);
+            guardarStorage('resumen', resumenData);
+            renderizarTablaElectivos();
+        }
+
+        function cambiarTabRequisitos(tab, guardar = true) {
+            resumenData.tabRequisitos = tab;
+            document.getElementById('tab-req-bachiller').classList.toggle('active', tab === 'bachiller');
+            document.getElementById('tab-req-egresado').classList.toggle('active', tab === 'egresado');
+            const tbody = document.getElementById('tabla-requisitos-body');
+            tbody.innerHTML = '';
+            (resumenData.requisitos[tab] || []).forEach((r, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><input class="table-input" value="${r.condicion}" oninput="editarRequisito('${tab}', ${idx}, 'condicion', this.value)"></td>
+                    <td><input class="table-input" style="width:60px;" value="${r.requerido}" oninput="editarRequisito('${tab}', ${idx}, 'requerido', this.value)"></td>
+                    <td><input class="table-input" style="width:60px; font-weight:700;" value="${r.logro}" oninput="editarRequisito('${tab}', ${idx}, 'logro', this.value)"></td>`;
+                tbody.appendChild(tr);
+            });
+            if (guardar) guardarStorage('resumen', resumenData);
+        }
+
+        function editarRequisito(tab, idx, campo, val) {
+            resumenData.requisitos[tab][idx][campo] = val;
+            guardarStorage('resumen', resumenData);
+        }
+
+        /* ==================== INICIALIZACIÓN ==================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            const usuarioGuardado = leerStorage('usuario', null);
+            if (usuarioGuardado) {
+                aplicarUsuarioDOM(usuarioGuardado);
+                document.getElementById('edit-name').value = usuarioGuardado.name;
+                document.getElementById('edit-code').value = usuarioGuardado.code;
+                document.getElementById('edit-email').value = usuarioGuardado.email;
+                if (usuarioGuardado.avatar) document.getElementById('edit-avatar').value = usuarioGuardado.avatar;
+            }
+            const cfgGuardada = leerStorage('config', null);
+            if (cfgGuardada) {
+                document.getElementById('input-carrera').value = cfgGuardada.carrera || 'Estomatología';
+                document.getElementById('input-ciclo').value = cfgGuardada.ciclo || '2026-2';
+            }
+            actualizarWidgetInicio();
+        });
     </script>
 </body>
 </html>
